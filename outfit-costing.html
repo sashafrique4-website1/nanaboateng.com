@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
 <title>Free Outfit Cost &amp; Profit Calculator for Fashion Designers | Nana Boateng</title>
 <meta name="description" content="Work out what one outfit really costs you, the right selling price, your profit and the minimum deposit to take. Free calculator and Excel template for fashion designers in Ghana." />
 <meta name="author" content="Nana Boateng" />
@@ -97,6 +97,30 @@ input:focus{outline:2px solid var(--gold);border-color:var(--gold)}
 .dl p{color:#C9C6BF;margin:0 0 18px;max-width:640px}
 .dl .btn.o{color:#fff;border-color:#fff}
 
+
+.fl{display:none}
+input{font-size:16px}
+@media(max-width:600px){
+ main{padding:32px 16px 72px}
+ h1{font-size:32px}.lead{font-size:17px}h2{font-size:24px;margin-top:48px}
+ .hero-btns .btn,.dl .btn{display:block;text-align:center;margin:8px 0}
+ .tools{display:grid;grid-template-columns:1fr 1fr;gap:8px}.tools .btn{margin:0;text-align:center;padding:11px 8px;font-size:14px}
+ .steps{grid-template-columns:1fr 1fr;gap:10px}.step{padding:14px}.step h3{font-size:15px}.step p{font-size:13px;line-height:1.5}
+ .sec{padding:16px 14px 8px;border-radius:12px}
+ .row,.row.two{grid-template-columns:1fr 1fr;grid-template-areas:"l a" "f1 f2";gap:6px 10px;padding:12px 0}
+ .row.two{grid-template-areas:"l a" "f1 f1"}
+ .row label{grid-area:l;font-weight:600}
+ .row .amt{grid-area:a;text-align:right;color:var(--ink);font-size:15px;align-self:start}
+ .row .f:nth-of-type(1){grid-area:f1}.row .f:nth-of-type(2){grid-area:f2}
+ .fl{display:block;font-size:12px;color:var(--light);margin-bottom:3px}
+ input{padding:12px;font-size:16px}
+ .summary{padding:20px;border-radius:12px}.summary .v{font-size:24px}.summary .v.big{font-size:34px}
+ .summary .mrow input{width:110px}
+ .example{padding:18px 14px}.example table{font-size:14px}.example td{padding:7px 2px}
+ .lessons{gap:10px}.lesson{padding:16px}
+ .dl{padding:24px 18px;margin-top:48px}
+ .mbar{padding:10px 14px calc(10px + env(safe-area-inset-bottom))}
+}
 .mbar{display:none}
 @media(max-width:900px){.mbar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:6;background:var(--ink);color:#fff;padding:10px 16px;gap:14px;justify-content:space-between;font:600 13px Inter;box-shadow:0 -4px 16px rgba(0,0,0,.15)}
  .mbar b{display:block;font:800 17px 'Plus Jakarta Sans';color:#fff}.mbar .p b{color:var(--gold)}.mbar a{color:var(--gold);align-self:center;font-size:12px}body{padding-bottom:64px}}
@@ -104,8 +128,8 @@ input:focus{outline:2px solid var(--gold);border-color:var(--gold)}
 footer{text-align:center;font-size:13px;color:var(--light);padding:32px 24px;border-top:1px solid var(--border)}
 @media(max-width:900px){.calc{grid-template-columns:1fr}.summary{position:static}}
 @media(max-width:600px){.top nav a.hide-m{display:none}main{padding-top:40px}
- .row,.colhead{grid-template-columns:1fr 1fr}.row label{grid-column:1/-1}.row .amt{grid-column:1/-1;text-align:left;color:var(--mid);font-size:14px}
- .row.two,.row.one{grid-template-columns:1fr}.colhead{display:none}.top-fields{grid-template-columns:1fr}}
+ .colhead{display:none}
+.colhead{display:none}.top-fields{grid-template-columns:1fr}}
 @media print{.top,.tools,.noprint,.dl,footer,.hero-btns{display:none!important}body{background:#fff;font-size:12px}main{padding:0}
  .calc{grid-template-columns:1fr 260px}.sec{break-inside:avoid;padding:10px}.summary{position:static;-webkit-print-color-adjust:exact;print-color-adjust:exact}
  input{background:#fff;border:1px solid #999}h1{font-size:26px}}
@@ -163,25 +187,25 @@ footer{text-align:center;font-size:13px;color:var(--light);padding:32px 24px;bor
       <div class="sec">
         <h3><span>2</span>Labour: your time counts</h3>
         <p class="hint">If you don't pay yourself, you are working for free. Decide what one hour of your work is worth.</p>
-        <div class="row"><label>Your own time<small>Hours × your rate per hour</small></label><input id="hrs" type="number" min="0" inputmode="decimal" placeholder="Hours" /><input id="rate" type="number" min="0" inputmode="decimal" placeholder="GH₵ per hour" /><div class="amt" id="a_you">GH₵0.00</div></div>
-        <div class="row two"><label>Helper / tailor pay for this outfit</label><input id="helper" type="number" min="0" inputmode="decimal" placeholder="GH₵" /><div class="amt" id="a_help">GH₵0.00</div></div>
+        <div class="row"><label>Your own time<small>Hours × your rate per hour</small></label><div class="f"><span class="fl">Hours</span><input id="hrs" type="number" min="0" inputmode="decimal" placeholder="Hours" /></div><div class="f"><span class="fl">GH₵ per hour</span><input id="rate" type="number" min="0" inputmode="decimal" placeholder="GH₵ per hour" /></div><div class="amt" id="a_you">GH₵0.00</div></div>
+        <div class="row two"><label>Helper / tailor pay for this outfit</label><div class="f"><span class="fl">Amount (GH₵)</span><input id="helper" type="number" min="0" inputmode="decimal" placeholder="GH₵" /></div><div class="amt" id="a_help">GH₵0.00</div></div>
         <div class="subt"><span>Labour total</span><span id="t_lab">GH₵0.00</span></div>
       </div>
 
       <div class="sec">
         <h3><span>3</span>Running costs (share per outfit)</h3>
         <p class="hint">Your rent and light bill don't belong to one outfit. We share them across the outfits you make in a month.</p>
-        <div class="row two"><label>Shop rent per month<small>÷ outfits per month</small></label><input id="rent" type="number" min="0" inputmode="decimal" placeholder="GH₵ per month" /><div class="amt" id="a_rent">GH₵0.00</div></div>
-        <div class="row two"><label>Electricity per month<small>÷ outfits per month</small></label><input id="ecg" type="number" min="0" inputmode="decimal" placeholder="GH₵ per month" /><div class="amt" id="a_ecg">GH₵0.00</div></div>
-        <div class="row"><label>Sewing machine (wear &amp; tear)<small>Price ÷ months it will last ÷ outfits per month</small></label><input id="mach" type="number" min="0" inputmode="decimal" placeholder="Machine price GH₵" /><input id="life" type="number" min="0" inputmode="decimal" placeholder="Months it lasts" /><div class="amt" id="a_mach">GH₵0.00</div></div>
-        <div class="row two"><label>Transport for this outfit<small>Market trips, fittings</small></label><input id="trans" type="number" min="0" inputmode="decimal" placeholder="GH₵" /><div class="amt" id="a_trans">GH₵0.00</div></div>
+        <div class="row two"><label>Shop rent per month<small>÷ outfits per month</small></label><div class="f"><span class="fl">GH₵ per month</span><input id="rent" type="number" min="0" inputmode="decimal" placeholder="GH₵ per month" /></div><div class="amt" id="a_rent">GH₵0.00</div></div>
+        <div class="row two"><label>Electricity per month<small>÷ outfits per month</small></label><div class="f"><span class="fl">GH₵ per month</span><input id="ecg" type="number" min="0" inputmode="decimal" placeholder="GH₵ per month" /></div><div class="amt" id="a_ecg">GH₵0.00</div></div>
+        <div class="row"><label>Sewing machine (wear &amp; tear)<small>Price ÷ months it will last ÷ outfits per month</small></label><div class="f"><span class="fl">Machine price (GH₵)</span><input id="mach" type="number" min="0" inputmode="decimal" placeholder="Machine price GH₵" /></div><div class="f"><span class="fl">Months it lasts</span><input id="life" type="number" min="0" inputmode="decimal" placeholder="Months it lasts" /></div><div class="amt" id="a_mach">GH₵0.00</div></div>
+        <div class="row two"><label>Transport for this outfit<small>Market trips, fittings</small></label><div class="f"><span class="fl">Amount (GH₵)</span><input id="trans" type="number" min="0" inputmode="decimal" placeholder="GH₵" /></div><div class="amt" id="a_trans">GH₵0.00</div></div>
         <div class="subt"><span>Running costs total</span><span id="t_run">GH₵0.00</span></div>
       </div>
 
       <div class="sec">
         <h3><span>4</span>Finishing &amp; delivery</h3>
-        <div class="row two"><label>Packaging<small>Bag, tag, hanger</small></label><input id="pack" type="number" min="0" inputmode="decimal" placeholder="GH₵" /><div class="amt" id="a_pack">GH₵0.00</div></div>
-        <div class="row two"><label>Delivery<small>Only if you pay for it</small></label><input id="deliv" type="number" min="0" inputmode="decimal" placeholder="GH₵" /><div class="amt" id="a_deliv">GH₵0.00</div></div>
+        <div class="row two"><label>Packaging<small>Bag, tag, hanger</small></label><div class="f"><span class="fl">Amount (GH₵)</span><input id="pack" type="number" min="0" inputmode="decimal" placeholder="GH₵" /></div><div class="amt" id="a_pack">GH₵0.00</div></div>
+        <div class="row two"><label>Delivery<small>Only if you pay for it</small></label><div class="f"><span class="fl">Amount (GH₵)</span><input id="deliv" type="number" min="0" inputmode="decimal" placeholder="GH₵" /></div><div class="amt" id="a_deliv">GH₵0.00</div></div>
         <div class="subt"><span>Finishing total</span><span id="t_fin">GH₵0.00</span></div>
       </div>
     </div>
@@ -268,7 +292,7 @@ footer{text-align:center;font-size:13px;color:var(--light);padding:32px 24px;bor
 document.getElementById('yr').textContent=new Date().getFullYear();
 const MATS=[["Fabric","yards"],["Lining","yards"],["Interfacing / stiffener","yards"],["Zip","pieces"],["Buttons / beads / stones","pieces"],["Thread","spools"],["Lace / embellishment","yards"],["Other material",""]];
 const mats=document.getElementById('mats');
-MATS.forEach((m,i)=>{mats.insertAdjacentHTML('beforeend',`<div class="row"><label>${m[0]}${m[1]?`<small>${m[1]}</small>`:''}</label><input id="q${i}" type="number" min="0" inputmode="decimal" placeholder="Qty" /><input id="p${i}" type="number" min="0" inputmode="decimal" placeholder="GH₵" /><div class="amt" id="m${i}">GH₵0.00</div></div>`)});
+MATS.forEach((m,i)=>{mats.insertAdjacentHTML('beforeend',`<div class="row"><label>${m[0]}${m[1]?`<small>${m[1]}</small>`:''}</label><div class="f"><span class="fl">Quantity</span><input id="q${i}" type="number" min="0" inputmode="decimal" placeholder="Qty" /></div><div class="f"><span class="fl">Price each (GH₵)</span><input id="p${i}" type="number" min="0" inputmode="decimal" placeholder="GH₵" /></div><div class="amt" id="m${i}">GH₵0.00</div></div>`)});
 const $=id=>document.getElementById(id), n=id=>parseFloat($(id).value)||0;
 const fmt=v=>'GH₵'+v.toLocaleString('en-GH',{minimumFractionDigits:2,maximumFractionDigits:2});
 const fmt0=v=>'GH₵'+v.toLocaleString('en-GH',{maximumFractionDigits:0});
