@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<meta name="robots" content="noindex, nofollow" />
+<title>Stats | Nana Boateng</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+<style>
+:root{--ink:#111110;--text:#2C2B29;--mid:#6B6862;--light:#9A9690;--border:#E2E0DC;--off:#F7F6F3;--gold:#B8963E}
+*{box-sizing:border-box}
+body{margin:0;background:var(--off);color:var(--text);font:400 16px/1.6 Inter,system-ui,sans-serif}
+.top{border-bottom:1px solid var(--border);background:#fff}
+.top div{max-width:1100px;margin:0 auto;padding:16px 20px;display:flex;justify-content:space-between;align-items:center}
+.top a{text-decoration:none;font:700 17px 'Plus Jakarta Sans',sans-serif;color:var(--ink)}
+.top button{background:none;border:0;color:var(--mid);font:500 14px Inter,sans-serif;cursor:pointer}
+main{max-width:1100px;margin:0 auto;padding:32px 20px 60px}
+.eyebrow{font:600 12px Inter,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
+h1{font:800 clamp(28px,5vw,40px)/1.15 'Plus Jakarta Sans',sans-serif;color:var(--ink);margin:8px 0 12px}
+p.lead{color:var(--mid);margin:0 0 24px}
+.lock{max-width:380px;margin:12vh auto 0;background:#fff;border:1px solid var(--border);border-radius:14px;padding:28px}
+.lock h1{font-size:26px}
+input{width:100%;padding:13px 14px;border:1px solid var(--border);border-radius:8px;font:400 16px Inter,sans-serif;margin:8px 0 12px}
+.btn{display:inline-block;padding:13px 20px;border-radius:8px;background:var(--ink);color:#fff;text-decoration:none;font:600 15px Inter,sans-serif;border:1px solid var(--ink);cursor:pointer}
+.btn.o{background:#fff;color:var(--ink)}
+.lock .btn{width:100%}
+.err{color:#B3261E;font-size:14px;min-height:20px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;margin:0 0 28px}
+.card{display:block;background:#fff;border:1px solid var(--border);border-radius:12px;padding:18px;text-decoration:none;color:var(--text)}
+.card b{display:block;font:700 16px 'Plus Jakarta Sans',sans-serif;color:var(--ink);margin-bottom:4px}
+.card span{font-size:14px;color:var(--mid)}
+.frame{background:#fff;border:1px solid var(--border);border-radius:12px;overflow:hidden}
+.frame iframe{display:block;width:100%;height:80vh;min-height:600px;border:0}
+.note{background:#fff;border:1px dashed var(--border);border-radius:12px;padding:20px;color:var(--mid);font-size:15px}
+.note ol{padding-left:20px;margin:8px 0 0}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+
+<header class="top"><div><a href="/">Nana Boateng</a><button id="logout" hidden>Lock</button></div></header>
+
+<section class="lock" id="lock">
+  <div class="eyebrow">Private</div>
+  <h1>Website insights</h1>
+  <form id="f">
+    <label for="pw" style="font-size:14px;color:var(--mid)">Password</label>
+    <input id="pw" type="password" autocomplete="current-password" autofocus />
+    <div class="err" id="err"></div>
+    <button class="btn" type="submit">Unlock</button>
+  </form>
+</section>
+
+<main id="dash" hidden>
+  <div class="eyebrow">Private dashboard</div>
+  <h1>Who's visiting nanaboateng.com</h1>
+  <p class="lead">Visits, locations, traffic sources and every button click, from Google Analytics.</p>
+
+  <p style="margin:0 0 24px"><a class="btn" target="_blank" rel="noopener" href="https://analytics.google.com/analytics/web/">Open Google Analytics</a></p>
+
+  <div class="frame" id="frame" hidden></div>
+  <div class="note" id="setup" hidden>
+    <b style="color:var(--ink)">Full dashboard on this page: one setup step left.</b>
+    Until then, use the button above.
+    <ol>
+      <li>Open lookerstudio.google.com, create a blank report and connect your Google Analytics property "website".</li>
+      <li>Keep sharing restricted to your own Google account.</li>
+      <li>File → Embed report → copy the embed URL and send it to Claude to place here.</li>
+    </ol>
+  </div>
+</main>
+
+<script>
+// Only a SHA-256 hash of the password is stored here, never the password itself.
+var PASS_HASH = '83392e11204ded0c6c7c84a66fbb970653c04283e51101cc2ef0e6447df3184c';
+// Paste the Looker Studio embed URL here (https://lookerstudio.google.com/embed/reporting/...)
+var LOOKER_EMBED_URL = '';
+var KEY = 'nb_stats_ok';
+
+function sha256(s){
+  return crypto.subtle.digest('SHA-256', new TextEncoder().encode(s)).then(function(b){
+    return Array.from(new Uint8Array(b)).map(function(x){return x.toString(16).padStart(2,'0')}).join('');
+  });
+}
+function store(get, val){
+  try { if (get) return sessionStorage.getItem(KEY); if (val) sessionStorage.setItem(KEY, val); else sessionStorage.removeItem(KEY); } catch(e) {}
+}
+function show(){
+  document.getElementById('lock').hidden = true;
+  document.getElementById('dash').hidden = false;
+  document.getElementById('logout').hidden = false;
+  if (LOOKER_EMBED_URL) {
+    var fr = document.getElementById('frame');
+    fr.innerHTML = '<iframe src="' + LOOKER_EMBED_URL + '" allowfullscreen sandbox="allow-storage-access-by-user-activation allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox"></iframe>';
+    fr.hidden = false;
+  } else {
+    document.getElementById('setup').hidden = false;
+  }
+}
+document.getElementById('f').addEventListener('submit', function(e){
+  e.preventDefault();
+  sha256(document.getElementById('pw').value).then(function(h){
+    if (h === PASS_HASH) { store(false, '1'); show(); }
+    else { document.getElementById('err').textContent = 'Wrong password.'; }
+  });
+});
+document.getElementById('logout').addEventListener('click', function(){ store(false, null); location.reload(); });
+if (store(true) === '1') show();
+</script>
+</body>
+</html>
