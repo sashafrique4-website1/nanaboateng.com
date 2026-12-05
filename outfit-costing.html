@@ -2,6 +2,25 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8" />
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-2D7LXD1G96"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-2D7LXD1G96');
+  // Track every link and button click (label, destination, page)
+  document.addEventListener('click', function (e) {
+    var el = e.target.closest ? e.target.closest('a, button') : null;
+    if (!el) return;
+    var label = (el.innerText || el.getAttribute('aria-label') || el.title || '').trim().replace(/\s+/g, ' ').slice(0, 100);
+    var href = el.getAttribute('href') || '';
+    gtag('event', 'button_click', { click_label: label, click_url: href, click_type: el.tagName.toLowerCase(), page_path: location.pathname });
+    if (href.indexOf('outfit-costing') !== -1) {
+      gtag('event', 'calculator_click', { click_label: label, page_path: location.pathname });
+    }
+  }, true);
+</script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
 <title>Free Outfit Cost &amp; Profit Calculator for Fashion Designers | Nana Boateng</title>
 <meta name="description" content="Work out what one outfit really costs you, the right selling price, your profit and the minimum deposit to take. Free calculator and Excel template for fashion designers in Ghana." />
