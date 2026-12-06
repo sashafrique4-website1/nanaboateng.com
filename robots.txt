@@ -4,3 +4,4 @@ Disallow: /admin.html
 Disallow: /stats.html
 
 Sitemap: https://nanaboateng.com/sitemap.xml
+Disallow: /book.html

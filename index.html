@@ -2982,6 +2982,7 @@ ul, ol { list-style: none; }
           <label class="form-label" for="cf-service">How Can I Help?</label>
           <select class="form-select" id="cf-service" name="service">
             <option value="">Select a service...</option>
+            <option>Coaching / Discovery Call</option>
             <option>Business Strategy & Consulting</option>
             <option>Growth Advisory</option>
             <option>Speaking Engagement</option>
@@ -3130,6 +3131,9 @@ document.querySelectorAll('.topic-pill').forEach(pill => {
 });
 
 /* ---- Contact form — wired to Formspree → transformwithnana@gmail.com ---- */
+// Discovery-call booking (Apps Script web app URL ending in /exec). Leave empty to switch booking off.
+const BOOKING_API = '';
+const COACHING_SERVICES = ['Coaching / Discovery Call', 'Business Strategy & Consulting', 'Growth Advisory', 'Mentorship'];
 const form = document.getElementById('contactForm');
 const submitBtn = document.getElementById('formSubmit');
 form.addEventListener('submit', async (e) => {
@@ -3155,9 +3159,17 @@ form.addEventListener('submit', async (e) => {
       body: JSON.stringify(data)
     });
     if (res.ok) {
-      submitBtn.textContent = "✓ Sent! I'll be in touch shortly.";
+      // Coaching-type requests also get an email from Nana with a link to book a discovery call
+      const isCoaching = COACHING_SERVICES.indexOf(data.service) !== -1;
+      if (isCoaching && BOOKING_API) {
+        try {
+          await fetch(BOOKING_API, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: JSON.stringify({ action: 'inquiry', name: data.name, organisation: data.organisation, email: data.email, service: data.service, message: data.message }) });
+        } catch (err2) { /* Formspree already has the enquiry */ }
+      }
+      submitBtn.textContent = (isCoaching && BOOKING_API) ? "✓ Sent! Check your email to book your free discovery call." : "✓ Sent! I'll be in touch shortly.";
       form.reset();
-      setTimeout(() => { submitBtn.textContent = 'Send Inquiry'; submitBtn.disabled = false; }, 4000);
+      setTimeout(() => { submitBtn.textContent = 'Send Inquiry'; submitBtn.disabled = false; }, 6000);
     } else { throw new Error('Error'); }
   } catch(err) {
     // Fallback to WhatsApp

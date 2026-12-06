@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-2D7LXD1G96"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-2D7LXD1G96');
+</script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="robots" content="noindex, nofollow" />
+<title>Book your discovery call | Nana Boateng</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+<style>
+:root{--ink:#111110;--text:#2C2B29;--mid:#6B6862;--light:#9A9690;--border:#E2E0DC;--off:#F7F6F3;--gold:#B8963E;--gold-l:rgba(184,150,62,.10)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--off);color:var(--text);font:400 16px/1.6 Inter,system-ui,sans-serif;min-height:100vh}
+.top{background:#fff;border-bottom:1px solid var(--border)}
+.top div{max-width:760px;margin:0 auto;padding:18px 22px}
+.top a{font:800 19px 'Plus Jakarta Sans',sans-serif;color:var(--ink);text-decoration:none}
+.top a span{color:var(--gold)}
+main{max-width:760px;margin:0 auto;padding:40px 22px 80px}
+.eyebrow{font:600 12px Inter;letter-spacing:.16em;text-transform:uppercase;color:var(--gold)}
+h1{font:800 clamp(28px,6vw,40px)/1.15 'Plus Jakarta Sans',sans-serif;color:var(--ink);margin:10px 0 12px}
+.lead{color:var(--mid);margin-bottom:28px}
+.facts{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:30px}
+.facts span{background:#fff;border:1px solid var(--border);border-radius:30px;padding:7px 14px;font-size:14px;color:var(--text)}
+.slots{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px}
+.slot{background:#fff;border:2px solid var(--border);border-radius:14px;padding:16px 18px;text-align:left;cursor:pointer;font:inherit;color:inherit;transition:border-color .15s,transform .15s}
+.slot:hover{border-color:var(--ink)}
+.slot.sel{border-color:var(--gold);background:var(--gold-l)}
+.slot b{display:block;font:700 17px 'Plus Jakarta Sans',sans-serif;color:var(--ink)}
+.slot small{display:block;color:var(--mid);font-size:14px}
+.slot em{display:block;font-style:normal;color:var(--light);font-size:12.5px;margin-top:4px}
+.bar{position:sticky;bottom:0;margin-top:26px;background:var(--off);padding:14px 0}
+.btn{display:inline-block;width:100%;padding:16px 22px;border-radius:10px;border:0;background:var(--ink);color:#fff;font:700 16px Inter;cursor:pointer;text-decoration:none;text-align:center}
+.btn[disabled]{opacity:.35;cursor:not-allowed}
+.btn.gold{background:var(--gold)}
+.card{background:#fff;border:1px solid var(--border);border-radius:16px;padding:28px}
+.when{background:var(--ink);color:#fff;border-radius:12px;padding:18px 20px;margin:18px 0}
+.when span{font:700 11px Inter;letter-spacing:.14em;color:var(--gold)}
+.when b{display:block;font:700 20px 'Plus Jakarta Sans',sans-serif;margin-top:4px}
+.when small{display:block;color:#bbb;font-size:14px;margin-top:2px}
+.muted{color:var(--mid);font-size:14px}
+.err{color:#B3261E;margin-top:14px;font-size:15px}
+.spin{width:28px;height:28px;border:3px solid var(--border);border-top-color:var(--ink);border-radius:50%;animation:s 1s linear infinite;margin:30px auto}
+@keyframes s{to{transform:rotate(360deg)}}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<header class="top"><div><a href="/">Nana Boateng<span>.</span></a></div></header>
+<main>
+  <div id="loading"><div class="spin"></div></div>
+
+  <section id="pick" hidden>
+    <div class="eyebrow">Free discovery call</div>
+    <h1 id="hello">Pick a time that suits you</h1>
+    <p class="lead">A relaxed 30-minute conversation on Google Meet about where your business is and where you want it to go. No cost, no pressure.</p>
+    <div class="facts"><span>30 minutes</span><span>Google Meet</span><span>Tue · Thu · Sat, 6:30 PM Ghana time</span></div>
+    <div class="slots" id="slots"></div>
+    <p class="muted" id="none" hidden>All upcoming slots are taken. Reply to my email or message me on WhatsApp and we'll find a time.</p>
+    <div class="bar"><button class="btn" id="confirm" disabled>Choose a time above</button><p class="err" id="err" hidden></p></div>
+  </section>
+
+  <section id="done" hidden>
+    <div class="card">
+      <div class="eyebrow">You're booked</div>
+      <h1 id="doneHi">See you soon!</h1>
+      <div class="when"><span>DISCOVERY CALL</span><b id="doneWhen"></b><small id="doneLocal"></small></div>
+      <p>A calendar invite with the Google Meet link is on its way to your email. You'll also get a reminder 5 minutes before we start.</p>
+      <p style="margin:22px 0"><a class="btn gold" id="meet" href="#" target="_blank" rel="noopener">Google Meet link</a></p>
+      <p class="muted">Before the call, think about where your business is today and the one result you most want in the next 90 days.</p>
+    </div>
+  </section>
+
+  <section id="bad" hidden>
+    <div class="card">
+      <h1>This booking link doesn't work</h1>
+      <p class="muted" style="margin-bottom:22px">It may be incomplete or expired. Send me a message and I'll get back to you with a booking link.</p>
+      <a class="btn" href="/#contact">Contact Nana</a>
+    </div>
+  </section>
+</main>
+<script>
+// Paste the Apps Script web app URL (ending in /exec) here:
+const BOOKING_API = '';
+
+const $ = id => document.getElementById(id);
+const token = new URLSearchParams(location.search).get('t') || '';
+let chosen = null, lastName = '';
+
+function show(id){ ['loading','pick','done','bad'].forEach(s => $(s).hidden = s !== id); }
+function localLabel(iso){
+  try{
+    const tz = Intl.DateTimeFormat().resolvedOptions().timeZone;
+    if (tz === 'Africa/Accra' || new Date(iso).getTimezoneOffset() === 0) return '';
+    return 'Your time: ' + new Date(iso).toLocaleString([], {weekday:'long', day:'numeric', month:'long', hour:'numeric', minute:'2-digit'});
+  }catch(e){ return ''; }
+}
+function showDone(b){
+  $('doneHi').textContent = 'See you soon' + (lastName ? ', ' + lastName.split(' ')[0] : '') + '!';
+  $('doneWhen').textContent = b.label + ' (Ghana time)';
+  $('doneLocal').textContent = localLabel(b.start);
+  if (b.meet) $('meet').href = b.meet; else $('meet').hidden = true;
+  show('done');
+  gtag('event', 'discovery_call_booked');
+}
+
+async function load(){
+  if (!token || !BOOKING_API) return show('bad');
+  try{
+    const r = await fetch(BOOKING_API + '?action=slots&t=' + encodeURIComponent(token));
+    const d = await r.json();
+    if (!d.ok) return show('bad');
+    lastName = d.name || '';
+    if (d.booked) return showDone(d.booked);
+    $('hello').textContent = (lastName ? lastName.split(' ')[0] + ', pick' : 'Pick') + ' a time that suits you';
+    const box = $('slots');
+    (d.slots || []).forEach(s => {
+      const [day, time] = s.label.split(', ');
+      const b = document.createElement('button');
+      b.className = 'slot';
+      b.innerHTML = '<b>' + day + '</b><small>' + time + ' · Ghana time</small>' + (localLabel(s.start) ? '<em>' + localLabel(s.start) + '</em>' : '');
+      b.onclick = () => {
+        document.querySelectorAll('.slot').forEach(x => x.classList.remove('sel'));
+        b.classList.add('sel'); chosen = s;
+        $('confirm').disabled = false; $('confirm').textContent = 'Confirm ' + day;
+      };
+      box.appendChild(b);
+    });
+    $('none').hidden = (d.slots || []).length > 0;
+    show('pick');
+  }catch(e){ show('bad'); }
+}
+
+$('confirm').onclick = async () => {
+  if (!chosen) return;
+  const btn = $('confirm'); btn.disabled = true; btn.textContent = 'Booking…'; $('err').hidden = true;
+  try{
+    const r = await fetch(BOOKING_API, { method:'POST', headers:{'Content-Type':'text/plain;charset=utf-8'}, body: JSON.stringify({action:'book', t:token, start:chosen.start}) });
+    const d = await r.json();
+    if (d.ok && d.booked) return showDone(d.booked);
+    throw new Error(d.error || 'failed');
+  }catch(e){
+    $('err').hidden = false;
+    $('err').textContent = String(e.message) === 'slot_taken' ? 'Someone just took that time. Please pick another.' : 'Something went wrong. Please try again.';
+    if (String(e.message) === 'slot_taken'){ chosen = null; document.querySelector('.slot.sel')?.remove(); btn.textContent = 'Choose a time above'; }
+    else { btn.disabled = false; btn.textContent = 'Try again'; }
+  }
+};
+load();
+</script>
+</body>
+</html>
