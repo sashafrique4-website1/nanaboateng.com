@@ -9,42 +9,67 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
 <style>
-:root{--ink:#111110;--text:#2C2B29;--mid:#6B6862;--light:#9A9690;--border:#E2E0DC;--off:#F7F6F3;--gold:#B8963E}
-*{box-sizing:border-box}
-body{margin:0;background:var(--off);color:var(--text);font:400 16px/1.6 Inter,system-ui,sans-serif}
-.top{border-bottom:1px solid var(--border);background:#fff}
-.top div{max-width:1100px;margin:0 auto;padding:16px 20px;display:flex;justify-content:space-between;align-items:center}
-.top a{text-decoration:none;font:700 17px 'Plus Jakarta Sans',sans-serif;color:var(--ink)}
-.top button{background:none;border:0;color:var(--mid);font:500 14px Inter,sans-serif;cursor:pointer}
-main{max-width:1100px;margin:0 auto;padding:32px 20px 60px}
-.eyebrow{font:600 12px Inter,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
-h1{font:800 clamp(28px,5vw,40px)/1.15 'Plus Jakarta Sans',sans-serif;color:var(--ink);margin:8px 0 12px}
-p.lead{color:var(--mid);margin:0 0 24px}
+:root{--ink:#111110;--text:#2C2B29;--mid:#6B6862;--light:#9A9690;--border:#E2E0DC;--off:#F7F6F3;--stone:#EEECE8;--gold:#B8963E;--gold-l:rgba(184,150,62,.14)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--off);color:var(--text);font:400 15px/1.55 Inter,system-ui,sans-serif}
+.top{border-bottom:1px solid var(--border);background:#fff;position:sticky;top:0;z-index:5}
+.top div{max-width:1100px;margin:0 auto;padding:14px 18px;display:flex;justify-content:space-between;align-items:center}
+.top a{text-decoration:none;font:800 17px 'Plus Jakarta Sans',sans-serif;color:var(--ink)}
+.top a span{color:var(--gold)}
+.top button{background:none;border:0;color:var(--mid);font:500 14px Inter;cursor:pointer}
+main{max-width:1100px;margin:0 auto;padding:26px 18px 60px}
+.eyebrow{font:600 11.5px Inter;letter-spacing:.16em;text-transform:uppercase;color:var(--gold)}
+h1{font:800 clamp(26px,5vw,36px)/1.15 'Plus Jakarta Sans',sans-serif;color:var(--ink);margin:6px 0 4px}
 .lock{max-width:380px;margin:12vh auto 0;background:#fff;border:1px solid var(--border);border-radius:14px;padding:28px}
-.lock h1{font-size:26px}
-input{width:100%;padding:13px 14px;border:1px solid var(--border);border-radius:8px;font:400 16px Inter,sans-serif;margin:8px 0 12px}
-.btn{display:inline-block;padding:13px 20px;border-radius:8px;background:var(--ink);color:#fff;text-decoration:none;font:600 15px Inter,sans-serif;border:1px solid var(--ink);cursor:pointer}
-.btn.o{background:#fff;color:var(--ink)}
-.lock .btn{width:100%}
+.lock h1{font-size:26px;margin-bottom:10px}
+input{width:100%;padding:13px 14px;border:1px solid var(--border);border-radius:8px;font:400 16px Inter;margin:8px 0 12px}
+.btn{display:inline-block;width:100%;padding:13px 20px;border-radius:8px;background:var(--ink);color:#fff;font:600 15px Inter;border:0;cursor:pointer}
 .err{color:#B3261E;font-size:14px;min-height:20px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;margin:0 0 28px}
-.card{display:block;background:#fff;border:1px solid var(--border);border-radius:12px;padding:18px;text-decoration:none;color:var(--text)}
-.card b{display:block;font:700 16px 'Plus Jakarta Sans',sans-serif;color:var(--ink);margin-bottom:4px}
-.card span{font-size:14px;color:var(--mid)}
-.frame{background:#fff;border:1px solid var(--border);border-radius:12px;overflow:hidden}
-.frame iframe{display:block;width:100%;height:85vh;min-height:640px;border:0}
-.note{background:#fff;border:1px dashed var(--border);border-radius:12px;padding:20px;color:var(--mid);font-size:15px}
-.note ol{padding-left:20px;margin:8px 0 0}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin:14px 0 20px}
+.tabs{display:inline-flex;background:#fff;border:1px solid var(--border);border-radius:30px;padding:4px}
+.tabs button{border:0;background:none;padding:8px 16px;border-radius:24px;font:600 14px Inter;color:var(--mid);cursor:pointer}
+.tabs button.on{background:var(--ink);color:#fff}
+.live{display:inline-flex;align-items:center;gap:8px;background:#fff;border:1px solid var(--border);border-radius:30px;padding:8px 14px;font:600 14px Inter}
+.live i{width:9px;height:9px;border-radius:50%;background:#2E9E5B;box-shadow:0 0 0 4px rgba(46,158,91,.15)}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:12px}
+@media(max-width:760px){.kpis{grid-template-columns:repeat(2,1fr)}}
+.kpi{background:#fff;border:1px solid var(--border);border-radius:14px;padding:16px 18px}
+.kpi small{display:block;color:var(--mid);font-size:13px}
+.kpi b{display:block;font:800 30px/1.2 'Plus Jakarta Sans',sans-serif;color:var(--ink);margin-top:4px}
+.kpi em{font-style:normal;font-size:12.5px;color:var(--light)}
+.today{background:var(--ink);color:#fff;border-radius:14px;padding:14px 18px;display:flex;flex-wrap:wrap;gap:6px 26px;margin-bottom:22px;font-size:14px}
+.today span{color:var(--gold);font:600 11.5px Inter;letter-spacing:.14em;text-transform:uppercase;width:100%}
+.today b{font:700 18px 'Plus Jakarta Sans',sans-serif}
+.card{background:#fff;border:1px solid var(--border);border-radius:14px;padding:18px 20px}
+.card h3{font:700 16px 'Plus Jakarta Sans',sans-serif;color:var(--ink);margin-bottom:12px;display:flex;justify-content:space-between;align-items:baseline}
+.card h3 small{font:500 12.5px Inter;color:var(--light)}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
+@media(max-width:760px){.cols{grid-template-columns:1fr}}
+.row{position:relative;display:flex;justify-content:space-between;gap:10px;padding:8px 10px;border-radius:7px;margin-bottom:4px;font-size:14px;overflow:hidden}
+.row .fill{position:absolute;left:0;top:0;bottom:0;background:var(--gold-l);border-radius:7px}
+.row span,.row b{position:relative;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.row b{font-weight:600;color:var(--ink);flex:none}
+.empty{color:var(--light);font-size:14px}
+.legend{display:flex;gap:16px;font-size:12.5px;color:var(--mid)}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;vertical-align:-1px}
+svg text{font:11px Inter;fill:#9A9690}
+.clicks{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:12px}
+.clicks div{background:var(--off);border-radius:10px;padding:10px 12px}
+.clicks small{display:block;color:var(--mid);font-size:12.5px}
+.clicks b{font:800 22px 'Plus Jakarta Sans',sans-serif;color:var(--ink)}
+.foot{color:var(--light);font-size:12.5px;margin-top:18px;text-align:center}
+.spin{width:28px;height:28px;border:3px solid var(--border);border-top-color:var(--ink);border-radius:50%;animation:s 1s linear infinite;margin:50px auto}
+@keyframes s{to{transform:rotate(360deg)}}
+.note{background:#fff;border:1px dashed var(--border);border-radius:12px;padding:16px 18px;color:var(--mid);font-size:14px}
 [hidden]{display:none!important}
 </style>
 </head>
 <body>
-
-<header class="top"><div><a href="/">Nana Boateng</a><button id="logout" hidden>Lock</button></div></header>
+<header class="top"><div><a href="/">Nana Boateng<span>.</span></a><button id="logout" hidden>Lock</button></div></header>
 
 <section class="lock" id="lock">
   <div class="eyebrow">Private</div>
-  <h1>Website insights</h1>
+  <h1>Website stats</h1>
   <form id="f">
     <label for="pw" style="font-size:14px;color:var(--mid)">Password</label>
     <input id="pw" type="password" autocomplete="current-password" autofocus />
@@ -54,51 +79,136 @@ input{width:100%;padding:13px 14px;border:1px solid var(--border);border-radius:
 </section>
 
 <main id="dash" hidden>
-  <div class="eyebrow">Private dashboard</div>
-  <h1>Who's visiting nanaboateng.com</h1>
-  <p class="lead">Visits, locations, traffic sources and every button click, from Google Analytics.</p>
-
-
-  <div class="frame" id="frame" hidden></div>
-  <div class="note" id="setup" hidden>Report not connected.</div>
+  <div class="eyebrow">nanaboateng.com</div>
+  <h1>Who's visiting</h1>
+  <div class="bar">
+    <div class="tabs" id="tabs"><button data-d="7">7 days</button><button data-d="28" class="on">28 days</button><button data-d="90">90 days</button></div>
+    <div class="live"><i></i><span id="live">— on the site now</span></div>
+  </div>
+  <div id="loading"><div class="spin"></div></div>
+  <div class="note" id="problem" hidden></div>
+  <div id="content" hidden>
+    <div class="kpis">
+      <div class="kpi"><small>Visitors</small><b id="k-users">—</b><em id="k-new"></em></div>
+      <div class="kpi"><small>Page views</small><b id="k-views">—</b><em id="k-ppv"></em></div>
+      <div class="kpi"><small>Visits</small><b id="k-sessions">—</b><em>sessions</em></div>
+      <div class="kpi"><small>Avg. time per visit</small><b id="k-time">—</b><em>minutes:seconds</em></div>
+    </div>
+    <div class="today"><span>Today</span><div><b id="t-users">0</b> visitors</div><div><b id="t-views">0</b> page views</div><div><b id="t-sessions">0</b> visits</div></div>
+    <div class="card">
+      <h3>Daily visitors <span class="legend"><span><i style="background:#111110"></i>Visitors</span><span><i style="background:#B8963E"></i>Page views</span></span></h3>
+      <div id="chart"></div>
+    </div>
+    <div class="cols">
+      <div class="card"><h3>Clicks <small id="rangeLbl"></small></h3>
+        <div class="clicks"><div><small>Calculator</small><b id="c-calc">0</b></div><div><small>All buttons</small><b id="c-btn">0</b></div><div><small>Calls booked</small><b id="c-book">0</b></div></div>
+        <div id="l-buttons"></div></div>
+      <div class="card"><h3>Top pages</h3><div id="l-pages"></div></div>
+      <div class="card"><h3>Countries</h3><div id="l-countries"></div></div>
+      <div class="card"><h3>Cities</h3><div id="l-cities"></div></div>
+      <div class="card"><h3>Where visitors came from</h3><div id="l-sources"></div></div>
+      <div class="card"><h3>Devices</h3><div id="l-devices"></div></div>
+    </div>
+    <p class="foot" id="updated"></p>
+  </div>
 </main>
 
 <script>
-// Only a SHA-256 hash of the password is stored here, never the password itself.
 var PASS_HASH = '83392e11204ded0c6c7c84a66fbb970653c04283e51101cc2ef0e6447df3184c';
-// Paste the Looker Studio embed URL here (https://lookerstudio.google.com/embed/reporting/...)
-var LOOKER_EMBED_URL = 'https://datastudio.google.com/embed/reporting/6cfdabce-cd2e-4373-a373-cef94dfbd202/page/Lp1EG';
-var KEY = 'nb_stats_ok';
+// Same Apps Script web app as the booking system:
+var STATS_API = 'https://script.google.com/macros/s/AKfycbxryihkcNYf7v7G5mLov4STWI95mxP365L5XwVoR7VoCLL5rIzussAMlmTITvP20NI-/exec';
+var KEY = 'nb_stats_pw', days = 28, pw = '';
 
-function sha256(s){
-  return crypto.subtle.digest('SHA-256', new TextEncoder().encode(s)).then(function(b){
-    return Array.from(new Uint8Array(b)).map(function(x){return x.toString(16).padStart(2,'0')}).join('');
-  });
+var $ = function(id){ return document.getElementById(id); };
+function sha256(s){ return crypto.subtle.digest('SHA-256', new TextEncoder().encode(s)).then(function(b){ return Array.from(new Uint8Array(b)).map(function(x){ return x.toString(16).padStart(2,'0'); }).join(''); }); }
+function store(v){ try { if (v === undefined) return sessionStorage.getItem(KEY); if (v) sessionStorage.setItem(KEY, v); else sessionStorage.removeItem(KEY); } catch(e) {} }
+function n(x){ return Number(x || 0).toLocaleString(); }
+function esc(s){ return String(s).replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
+var PAGE_NAMES = {'/':'Home','/outfit-costing.html':'Outfit costing calculator','/videos.html':'Videos','/book.html':'Book a discovery call','/stats.html':'Stats (you)'};
+var SRC_NAMES = {'(direct)':'Direct / WhatsApp / apps','google':'Google search','l.facebook.com':'Facebook','m.facebook.com':'Facebook','lm.facebook.com':'Facebook','facebook.com':'Facebook','l.instagram.com':'Instagram','instagram.com':'Instagram','tiktok.com':'TikTok','linkedin.com':'LinkedIn','lnkd.in':'LinkedIn','t.co':'X / Twitter','bing':'Bing search','youtube.com':'YouTube','chatgpt.com':'ChatGPT'};
+
+function list(id, items, labelFn){
+  var el = $(id);
+  if (!items || !items.length){ el.innerHTML = '<p class="empty">No data yet for this period.</p>'; return; }
+  var max = Math.max.apply(null, items.map(function(r){ return r[1]; })) || 1;
+  el.innerHTML = items.map(function(r){
+    var label = labelFn ? labelFn(r[0]) : r[0];
+    return '<div class="row"><div class="fill" style="width:' + (100 * r[1] / max).toFixed(1) + '%"></div><span>' + esc(label) + '</span><b>' + n(r[1]) + '</b></div>';
+  }).join('');
 }
-function store(get, val){
-  try { if (get) return sessionStorage.getItem(KEY); if (val) sessionStorage.setItem(KEY, val); else sessionStorage.removeItem(KEY); } catch(e) {}
+
+function chart(trend){
+  var el = $('chart');
+  if (!trend.length){ el.innerHTML = '<p class="empty">No visits yet in this period.</p>'; return; }
+  var W = Math.max(320, el.clientWidth || 600), H = 220, pl = 34, pr = 10, pt = 10, pb = 26;
+  var max = Math.max(1, Math.max.apply(null, trend.map(function(d){ return Math.max(d.users, d.views); })));
+  var step = Math.pow(10, Math.floor(Math.log10(max))); var top = Math.ceil(max / step) * step; if (top / step > 6) step *= 2; top = Math.ceil(max / step) * step;
+  var x = function(i){ return pl + (trend.length === 1 ? (W - pl - pr) / 2 : i * (W - pl - pr) / (trend.length - 1)); };
+  var y = function(v){ return pt + (H - pt - pb) * (1 - v / top); };
+  var grid = '';
+  for (var g = 0; g <= top; g += step) grid += '<line x1="' + pl + '" x2="' + (W - pr) + '" y1="' + y(g) + '" y2="' + y(g) + '" stroke="#EEECE8"/><text x="' + (pl - 6) + '" y="' + (y(g) + 4) + '" text-anchor="end">' + g + '</text>';
+  var path = function(key){ return trend.map(function(d, i){ return (i ? 'L' : 'M') + x(i).toFixed(1) + ' ' + y(d[key]).toFixed(1); }).join(' '); };
+  var area = path('users') + ' L' + x(trend.length - 1) + ' ' + y(0) + ' L' + x(0) + ' ' + y(0) + ' Z';
+  var lbl = '', every = Math.ceil(trend.length / 7);
+  trend.forEach(function(d, i){ if (i % every === 0 || i === trend.length - 1){ var dt = new Date(d.date.slice(0,4) + '-' + d.date.slice(4,6) + '-' + d.date.slice(6,8)); lbl += '<text x="' + x(i) + '" y="' + (H - 6) + '" text-anchor="middle">' + dt.toLocaleDateString([], {day:'numeric', month:'short'}) + '</text>'; } });
+  var dots = trend.map(function(d, i){ return '<circle cx="' + x(i) + '" cy="' + y(d.users) + '" r="3" fill="#111110"><title>' + d.date.slice(6,8) + '/' + d.date.slice(4,6) + ': ' + d.users + ' visitors, ' + d.views + ' page views</title></circle>'; }).join('');
+  el.innerHTML = '<svg width="100%" viewBox="0 0 ' + W + ' ' + H + '" style="display:block">' + grid +
+    '<path d="' + area + '" fill="rgba(17,17,16,.06)"/><path d="' + path('views') + '" fill="none" stroke="#B8963E" stroke-width="2" stroke-dasharray="5 4"/>' +
+    '<path d="' + path('users') + '" fill="none" stroke="#111110" stroke-width="2.5"/>' + dots + lbl + '</svg>';
 }
+
+function render(d){
+  $('loading').hidden = true; $('problem').hidden = true; $('content').hidden = false;
+  var r = d.range || {}, t = d.today || {};
+  $('live').textContent = n(d.live) + (d.live === 1 ? ' person' : ' people') + ' on the site now';
+  $('k-users').textContent = n(r.users); $('k-new').textContent = n(r.newUsers) + ' new';
+  $('k-views').textContent = n(r.views); $('k-ppv').textContent = r.users ? (r.views / r.users).toFixed(1) + ' pages per visitor' : '';
+  $('k-sessions').textContent = n(r.sessions);
+  var s = r.avgSec || 0; $('k-time').textContent = Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0');
+  $('t-users').textContent = n(t.users); $('t-views').textContent = n(t.views); $('t-sessions').textContent = n(t.sessions);
+  $('rangeLbl').textContent = 'last ' + d.days + ' days';
+  $('c-calc').textContent = n(d.events.calculator); $('c-btn').textContent = n(d.events.buttons); $('c-book').textContent = n(d.events.bookings);
+  chart(d.trend || []);
+  list('l-buttons', d.topButtons, null);
+  if (!d.topButtons || !d.topButtons.length) $('l-buttons').innerHTML = '<p class="empty">Button names appear here once "click_label" is added as a custom dimension in Google Analytics.</p>';
+  list('l-pages', d.pages, function(p){ return PAGE_NAMES[p] || (p.indexOf('/post-') === 0 ? 'Blog: ' + p.replace('/post-','').replace('.html','').replace(/-/g,' ') : p); });
+  list('l-countries', d.countries); list('l-cities', d.cities, function(c){ return c === '(not set)' ? 'Unknown' : c; });
+  list('l-sources', d.sources, function(s){ return SRC_NAMES[s] || s; });
+  list('l-devices', d.devices, function(s){ return s.charAt(0).toUpperCase() + s.slice(1); });
+  $('updated').textContent = 'Updated ' + new Date(d.updated).toLocaleString() + ' · refreshes every 5 minutes';
+  $('loading').hidden = true; $('problem').hidden = true; $('content').hidden = false;
+}
+
+function load(){
+  $('loading').hidden = false; $('content').hidden = true; $('problem').hidden = true;
+  fetch(STATS_API, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ action: 'stats', k: pw, days: days }) })
+    .then(function(r){ return r.json(); })
+    .then(function(d){
+      if (d.ok) return render(d);
+      $('loading').hidden = true; $('problem').hidden = false;
+      $('problem').textContent = d.error === 'unauthorised' ? 'Password not accepted by the stats service.' :
+        'Could not load stats: ' + d.error + '. Check that the script has access to Google Analytics.';
+    })
+    .catch(function(){ $('loading').hidden = true; $('problem').hidden = false; $('problem').textContent = 'Could not reach the stats service. Check your connection and refresh.'; });
+}
+
 function show(){
-  document.getElementById('lock').hidden = true;
-  document.getElementById('dash').hidden = false;
-  document.getElementById('logout').hidden = false;
-  if (LOOKER_EMBED_URL) {
-    var fr = document.getElementById('frame');
-    fr.innerHTML = '<iframe src="' + LOOKER_EMBED_URL + '" allowfullscreen sandbox="allow-storage-access-by-user-activation allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox"></iframe>';
-    fr.hidden = false;
-  } else {
-    document.getElementById('setup').hidden = false;
-  }
+  $('lock').hidden = true; $('dash').hidden = false; $('logout').hidden = false;
+  load();
 }
-document.getElementById('f').addEventListener('submit', function(e){
+document.querySelectorAll('#tabs button').forEach(function(b){
+  b.onclick = function(){ document.querySelectorAll('#tabs button').forEach(function(x){ x.classList.remove('on'); }); b.classList.add('on'); days = Number(b.dataset.d); load(); };
+});
+$('f').addEventListener('submit', function(e){
   e.preventDefault();
-  sha256(document.getElementById('pw').value).then(function(h){
-    if (h === PASS_HASH) { store(false, '1'); show(); }
-    else { document.getElementById('err').textContent = 'Wrong password.'; }
+  var v = $('pw').value;
+  sha256(v).then(function(h){
+    if (h === PASS_HASH){ pw = v; store(v); show(); }
+    else { $('err').textContent = 'Wrong password.'; }
   });
 });
-document.getElementById('logout').addEventListener('click', function(){ store(false, null); location.reload(); });
-if (store(true) === '1') show();
+$('logout').onclick = function(){ store(null); location.reload(); };
+var saved = store(); if (saved){ sha256(saved).then(function(h){ if (h === PASS_HASH){ pw = saved; show(); } }); }
 </script>
 </body>
 </html>
