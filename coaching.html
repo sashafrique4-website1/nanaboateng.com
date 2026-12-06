@@ -101,6 +101,35 @@ footer a{color:var(--gold);text-decoration:none}
 .spin{width:26px;height:26px;border:3px solid var(--border);border-top-color:var(--ink);border-radius:50%;animation:s 1s linear infinite;margin:20px auto}
 @keyframes s{to{transform:rotate(360deg)}}
 [hidden]{display:none!important}
+
+/* ---------- mobile ---------- */
+.sticky{position:fixed;left:0;right:0;bottom:0;z-index:20;background:rgba(17,17,16,.96);padding:12px 16px calc(12px + env(safe-area-inset-bottom));display:none;transform:translateY(110%);transition:transform .25s}
+.sticky.show{transform:none}
+.sticky a{display:block;text-align:center;background:var(--gold);color:var(--ink);font:700 16px Inter;text-decoration:none;padding:14px;border-radius:10px}
+@media(max-width:640px){
+  body{font-size:16px}
+  .wrap{padding:0 18px}
+  .top .wrap{padding-top:12px;padding-bottom:12px}
+  .top a.cta-sm{display:none}
+  .hero{padding:40px 0 44px}
+  h1{font-size:34px;margin:12px 0 14px}
+  .hero p{font-size:16.5px}
+  .hero .btn,.closing .btn{display:block;text-align:center;width:100%}
+  section.block{padding:40px 0}
+  h2{font-size:26px;margin-bottom:16px}
+  .pains li{padding:14px 14px 14px 42px;font-size:15.5px}
+  .pains li:before{left:16px;top:24px}
+  .step{padding:16px 16px 16px 62px;font-size:15.5px}
+  .step:before{left:16px;top:12px;font-size:26px}
+  .step b{font-size:17px}
+  .tool{padding:20px}
+  .tool a{display:block;width:100%;text-align:center}
+  .card{padding:18px}
+  .slots{grid-template-columns:1fr}
+  .closing{padding:44px 0 110px}
+  footer{padding-bottom:100px}
+  .sticky{display:block}
+}
 </style>
 </head>
 <body>
@@ -222,8 +251,18 @@ footer a{color:var(--gold);text-decoration:none}
 </section>
 
 <footer><a href="/">nanaboateng.com</a> · Accra, Ghana</footer>
+<div class="sticky" id="sticky"><a href="#book">Book my free call · It's free</a></div>
 
 <script>
+
+// Mobile: show the sticky "Book" bar after the hero, hide it while the booking form is on screen
+(function(){
+  const bar = document.getElementById('sticky'), hero = document.querySelector('.hero'), book = document.getElementById('book');
+  let pastHero = false, atBook = false;
+  const upd = () => bar.classList.toggle('show', pastHero && !atBook);
+  new IntersectionObserver(e => { pastHero = !e[0].isIntersecting; upd(); }).observe(hero);
+  new IntersectionObserver(e => { atBook = e[0].isIntersecting; upd(); }, { threshold: 0.05 }).observe(book);
+})();
 const API = 'https://script.google.com/macros/s/AKfycbxryihkcNYf7v7G5mLov4STWI95mxP365L5XwVoR7VoCLL5rIzussAMlmTITvP20NI-/exec';
 const $ = id => document.getElementById(id);
 let token = '', chosen = null, first = '';
