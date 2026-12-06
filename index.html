@@ -2915,15 +2915,6 @@ ul, ol { list-style: none; }
             </div>
           </div>
 
-          <div class="contact__item">
-            <div class="contact__item-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.6 3.39 2 2 0 0 1 3.57 1h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.5A16 16 0 0 0 15.5 16.09l.92-.92a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
-            </div>
-            <div>
-              <span class="contact__item-label">WhatsApp</span>
-              <a href="https://wa.me/233538820081" class="contact__item-value" target="_blank" rel="noopener noreferrer">+233 53 882 0081</a>
-            </div>
-          </div>
 
           <div class="contact__item">
             <div class="contact__item-icon" aria-hidden="true">
@@ -3064,7 +3055,6 @@ ul, ol { list-style: none; }
           <li><a href="https://www.youtube.com/@nanaboatenggrowth" target="_blank" rel="noopener noreferrer">YouTube</a></li>
           <li><a href="https://www.tiktok.com/@naboat54" target="_blank" rel="noopener noreferrer">TikTok</a></li>
           <li><a href="https://x.com/Naboat54" target="_blank" rel="noopener noreferrer">X / Twitter</a></li>
-          <li><a href="https://wa.me/233538820081" target="_blank" rel="noopener noreferrer">WhatsApp</a></li>
         </ul>
       </div>
 
@@ -3172,10 +3162,10 @@ form.addEventListener('submit', async (e) => {
       setTimeout(() => { submitBtn.textContent = 'Send Inquiry'; submitBtn.disabled = false; }, 6000);
     } else { throw new Error('Error'); }
   } catch(err) {
-    // Fallback to WhatsApp
-    const msg = encodeURIComponent(`Hi Nana, I'd like to enquire about *${data.service}*.\n\nName: ${data.name}\nOrg: ${data.organisation}\nEmail: ${data.email}\n\n${data.message}`);
-    window.open(`https://wa.me/233538820081?text=${msg}`, '_blank');
-    submitBtn.textContent = 'Redirected to WhatsApp';
+    // Fallback to email
+    const body = encodeURIComponent(`Hi Nana, I'd like to enquire about ${data.service}.\n\nName: ${data.name}\nOrg: ${data.organisation}\nEmail: ${data.email}\n\n${data.message}`);
+    window.location.href = `mailto:hello@nanaboateng.com?subject=${encodeURIComponent('Enquiry: ' + data.service)}&body=${body}`;
+    submitBtn.textContent = 'Opening your email app...';
     setTimeout(() => { submitBtn.textContent = 'Send Inquiry'; submitBtn.disabled = false; }, 3000);
   }
 });
@@ -3246,13 +3236,12 @@ if (bookOrderForm) {
         throw new Error('Form error');
       }
     } catch(err) {
-      // Fallback — open WhatsApp with order details
-      const msg = encodeURIComponent(
-        `📦 *Book Order*\nName: ${data.name}\nQty: ${data.quantity}\nEmail: ${data.email}\nPhone: ${data.phone}\nDelivery: ${data.delivery}\nNote: ${data.note}`
+      // Fallback — open an email with the order details
+      const body = encodeURIComponent(
+        `Book Order\nName: ${data.name}\nQty: ${data.quantity}\nEmail: ${data.email}\nPhone: ${data.phone}\nDelivery: ${data.delivery}\nNote: ${data.note}`
       );
-      window.open(`https://wa.me/233538820081?text=${msg}`, '_blank');
-      btn.textContent = 'Redirected to WhatsApp. Send the message to complete your order.';
-      btn.style.background = '#25D366';
+      window.location.href = `mailto:hello@nanaboateng.com?subject=${encodeURIComponent('Book order: ' + data.name)}&body=${body}`;
+      btn.textContent = 'Opening your email app. Send the email to complete your order.';
       btn.disabled = false;
     }
   });
