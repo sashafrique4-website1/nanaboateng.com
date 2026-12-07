@@ -1,7 +1,7 @@
 User-agent: *
 Allow: /
-Disallow: /admin.html
-Disallow: /stats.html
+Disallow: /admin
+Disallow: /stats
+Disallow: /book
 
 Sitemap: https://nanaboateng.com/sitemap.xml
-Disallow: /book.html

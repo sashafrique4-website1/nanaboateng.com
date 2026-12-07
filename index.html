@@ -2153,7 +2153,7 @@ ul, ol { list-style: none; }
         <a href="#work" role="listitem" data-page="work">Work</a>
         <a href="#gallery" role="listitem" data-page="gallery">Gallery</a>
         <a href="#insights" role="listitem" data-page="insights">Insights</a>
-        <a href="/videos.html" role="listitem">Videos</a>
+        <a href="/videos" role="listitem">Videos</a>
         <a href="#contact" role="listitem" data-page="contact">Contact</a>
       </div>
 
@@ -2179,8 +2179,8 @@ ul, ol { list-style: none; }
   <a href="#events" class="nav__mobile-link">Events</a>
   <a href="#gallery" class="nav__mobile-link" data-page="gallery">Gallery</a>
   <a href="#insights" class="nav__mobile-link" data-page="insights">Insights</a>
-  <a href="/videos.html" class="nav__mobile-link">Videos</a>
-  <a href="/outfit-costing.html" class="nav__mobile-link">Free Costing Calculator</a>
+  <a href="/videos" class="nav__mobile-link">Videos</a>
+  <a href="/outfit-costing" class="nav__mobile-link">Free Costing Calculator</a>
   <a href="#contact" class="nav__mobile-link" data-page="contact">Contact</a>
   <a href="#contact" class="btn btn--primary">Work With Me</a>
 </div>
@@ -3032,8 +3032,8 @@ ul, ol { list-style: none; }
           <li><a href="#book">Book</a></li>
           <li><a href="#events">Events</a></li>
           <li><a href="#insights">Insights</a></li>
-          <li><a href="/videos.html">Videos</a></li>
-          <li><a href="/outfit-costing.html">Free Costing Calculator</a></li>
+          <li><a href="/videos">Videos</a></li>
+          <li><a href="/outfit-costing">Free Costing Calculator</a></li>
           <li><a href="#contact">Contact</a></li>
         </ul>
       </div>
@@ -3064,7 +3064,7 @@ ul, ol { list-style: none; }
       <span>© <span id="yr">2026</span> Nana Boateng · Naboat54 · Accra, Ghana</span><script>document.getElementById("yr").textContent=new Date().getFullYear()</script>
       <div class="footer__bottom-links">
         <a href="mailto:hello@nanaboateng.com">Email</a>
-        <a href="/stats.html" rel="nofollow">Stats</a>
+        <a href="/stats" rel="nofollow">Stats</a>
       </div>
     </div>
 
@@ -3453,7 +3453,7 @@ let BLOG_POSTS = [
 
       <h2>Features still matter, just in a different place</h2>
       <p>None of this means features are useless. Features are proof. Once the benefit has caught the customer&rsquo;s attention, the features make the promise believable: the fabric, the lining, the finishing, your delivery time. A good sequence is moment first, proof second, call to action last.</p>
-      <p>Two cautions. First, never promise a moment your product can&rsquo;t deliver. If your finishing is poor, no caption will save the reviews. Benefits work because they are honest descriptions of what the customer really experiences. Second, a better caption brings more people asking &ldquo;How much?&rdquo; Be ready to answer with a price that covers every cost and still leaves you a profit. If you aren&rsquo;t sure what yours should be, my <a href="/outfit-costing.html">free outfit costing calculator</a> will help you work it out in a few minutes.</p>
+      <p>Two cautions. First, never promise a moment your product can&rsquo;t deliver. If your finishing is poor, no caption will save the reviews. Benefits work because they are honest descriptions of what the customer really experiences. Second, a better caption brings more people asking &ldquo;How much?&rdquo; Be ready to answer with a price that covers every cost and still leaves you a profit. If you aren&rsquo;t sure what yours should be, my <a href="/outfit-costing">free outfit costing calculator</a> will help you work it out in a few minutes.</p>
 
       <h2>What to do this week</h2>
       <p>Take ten minutes and do this:</p>
@@ -3914,7 +3914,7 @@ function openBlogPost(postId) {
   // Point shares at the post's static share page (real OG tags for crawlers),
   // which redirects real visitors straight into the site.
   const baseOrigin = window.location.origin;
-  const shareUrl = baseOrigin + '/' + postId + '.html';
+  const shareUrl = baseOrigin + '/' + postId;
   const url = encodeURIComponent(shareUrl);
   const text = encodeURIComponent(post.title + ' by Nana Boateng');
   document.getElementById('share-whatsapp').href = `https://wa.me/?text=${text}%20${url}`;

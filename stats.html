@@ -124,7 +124,7 @@ function sha256(s){ return crypto.subtle.digest('SHA-256', new TextEncoder().enc
 function store(v){ try { if (v === undefined) return sessionStorage.getItem(KEY); if (v) sessionStorage.setItem(KEY, v); else sessionStorage.removeItem(KEY); } catch(e) {} }
 function n(x){ return Number(x || 0).toLocaleString(); }
 function esc(s){ return String(s).replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
-var PAGE_NAMES = {'/':'Home','/outfit-costing.html':'Outfit costing calculator','/videos.html':'Videos','/book.html':'Book a discovery call','/stats.html':'Stats (you)'};
+var PAGE_NAMES = {'/':'Home','/outfit-costing':'Outfit costing calculator','/videos':'Videos','/book':'Book a discovery call','/stats':'Stats (you)','/coaching':'Coaching page'};
 var SRC_NAMES = {'(direct)':'Direct / WhatsApp / apps','google':'Google search','l.facebook.com':'Facebook','m.facebook.com':'Facebook','lm.facebook.com':'Facebook','facebook.com':'Facebook','l.instagram.com':'Instagram','instagram.com':'Instagram','tiktok.com':'TikTok','linkedin.com':'LinkedIn','lnkd.in':'LinkedIn','t.co':'X / Twitter','bing':'Bing search','youtube.com':'YouTube','chatgpt.com':'ChatGPT'};
 
 function list(id, items, labelFn){
@@ -171,7 +171,7 @@ function render(d){
   chart(d.trend || []);
   list('l-buttons', d.topButtons, null);
   if (!d.topButtons || !d.topButtons.length) $('l-buttons').innerHTML = '<p class="empty">Button names appear here once "click_label" is added as a custom dimension in Google Analytics.</p>';
-  list('l-pages', d.pages, function(p){ return PAGE_NAMES[p] || (p.indexOf('/post-') === 0 ? 'Blog: ' + p.replace('/post-','').replace('.html','').replace(/-/g,' ') : p); });
+  list('l-pages', d.pages, function(p){ var q = p.replace(/\.html$/, ''); return PAGE_NAMES[q] || (q.indexOf('/post-') === 0 ? 'Blog: ' + q.replace('/post-','').replace('.html','').replace(/-/g,' ') : p); });
   list('l-countries', d.countries); list('l-cities', d.cities, function(c){ return c === '(not set)' ? 'Unknown' : c; });
   list('l-sources', d.sources, function(s){ return SRC_NAMES[s] || s; });
   list('l-devices', d.devices, function(s){ return s.charAt(0).toUpperCase() + s.slice(1); });
