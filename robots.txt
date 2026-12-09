@@ -3,5 +3,7 @@ Allow: /
 Disallow: /admin
 Disallow: /stats
 Disallow: /book
+Disallow: /welcome-toolkit
+Disallow: /welcome-masterclass
 
 Sitemap: https://nanaboateng.com/sitemap.xml

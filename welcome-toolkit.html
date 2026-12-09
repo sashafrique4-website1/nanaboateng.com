@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-2D7LXD1G96"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-2D7LXD1G96');
+  document.addEventListener('click', function (e) {
+    var el = e.target.closest ? e.target.closest('a, button') : null;
+    if (!el) return;
+    var label = (el.innerText || el.getAttribute('aria-label') || el.title || '').trim().replace(/\s+/g, ' ').slice(0, 100);
+    var href = el.getAttribute('href') || '';
+    gtag('event', 'button_click', { click_label: label, click_url: href, click_type: el.tagName.toLowerCase(), page_path: location.pathname });
+    if (href.indexOf('outfit-costing') !== -1) gtag('event', 'calculator_click', { click_label: label, page_path: location.pathname });
+  }, true);
+</script>
+<meta name="robots" content="noindex" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Your toolkit is ready | Nana Boateng</title>
+<meta name="description" content="Your Price With Confidence purchase." />
+<meta property="og:type" content="website" />
+<meta property="og:title" content="Your toolkit is ready" />
+<meta property="og:description" content="Your Price With Confidence purchase." />
+<meta property="og:image" content="https://nanaboateng.com/og-image.jpg" />
+<meta property="og:url" content="https://nanaboateng.com/welcome-toolkit" />
+<link rel="canonical" href="https://nanaboateng.com/welcome-toolkit" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&family=Playfair+Display:ital,wght@1,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+<style>
+:root{--ink:#111110;--text:#2C2B29;--mid:#6B6862;--light:#9A9690;--border:#E2E0DC;--off:#F7F6F3;--stone:#EEECE8;--gold:#B8963E;--gold-l:rgba(184,150,62,.12)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--off);color:var(--text);font:400 17px/1.65 Inter,system-ui,sans-serif}
+a{color:inherit}
+.wrap{max-width:760px;margin:0 auto;padding:0 22px}
+.top{background:#fff;border-bottom:1px solid var(--border)}
+.top .wrap{display:flex;justify-content:space-between;align-items:center;padding-top:16px;padding-bottom:16px}
+.logo{font:800 19px 'Plus Jakarta Sans',sans-serif;color:var(--ink);text-decoration:none}
+.logo span{color:var(--gold)}
+.top a.cta-sm{font:600 14px Inter;text-decoration:none;color:var(--ink);border:1px solid var(--ink);border-radius:30px;padding:8px 16px}
+.hero{background:var(--ink);color:#fff;padding:64px 0 60px}
+.eyebrow{font:600 12px Inter;letter-spacing:.18em;text-transform:uppercase;color:var(--gold)}
+h1{font:800 clamp(34px,8vw,54px)/1.08 'Plus Jakarta Sans',sans-serif;margin:14px 0 18px;letter-spacing:-.01em}
+h1 em{font-family:'Playfair Display',serif;font-style:italic;color:var(--gold);font-weight:700}
+.hero p{color:#cfcdc8;font-size:18px;max-width:620px}
+.btn{display:inline-block;background:var(--gold);color:var(--ink);font:700 17px Inter;text-decoration:none;padding:16px 28px;border-radius:10px;border:0;cursor:pointer;margin-top:28px}
+.btn:hover{filter:brightness(1.06)}
+.btn.dark{background:var(--ink);color:#fff}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+.note{color:#9A9690;font-size:14px;margin-top:12px}
+section.block{padding:56px 0;border-bottom:1px solid var(--border)}
+h2{font:800 clamp(26px,5.5vw,34px)/1.15 'Plus Jakarta Sans',sans-serif;color:var(--ink);margin-bottom:22px}
+h2 em{font-family:'Playfair Display',serif;font-style:italic;color:var(--gold)}
+.pains{list-style:none;display:grid;gap:12px}
+.pains li{background:#fff;border:1px solid var(--border);border-radius:12px;padding:16px 18px 16px 48px;position:relative}
+.pains li:before{content:"";position:absolute;left:18px;top:24px;width:14px;height:2px;background:var(--gold)}
+.steps{display:grid;gap:14px;counter-reset:s}
+.step{background:#fff;border:1px solid var(--border);border-radius:14px;padding:20px 20px 20px 74px;position:relative}
+.step:before{counter-increment:s;content:"0" counter(s);position:absolute;left:20px;top:16px;font:italic 700 30px 'Playfair Display',serif;color:var(--gold)}
+.step b{display:block;font:700 18px 'Plus Jakarta Sans',sans-serif;color:var(--ink);margin-bottom:2px}
+.about{display:grid;gap:14px}
+.about p{font-size:17px}
+.creds{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.creds span{background:var(--gold-l);color:var(--ink);border-radius:30px;padding:6px 14px;font:600 13.5px Inter}
+.tool{background:#fff;border:1px solid var(--border);border-radius:16px;padding:24px;display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between}
+.tool b{font:700 19px 'Plus Jakarta Sans',sans-serif;color:var(--ink);display:block}
+.tool p{color:var(--mid);font-size:15px;margin-top:4px;max-width:420px}
+.tool a{font:700 15px Inter;text-decoration:none;background:var(--ink);color:#fff;border-radius:10px;padding:13px 20px;white-space:nowrap}
+/* booking */
+#book{background:#fff}
+.card{background:var(--off);border:1px solid var(--border);border-radius:16px;padding:24px}
+label{display:block;font:600 14px Inter;color:var(--ink);margin:14px 0 6px}
+input,select,textarea{width:100%;padding:13px 14px;border:1px solid var(--border);border-radius:10px;font:400 16px Inter;background:#fff;color:var(--text)}
+textarea{min-height:96px;resize:vertical}
+.err{color:#B3261E;font-size:15px;margin-top:12px}
+.slots{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px;margin-top:8px}
+.slot{background:#fff;border:2px solid var(--border);border-radius:12px;padding:14px 16px;text-align:left;cursor:pointer;font:inherit;color:inherit}
+.slot:hover{border-color:var(--ink)}
+.slot.sel{border-color:var(--gold);background:var(--gold-l)}
+.slot b{display:block;font:700 16px 'Plus Jakarta Sans',sans-serif;color:var(--ink)}
+.slot small{color:var(--mid);font-size:14px}
+.slot em{display:block;font-style:normal;color:var(--light);font-size:12.5px}
+.when{background:var(--ink);color:#fff;border-radius:12px;padding:18px 20px;margin:16px 0}
+.when span{font:700 11px Inter;letter-spacing:.14em;color:var(--gold)}
+.when b{display:block;font:700 20px 'Plus Jakarta Sans',sans-serif;margin-top:4px}
+.when small{display:block;color:#bbb;font-size:14px}
+.faq details{background:#fff;border:1px solid var(--border);border-radius:12px;padding:16px 18px;margin-bottom:10px}
+.faq summary{font:700 17px 'Plus Jakarta Sans',sans-serif;color:var(--ink);cursor:pointer;list-style:none}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary:after{content:"+";float:right;color:var(--gold);font-size:22px;line-height:1}
+.faq details[open] summary:after{content:"–"}
+.faq p{margin-top:10px;color:var(--mid)}
+.closing{background:var(--ink);color:#fff;text-align:center;padding:60px 0}
+.closing h2{color:#fff}
+footer{text-align:center;color:var(--light);font-size:13px;padding:26px 0}
+footer a{color:var(--gold);text-decoration:none}
+.spin{width:26px;height:26px;border:3px solid var(--border);border-top-color:var(--ink);border-radius:50%;animation:s 1s linear infinite;margin:20px auto}
+@keyframes s{to{transform:rotate(360deg)}}
+[hidden]{display:none!important}
+
+/* ---------- mobile ---------- */
+.sticky{position:fixed;left:0;right:0;bottom:0;z-index:20;background:rgba(17,17,16,.96);padding:12px 16px calc(12px + env(safe-area-inset-bottom));display:none;transform:translateY(110%);transition:transform .25s}
+.sticky.show{transform:none}
+.sticky a{display:block;text-align:center;background:var(--gold);color:var(--ink);font:700 16px Inter;text-decoration:none;padding:14px;border-radius:10px}
+@media(max-width:640px){
+  body{font-size:16px}
+  .wrap{padding:0 18px}
+  .top .wrap{padding-top:12px;padding-bottom:12px}
+  .top a.cta-sm{display:none}
+  .hero{padding:40px 0 44px}
+  h1{font-size:34px;margin:12px 0 14px}
+  .hero p{font-size:16.5px}
+  .hero .btn,.closing .btn{display:block;text-align:center;width:100%}
+  section.block{padding:40px 0}
+  h2{font-size:26px;margin-bottom:16px}
+  .pains li{padding:14px 14px 14px 42px;font-size:15.5px}
+  .pains li:before{left:16px;top:24px}
+  .step{padding:16px 16px 16px 62px;font-size:15.5px}
+  .step:before{left:16px;top:12px;font-size:26px}
+  .step b{font-size:17px}
+  .tool{padding:20px}
+  .tool a{display:block;width:100%;text-align:center}
+  .card{padding:18px}
+  .slots{grid-template-columns:1fr}
+  .closing{padding:44px 0 110px}
+  footer{padding-bottom:100px}
+  .sticky{display:block}
+}
+
+.price{display:flex;flex-wrap:wrap;align-items:baseline;gap:10px;margin-top:18px}
+.price b{font:800 34px 'Plus Jakarta Sans',sans-serif;color:#fff}
+.price small{color:#cfcdc8;font-size:15px}
+.seats{display:inline-block;margin-top:14px;background:rgba(184,150,62,.18);color:var(--gold);border-radius:30px;padding:6px 14px;font:700 13.5px Inter}
+.facts{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.facts div{background:#fff;border:1px solid var(--border);border-radius:12px;padding:16px 18px}
+.facts small{display:block;color:var(--mid);font-size:13px;letter-spacing:.04em;text-transform:uppercase;font-weight:600}
+.facts b{font:700 17px 'Plus Jakarta Sans',sans-serif;color:var(--ink)}
+.gets{list-style:none;display:grid;gap:10px}
+.gets li{background:#fff;border:1px solid var(--border);border-radius:12px;padding:14px 18px 14px 46px;position:relative}
+.gets li:before{content:"\2713";position:absolute;left:18px;top:13px;color:var(--gold);font-weight:800}
+.full{background:#fff;color:var(--ink);border-radius:12px;padding:16px 18px;margin-top:22px;font-weight:600}
+.dl{display:grid;gap:12px;margin-top:18px}
+.dl a{display:block;text-align:center;background:var(--ink);color:#fff;text-decoration:none;font:700 16px Inter;padding:16px;border-radius:10px}
+.dl a.gold{background:var(--gold);color:var(--ink)}
+.sess{list-style:none;display:grid;gap:10px;margin-top:10px}
+.sess li{background:#fff;border:1px solid var(--border);border-radius:12px;padding:14px 18px}
+.sess li b{display:block;color:var(--ink);font:700 16px 'Plus Jakarta Sans',sans-serif}
+.sess li a{color:var(--gold);font-weight:600;font-size:14px}
+@media(max-width:640px){.facts{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap"><a class="logo" href="/">Nana Boateng<span>.</span></a></div></header>
+<section class="block" style="background:#fff">
+  <div class="wrap">
+    <div id="loading"><div class="eyebrow">Payment received</div><h2 style="margin-top:10px">Confirming your payment…</h2><div class="spin"></div></div>
+    <div id="ok" hidden>
+      <div class="eyebrow">Payment confirmed</div>
+      <h2 style="margin-top:10px" id="hello"></h2>
+      <p id="lead"></p>
+      <div id="sessBox" hidden>
+        <h3 style="font:700 19px 'Plus Jakarta Sans',sans-serif;color:var(--ink);margin-top:26px">Your sessions (Wednesdays, 7:00 to 8:30 PM Ghana time)</h3>
+        <ul class="sess" id="sess"></ul>
+        <div class="dl" id="meetBox" hidden><a class="gold" id="meet" target="_blank" rel="noopener">Google Meet link for all sessions</a></div>
+      </div>
+      <h3 style="font:700 19px 'Plus Jakarta Sans',sans-serif;color:var(--ink);margin-top:26px">Your toolkit</h3>
+      <div class="dl">
+        <a id="sheet" target="_blank" rel="noopener">Make my copy of the spreadsheet</a>
+        <a id="guide" target="_blank" rel="noopener">Download the guide (PDF)</a>
+      </div>
+      <p class="note" style="color:var(--mid)">Sign in to Google, then click "Make a copy". We have also emailed you these links, so you can come back to them any time.</p>
+    </div>
+    <div id="full" hidden>
+      <div class="eyebrow">Payment received</div>
+      <h2 style="margin-top:10px">This cohort filled up just before your payment</h2>
+      <p>I'm sorry. All seats were taken a moment before your payment came through. I've emailed you: you can have a full refund, or keep your place for the next cohort.</p>
+    </div>
+    <div id="wait" hidden>
+      <div class="eyebrow">Almost there</div>
+      <h2 style="margin-top:10px">We're still confirming your payment</h2>
+      <p>This can take a few minutes. Your links will arrive by email as soon as it's confirmed. If nothing arrives within 30 minutes, email <a href="mailto:hello@nanaboateng.com">hello@nanaboateng.com</a> with your payment reference: <b id="refShow"></b>.</p>
+    </div>
+  </div>
+</section>
+<footer><a href="/">nanaboateng.com</a> · Accra, Ghana · <a href="mailto:hello@nanaboateng.com">hello@nanaboateng.com</a></footer>
+<script>
+var API = 'https://script.google.com/macros/s/AKfycbxryihkcNYf7v7G5mLov4STWI95mxP365L5XwVoR7VoCLL5rIzussAMlmTITvP20NI-/exec';
+var $ = function(id){ return document.getElementById(id); };
+var q = new URLSearchParams(location.search), ref = q.get('reference') || q.get('trxref') || '';
+function show(id){ ['loading','ok','full','wait'].forEach(function(s){ $(s).hidden = s !== id; }); }
+function fmt(iso){ return new Date(iso).toLocaleDateString('en-GB', {timeZone:'Africa/Accra', weekday:'long', day:'numeric', month:'long', year:'numeric'}); }
+function calLink(s, meet){
+  var f = function(d){ return d.toISOString().replace(/[-:]/g,'').replace(/\.\d{3}/,''); };
+  var a = new Date(s.start), b = new Date(a.getTime() + 90*60000);
+  return 'https://calendar.google.com/calendar/render?action=TEMPLATE&text=' + encodeURIComponent('Price With Confidence: ' + s.label) + '&dates=' + f(a) + '/' + f(b) + '&details=' + encodeURIComponent('Join: ' + (meet || 'link in your email')) + '&location=' + encodeURIComponent(meet || '');
+}
+function render(d){
+  if (d.full) return show('full');
+  var first = d.name || '';
+  $('hello').textContent = (first ? 'Welcome, ' + first + '!' : 'Welcome!');
+  $('lead').textContent = d.product === 'masterclass'
+    ? 'Your seat in the Price With Confidence Masterclass is confirmed. Your toolkit is below, and your session details are in your email too.'
+    : 'Thank you for buying the Price With Confidence Toolkit. Here are your files.';
+  $('sheet').href = d.sheetUrl; $('guide').href = d.guideUrl;
+  if (d.product === 'masterclass' && d.sessions){
+    $('sessBox').hidden = false;
+    $('sess').innerHTML = d.sessions.map(function(s){ return '<li><b>' + fmt(s.start) + '</b>' + s.label + ' · <a target="_blank" rel="noopener" href="' + calLink(s, d.meet) + '">Add to calendar</a></li>'; }).join('');
+    if (d.meet){ $('meetBox').hidden = false; $('meet').href = d.meet; }
+  }
+  show('ok');
+  try { gtag('event', 'purchase_confirmed', { product: d.product }); } catch(e) {}
+}
+var tries = 0;
+function check(){
+  if (!ref){ show('wait'); return; }
+  fetch(API + '?action=sale&ref=' + encodeURIComponent(ref)).then(function(r){ return r.json(); }).then(function(d){
+    if (d && d.ok) return render(d);
+    if (++tries < 4) return setTimeout(check, 4000);
+    $('refShow').textContent = ref; show('wait');
+  }).catch(function(){ if (++tries < 4) return setTimeout(check, 4000); $('refShow').textContent = ref; show('wait'); });
+}
+check();
+</script>
+</body>
+</html>

@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-2D7LXD1G96"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-2D7LXD1G96');
+  document.addEventListener('click', function (e) {
+    var el = e.target.closest ? e.target.closest('a, button') : null;
+    if (!el) return;
+    var label = (el.innerText || el.getAttribute('aria-label') || el.title || '').trim().replace(/\s+/g, ' ').slice(0, 100);
+    var href = el.getAttribute('href') || '';
+    gtag('event', 'button_click', { click_label: label, click_url: href, click_type: el.tagName.toLowerCase(), page_path: location.pathname });
+    if (href.indexOf('outfit-costing') !== -1) gtag('event', 'calculator_click', { click_label: label, page_path: location.pathname });
+  }, true);
+</script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Price With Confidence Masterclass | Nana Boateng</title>
+<meta name="description" content="A 4-week live masterclass for product sellers in Ghana. Know your real costs, set prices that leave profit and handle bargaining with confidence. 5 seats only." />
+<meta property="og:type" content="website" />
+<meta property="og:title" content="Price With Confidence Masterclass" />
+<meta property="og:description" content="A 4-week live masterclass for product sellers in Ghana. Know your real costs, set prices that leave profit and handle bargaining with confidence. 5 seats only." />
+<meta property="og:image" content="https://nanaboateng.com/og-image.jpg" />
+<meta property="og:url" content="https://nanaboateng.com/price-with-confidence" />
+<link rel="canonical" href="https://nanaboateng.com/price-with-confidence" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&family=Playfair+Display:ital,wght@1,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+<style>
+:root{--ink:#111110;--text:#2C2B29;--mid:#6B6862;--light:#9A9690;--border:#E2E0DC;--off:#F7F6F3;--stone:#EEECE8;--gold:#B8963E;--gold-l:rgba(184,150,62,.12)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--off);color:var(--text);font:400 17px/1.65 Inter,system-ui,sans-serif}
+a{color:inherit}
+.wrap{max-width:760px;margin:0 auto;padding:0 22px}
+.top{background:#fff;border-bottom:1px solid var(--border)}
+.top .wrap{display:flex;justify-content:space-between;align-items:center;padding-top:16px;padding-bottom:16px}
+.logo{font:800 19px 'Plus Jakarta Sans',sans-serif;color:var(--ink);text-decoration:none}
+.logo span{color:var(--gold)}
+.top a.cta-sm{font:600 14px Inter;text-decoration:none;color:var(--ink);border:1px solid var(--ink);border-radius:30px;padding:8px 16px}
+.hero{background:var(--ink);color:#fff;padding:64px 0 60px}
+.eyebrow{font:600 12px Inter;letter-spacing:.18em;text-transform:uppercase;color:var(--gold)}
+h1{font:800 clamp(34px,8vw,54px)/1.08 'Plus Jakarta Sans',sans-serif;margin:14px 0 18px;letter-spacing:-.01em}
+h1 em{font-family:'Playfair Display',serif;font-style:italic;color:var(--gold);font-weight:700}
+.hero p{color:#cfcdc8;font-size:18px;max-width:620px}
+.btn{display:inline-block;background:var(--gold);color:var(--ink);font:700 17px Inter;text-decoration:none;padding:16px 28px;border-radius:10px;border:0;cursor:pointer;margin-top:28px}
+.btn:hover{filter:brightness(1.06)}
+.btn.dark{background:var(--ink);color:#fff}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+.note{color:#9A9690;font-size:14px;margin-top:12px}
+section.block{padding:56px 0;border-bottom:1px solid var(--border)}
+h2{font:800 clamp(26px,5.5vw,34px)/1.15 'Plus Jakarta Sans',sans-serif;color:var(--ink);margin-bottom:22px}
+h2 em{font-family:'Playfair Display',serif;font-style:italic;color:var(--gold)}
+.pains{list-style:none;display:grid;gap:12px}
+.pains li{background:#fff;border:1px solid var(--border);border-radius:12px;padding:16px 18px 16px 48px;position:relative}
+.pains li:before{content:"";position:absolute;left:18px;top:24px;width:14px;height:2px;background:var(--gold)}
+.steps{display:grid;gap:14px;counter-reset:s}
+.step{background:#fff;border:1px solid var(--border);border-radius:14px;padding:20px 20px 20px 74px;position:relative}
+.step:before{counter-increment:s;content:"0" counter(s);position:absolute;left:20px;top:16px;font:italic 700 30px 'Playfair Display',serif;color:var(--gold)}
+.step b{display:block;font:700 18px 'Plus Jakarta Sans',sans-serif;color:var(--ink);margin-bottom:2px}
+.about{display:grid;gap:14px}
+.about p{font-size:17px}
+.creds{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.creds span{background:var(--gold-l);color:var(--ink);border-radius:30px;padding:6px 14px;font:600 13.5px Inter}
+.tool{background:#fff;border:1px solid var(--border);border-radius:16px;padding:24px;display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between}
+.tool b{font:700 19px 'Plus Jakarta Sans',sans-serif;color:var(--ink);display:block}
+.tool p{color:var(--mid);font-size:15px;margin-top:4px;max-width:420px}
+.tool a{font:700 15px Inter;text-decoration:none;background:var(--ink);color:#fff;border-radius:10px;padding:13px 20px;white-space:nowrap}
+/* booking */
+#book{background:#fff}
+.card{background:var(--off);border:1px solid var(--border);border-radius:16px;padding:24px}
+label{display:block;font:600 14px Inter;color:var(--ink);margin:14px 0 6px}
+input,select,textarea{width:100%;padding:13px 14px;border:1px solid var(--border);border-radius:10px;font:400 16px Inter;background:#fff;color:var(--text)}
+textarea{min-height:96px;resize:vertical}
+.err{color:#B3261E;font-size:15px;margin-top:12px}
+.slots{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px;margin-top:8px}
+.slot{background:#fff;border:2px solid var(--border);border-radius:12px;padding:14px 16px;text-align:left;cursor:pointer;font:inherit;color:inherit}
+.slot:hover{border-color:var(--ink)}
+.slot.sel{border-color:var(--gold);background:var(--gold-l)}
+.slot b{display:block;font:700 16px 'Plus Jakarta Sans',sans-serif;color:var(--ink)}
+.slot small{color:var(--mid);font-size:14px}
+.slot em{display:block;font-style:normal;color:var(--light);font-size:12.5px}
+.when{background:var(--ink);color:#fff;border-radius:12px;padding:18px 20px;margin:16px 0}
+.when span{font:700 11px Inter;letter-spacing:.14em;color:var(--gold)}
+.when b{display:block;font:700 20px 'Plus Jakarta Sans',sans-serif;margin-top:4px}
+.when small{display:block;color:#bbb;font-size:14px}
+.faq details{background:#fff;border:1px solid var(--border);border-radius:12px;padding:16px 18px;margin-bottom:10px}
+.faq summary{font:700 17px 'Plus Jakarta Sans',sans-serif;color:var(--ink);cursor:pointer;list-style:none}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary:after{content:"+";float:right;color:var(--gold);font-size:22px;line-height:1}
+.faq details[open] summary:after{content:"–"}
+.faq p{margin-top:10px;color:var(--mid)}
+.closing{background:var(--ink);color:#fff;text-align:center;padding:60px 0}
+.closing h2{color:#fff}
+footer{text-align:center;color:var(--light);font-size:13px;padding:26px 0}
+footer a{color:var(--gold);text-decoration:none}
+.spin{width:26px;height:26px;border:3px solid var(--border);border-top-color:var(--ink);border-radius:50%;animation:s 1s linear infinite;margin:20px auto}
+@keyframes s{to{transform:rotate(360deg)}}
+[hidden]{display:none!important}
+
+/* ---------- mobile ---------- */
+.sticky{position:fixed;left:0;right:0;bottom:0;z-index:20;background:rgba(17,17,16,.96);padding:12px 16px calc(12px + env(safe-area-inset-bottom));display:none;transform:translateY(110%);transition:transform .25s}
+.sticky.show{transform:none}
+.sticky a{display:block;text-align:center;background:var(--gold);color:var(--ink);font:700 16px Inter;text-decoration:none;padding:14px;border-radius:10px}
+@media(max-width:640px){
+  body{font-size:16px}
+  .wrap{padding:0 18px}
+  .top .wrap{padding-top:12px;padding-bottom:12px}
+  .top a.cta-sm{display:none}
+  .hero{padding:40px 0 44px}
+  h1{font-size:34px;margin:12px 0 14px}
+  .hero p{font-size:16.5px}
+  .hero .btn,.closing .btn{display:block;text-align:center;width:100%}
+  section.block{padding:40px 0}
+  h2{font-size:26px;margin-bottom:16px}
+  .pains li{padding:14px 14px 14px 42px;font-size:15.5px}
+  .pains li:before{left:16px;top:24px}
+  .step{padding:16px 16px 16px 62px;font-size:15.5px}
+  .step:before{left:16px;top:12px;font-size:26px}
+  .step b{font-size:17px}
+  .tool{padding:20px}
+  .tool a{display:block;width:100%;text-align:center}
+  .card{padding:18px}
+  .slots{grid-template-columns:1fr}
+  .closing{padding:44px 0 110px}
+  footer{padding-bottom:100px}
+  .sticky{display:block}
+}
+
+.price{display:flex;flex-wrap:wrap;align-items:baseline;gap:10px;margin-top:18px}
+.price b{font:800 34px 'Plus Jakarta Sans',sans-serif;color:#fff}
+.price small{color:#cfcdc8;font-size:15px}
+.seats{display:inline-block;margin-top:14px;background:rgba(184,150,62,.18);color:var(--gold);border-radius:30px;padding:6px 14px;font:700 13.5px Inter}
+.facts{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.facts div{background:#fff;border:1px solid var(--border);border-radius:12px;padding:16px 18px}
+.facts small{display:block;color:var(--mid);font-size:13px;letter-spacing:.04em;text-transform:uppercase;font-weight:600}
+.facts b{font:700 17px 'Plus Jakarta Sans',sans-serif;color:var(--ink)}
+.gets{list-style:none;display:grid;gap:10px}
+.gets li{background:#fff;border:1px solid var(--border);border-radius:12px;padding:14px 18px 14px 46px;position:relative}
+.gets li:before{content:"\2713";position:absolute;left:18px;top:13px;color:var(--gold);font-weight:800}
+.full{background:#fff;color:var(--ink);border-radius:12px;padding:16px 18px;margin-top:22px;font-weight:600}
+.dl{display:grid;gap:12px;margin-top:18px}
+.dl a{display:block;text-align:center;background:var(--ink);color:#fff;text-decoration:none;font:700 16px Inter;padding:16px;border-radius:10px}
+.dl a.gold{background:var(--gold);color:var(--ink)}
+.sess{list-style:none;display:grid;gap:10px;margin-top:10px}
+.sess li{background:#fff;border:1px solid var(--border);border-radius:12px;padding:14px 18px}
+.sess li b{display:block;color:var(--ink);font:700 16px 'Plus Jakarta Sans',sans-serif}
+.sess li a{color:var(--gold);font-weight:600;font-size:14px}
+@media(max-width:640px){.facts{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap"><a class="logo" href="/">Nana Boateng<span>.</span></a><a class="cta-sm" href="#join">Reserve a seat</a></div></header>
+
+<section class="hero">
+  <div class="wrap">
+    <div class="eyebrow">Live masterclass · Founding cohort · 5 seats</div>
+    <h1>Busy every day, but the money <em>never adds up?</em></h1>
+    <p>Price With Confidence is a 4-week live masterclass for people who make and sell products. You will learn what each product really costs you, set a price that covers everything and leaves profit, and say that price without flinching.</p>
+    <div class="price"><b>GHS 1,020</b><small>paid in full · 4 live sessions · toolkit included</small></div>
+    <div class="seats" id="seats">5 seats in this cohort</div><br>
+    <a class="btn" id="joinBtn" href="https://paystack.shop/pay/pwc-masterclass">Reserve my seat</a>
+    <div class="full" id="fullMsg" hidden>This cohort is fully booked. <a href="/coaching" style="color:var(--gold)">Book a free call</a> to hear about the next one.</div>
+    <p class="note">Secure payment by Mobile Money or card through Paystack. Your joining details arrive by email straight after payment.</p>
+  </div>
+</section>
+
+<section class="block">
+  <div class="wrap">
+    <h2>This is for you if <em>you sell products</em></h2>
+    <ul class="pains">
+      <li>You make clothes, food, crafts, beauty or other products, and you set prices by guessing or copying others.</li>
+      <li>You sell a lot, yet at the end of the month you can't say where the money went.</li>
+      <li>You have never paid yourself for your own time.</li>
+      <li>Customers bargain and you reduce your price because you're not sure what it should be.</li>
+      <li>You're afraid that raising your prices will chase customers away.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="block">
+  <div class="wrap">
+    <h2>What we cover <em>in 4 weeks</em></h2>
+    <div class="steps">
+      <div class="step"><b>Know your real costs</b>Materials, your own time, rent, light, data, transport, and the hidden costs most people forget.</div>
+      <div class="step"><b>Set a profitable price</b>Markup vs margin, your lowest price, and checking against the market without copying it.</div>
+      <div class="step"><b>Price for growth</b>Discounts, bulk orders, raising prices and protecting your profit.</div>
+      <div class="step"><b>Price with confidence</b>How to state your price, what to say when a customer bargains, and when to walk away.</div>
+    </div>
+    <p style="margin-top:18px">Each week you work on your own business, so you leave with <b>a fully costed and priced list of your own products</b>, not just notes.</p>
+  </div>
+</section>
+
+<section class="block">
+  <div class="wrap">
+    <h2>What you get</h2>
+    <ul class="gets">
+      <li>4 live 90-minute sessions on Google Meet, in a group of only 5, so we work on your real numbers.</li>
+      <li>The Price With Confidence Toolkit: a costing and price calculator, an overheads tracker and a price list template in Google Sheets, with worked examples for fashion, food and beauty.</li>
+      <li>The Price With Confidence guide (PDF), with scripts for handling bargaining and a pricing checklist.</li>
+      <li>Your own costed and priced product list by the end of week 4.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="block" id="join">
+  <div class="wrap">
+    <h2>The details</h2>
+    <div class="facts">
+      <div><small>Dates</small><b>Wednesdays, 13, 20 and 27 Jan and 3 Feb 2027</b></div>
+      <div><small>Time</small><b>7:00 to 8:30 PM, Ghana time</b></div>
+      <div><small>Where</small><b>Online, on Google Meet</b></div>
+      <div><small>Seats</small><b>5 only, first come first served</b></div>
+      <div><small>Price</small><b>GHS 1,020, paid in full</b></div>
+      <div><small>Sign up by</small><b>Friday 8 January 2027</b></div>
+    </div>
+    <a class="btn dark" id="joinBtn2" href="https://paystack.shop/pay/pwc-masterclass">Reserve my seat · GHS 1,020</a>
+  </div>
+</section>
+
+<section class="block">
+  <div class="wrap">
+    <div class="tool">
+      <div><b>Not ready for the masterclass?</b><p>Get the toolkit on its own: the calculator, overheads tracker, price list template and guide. Delivered straight after payment.</p></div>
+      <a href="https://paystack.shop/pay/pwc-toolkit">Get the toolkit · GHS 204</a>
+    </div>
+  </div>
+</section>
+
+<section class="closing">
+  <div class="wrap">
+    <h2>Price it right. <em>Keep the profit.</em></h2>
+    <p style="color:#cfcdc8">Taught by Nana Boateng, founder of Sash Afrique.</p>
+    <a class="btn" id="joinBtn3" href="https://paystack.shop/pay/pwc-masterclass">Reserve my seat</a>
+  </div>
+</section>
+<footer><a href="/">nanaboateng.com</a> · Accra, Ghana · <a href="mailto:hello@nanaboateng.com">hello@nanaboateng.com</a></footer>
+<script>
+var API = 'https://script.google.com/macros/s/AKfycbxryihkcNYf7v7G5mLov4STWI95mxP365L5XwVoR7VoCLL5rIzussAMlmTITvP20NI-/exec';
+fetch(API + '?action=seats').then(function(r){ return r.json(); }).then(function(d){
+  if (!d || !d.ok) return;
+  var el = document.getElementById('seats');
+  if (d.left <= 0){
+    ['joinBtn','joinBtn2','joinBtn3'].forEach(function(id){ var b = document.getElementById(id); if (b){ b.removeAttribute('href'); b.textContent = 'Fully booked'; b.setAttribute('disabled',''); b.style.pointerEvents = 'none'; } });
+    el.textContent = 'Fully booked'; document.getElementById('fullMsg').hidden = false;
+  } else {
+    el.textContent = d.left + (d.left === 1 ? ' seat' : ' seats') + ' left of ' + d.seats;
+  }
+}).catch(function(){});
+</script>
+</body>
+</html>
