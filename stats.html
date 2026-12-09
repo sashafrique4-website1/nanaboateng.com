@@ -102,6 +102,16 @@ svg text{font:11px Inter;fill:#9A9690}
 .tag.now{background:#2E9E5B;color:#fff}.tag.soon{background:var(--gold);color:#fff}.tag.done{background:var(--stone);color:var(--mid)}
 .join{display:inline-block;margin-top:8px;background:var(--ink);color:#fff!important;text-decoration:none;font:600 14px Inter;padding:9px 16px;border-radius:8px}
 @media(max-width:520px){.bk .when{width:72px}}
+.tag.ok{background:#E6F4EA;color:#1E6B34}.tag.need{background:#FCE8E6;color:#B3261E}.tag.info{background:var(--gold-l);color:#7A5C12}
+.act{margin-top:10px;display:flex;flex-wrap:wrap;gap:6px}
+.act>button{border:1px solid var(--border);background:#fff;border-radius:20px;padding:7px 12px;font:600 13px Inter;color:var(--ink);cursor:pointer}
+.act>button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.actForm{width:100%;margin-top:6px}
+.actForm textarea{width:100%;min-height:64px;border:1px solid var(--border);border-radius:8px;padding:9px 10px;font:400 14px Inter;margin:0 0 6px}
+.actForm p{font-size:12.5px;color:var(--mid);margin:0 0 6px}
+.actForm .send{background:var(--gold);color:var(--ink);border:0;border-radius:8px;padding:9px 14px;font:700 13.5px Inter;cursor:pointer}
+.actForm .cancel{background:none;border:0;color:var(--mid);font:500 13px Inter;cursor:pointer;margin-left:6px}
+.status{margin-top:8px;font-size:13px;color:var(--mid)}
 [hidden]{display:none!important}
 </style>
 </head>
@@ -268,12 +278,24 @@ function bookingCard(b, now, isToday){
   else if (mins > 0 && mins <= 120) tag = '<span class="tag soon">In ' + (mins < 60 ? Math.round(mins) + ' min' : Math.floor(mins/60) + 'h ' + Math.round(mins%60) + 'm') + '</span>';
   else if (mins <= -30) tag = '<span class="tag done">Done</span>';
   var past = mins <= -30;
+  var st = '';
+  if (b.joined) st = '<span class="tag ok">Joined masterclass</span>';
+  else if (b.outcome === 'interested') st = '<span class="tag info">Offer sent</span>' + (b.reminderSent ? '<span class="tag done">Reminder sent</span>' : '');
+  else if (b.outcome === 'notnow') st = '<span class="tag done">Not now</span>' + (b.boughtToolkit ? '<span class="tag ok">Bought toolkit</span>' : '<span class="tag done">Toolkit offered</span>');
+  else if (b.outcome === 'noshow') st = '<span class="tag need">No-show</span><span class="tag done">Rebook link sent</span>';
+  else if (past) st = '<span class="tag need">Needs follow-up</span>';
+  if (b.outcome && b.outcome !== 'noshow' && b.feedbackSent) st += '<span class="tag done">Feedback asked</span>';
+  var acts = (!b.outcome && !b.joined && b.token && mins <= 15) ?
+    '<div class="act" data-t="' + esc(b.token) + '"><button data-o="interested">Interested</button><button data-o="notnow">Not now</button><button data-o="noshow">No-show</button>' +
+    '<div class="actForm" hidden><textarea placeholder="Their main goal, in a few words"></textarea><p class="hint"></p><button class="send">Send email</button><button class="cancel">Cancel</button></div></div>' : '';
   return '<div class="bk' + (isToday && !past ? ' hot' : '') + (past ? ' past' : '') + '">' +
     '<div class="when"><small>' + esc(fmtDate(b.start, {weekday:'short'})) + '</small><b>' + esc(fmtDate(b.start, {day:'numeric'})) + '</b><i>' + esc(fmtDate(b.start, {month:'short'})) + ' · ' + esc(fmtTime(b.start)) + '</i></div>' +
     '<div class="who"><b>' + esc(b.name || 'No name') + '</b>' + tag +
     '<p><a href="mailto:' + esc(b.email) + '">' + esc(b.email) + '</a>' + (b.org ? ' · ' + esc(b.org) : '') + '</p>' +
     (b.bookedAt ? '<p>Booked ' + esc(fmtDate(b.bookedAt, {day:'numeric', month:'short'})) + '</p>' : '') +
-    msgBlock(b) +
+    (st ? '<div class="status">' + st.replace(/<span class="tag/g, '<span style="margin-left:0;margin-right:6px" class="tag') + '</div>' : '') +
+    (b.note ? '<p>Goal: ' + esc(b.note) + '</p>' : '') +
+    msgBlock(b) + acts +
     (!past && b.meet ? '<a class="join" target="_blank" rel="noopener" href="' + esc(b.meet) + '">Join Google Meet</a>' : '') +
     '</div></div>';
 }
@@ -320,6 +342,39 @@ function setView(v){
   if (v === 'book') loadBookings(bLoaded);
 }
 document.querySelectorAll('#views button').forEach(function(b){ b.onclick = function(){ setView(b.dataset.v); }; });
+
+var HINTS = {
+  interested: 'Sends a thank-you that repeats their goal, with the link to reserve a masterclass seat. On day 5 they get one reminder if they have not paid.',
+  notnow: 'Sends a thank-you with the toolkit (GHS 255) as a first step.',
+  noshow: 'Sends "sorry we missed each other" with a link to pick a new time.'
+};
+$('bContent').addEventListener('click', function(e){
+  var btn = e.target.closest('button'); if (!btn) return;
+  var box = btn.closest('.act'); if (!box) return;
+  var form = box.querySelector('.actForm');
+  if (btn.dataset.o){
+    box.querySelectorAll('[data-o]').forEach(function(x){ x.classList.toggle('on', x === btn); });
+    box.dataset.o = btn.dataset.o; form.hidden = false;
+    form.querySelector('textarea').hidden = btn.dataset.o !== 'interested';
+    form.querySelector('.hint').textContent = HINTS[btn.dataset.o];
+    form.querySelector('.send').textContent = btn.dataset.o === 'interested' ? 'Send offer email' : 'Send email';
+    return;
+  }
+  if (btn.classList.contains('cancel')){ form.hidden = true; delete box.dataset.o; box.querySelectorAll('[data-o]').forEach(function(x){ x.classList.remove('on'); }); return; }
+  if (btn.classList.contains('send')){
+    var o = box.dataset.o, note = form.querySelector('textarea').value.trim();
+    if (o === 'interested' && !note){ form.querySelector('.hint').textContent = 'Add their main goal first. It goes into the email.'; return; }
+    btn.disabled = true; btn.textContent = 'Sending…';
+    fetch(STATS_API, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ action: 'outcome', k: pw, token: box.dataset.t, outcome: o, note: note }) })
+      .then(function(r){ return r.json(); })
+      .then(function(d){
+        if (d.ok || d.error === 'already_marked') return loadBookings(true);
+        btn.disabled = false; btn.textContent = 'Try again';
+        form.querySelector('.hint').textContent = d.error === 'unknown_action' ? 'The follow-up script is not installed yet.' : 'Could not send: ' + d.error;
+      })
+      .catch(function(){ btn.disabled = false; btn.textContent = 'Try again'; form.querySelector('.hint').textContent = 'Could not reach the service. Check your connection.'; });
+  }
+});
 
 function show(){
   $('lock').hidden = true; $('dash').hidden = false; $('logout').hidden = false;
