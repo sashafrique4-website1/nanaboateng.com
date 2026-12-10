@@ -36,6 +36,8 @@ label{display:block;font:600 13px Inter;color:var(--mid);margin:10px 0 5px}
 input,select,textarea{width:100%;padding:13px 14px;border:1px solid var(--border);border-radius:12px;background:var(--in);color:var(--ink);font-size:16px;outline:none}
 input:focus,select:focus,textarea:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(184,150,62,.18)}
 textarea{min-height:70px;resize:vertical}
+input[type=number]::-webkit-inner-spin-button,input[type=number]::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
+input[type=number]{-moz-appearance:textfield;appearance:textfield}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .three{display:grid;grid-template-columns:2fr 1fr 1.3fr;gap:8px}
 .btn{display:block;width:100%;padding:15px;border-radius:12px;border:0;background:var(--ink);color:#fff;font:700 16px Inter;text-align:center;cursor:pointer;text-decoration:none;margin-top:10px}
