@@ -240,6 +240,8 @@ footer a{color:var(--gold);text-decoration:none}
           <input id="nm" required autocomplete="name" placeholder="e.g. Ama Owusu" />
           <label for="em">Email</label>
           <input id="em" type="email" required autocomplete="email" placeholder="you@example.com" />
+          <label for="ph">Phone number <span style="font-weight:400;color:var(--light)">(for SMS reminders about your call)</span></label>
+          <input id="ph" type="tel" required autocomplete="tel" inputmode="tel" placeholder="e.g. 024 123 4567" />
           <label for="topic">What would you like help with?</label>
           <select id="topic" required>
             <option value="">Choose one…</option>
@@ -311,6 +313,11 @@ const API = 'https://script.google.com/macros/s/AKfycbxryihkcNYf7v7G5mLov4STWI95
 const $ = id => document.getElementById(id);
 let token = '', chosen = null, first = '';
 
+function okPhone(p){ const d = p.replace(/\D/g, ''); return d.length >= 9 && d.length <= 15; }
+// Saves the number for SMS reminders. Never blocks the booking if it fails.
+function savePhone(t, phone){
+  fetch(API, { method:'POST', headers:{'Content-Type':'text/plain;charset=utf-8'}, body: JSON.stringify({ action:'phone', t, phone }) }).catch(()=>{});
+}
 function err(m){ $('err').hidden = !m; $('err').textContent = m || ''; }
 function localLabel(iso){
   try{ if (new Date(iso).getTimezoneOffset() === 0) return '';
@@ -328,22 +335,24 @@ function done(b){
 
 $('f').addEventListener('submit', async e => {
   e.preventDefault(); err('');
-  const name = $('nm').value.trim(), email = $('em').value.trim(), topic = $('topic').value, msg = $('msg').value.trim();
-  if (!name || !email || !topic) return err('Please fill in your name, email and what you need help with.');
+  const name = $('nm').value.trim(), email = $('em').value.trim(), phone = $('ph').value.trim(), topic = $('topic').value, msg = $('msg').value.trim();
+  if (!name || !email || !phone || !topic) return err('Please fill in your name, email, phone number and what you need help with.');
+  if (!okPhone(phone)) return err('Please check your phone number. Include the country code if you are outside Ghana, e.g. +44 7700 900123.');
   first = name.split(' ')[0];
   const btn = $('go'); btn.disabled = true; btn.textContent = 'One moment…';
   const message = 'Wants help with: ' + topic + (msg ? '\n\n' + msg : '');
   // Keep a record in Formspree too (does not block booking)
   fetch('https://formspree.io/f/mzdqnlbd', { method:'POST', headers:{'Accept':'application/json','Content-Type':'application/json'},
-    body: JSON.stringify({ name, email, service: 'Coaching / Discovery Call', message, _subject: 'Coaching page: ' + name + ' (' + topic + ')', _replyto: email }) }).catch(()=>{});
+    body: JSON.stringify({ name, email, phone, service: 'Coaching / Discovery Call', message, _subject: 'Coaching page: ' + name + ' (' + topic + ')', _replyto: email }) }).catch(()=>{});
   try{
     const r = await fetch(API, { method:'POST', headers:{'Content-Type':'text/plain;charset=utf-8'},
-      body: JSON.stringify({ action:'inquiry', name, email, service:'Coaching / Discovery Call', organisation:'', message }) });
+      body: JSON.stringify({ action:'inquiry', name, email, phone, service:'Coaching / Discovery Call', organisation:'', message }) });
     const d = await r.json();
     if (!d.ok) throw new Error(d.error || 'failed');
     gtag('event', 'coaching_form_submitted', { topic });
     if (!d.token){ $('step1').hidden = true; $('emailed').hidden = false; return; }
     token = d.token;
+    savePhone(token, phone);
     $('step1').hidden = true; $('step2').hidden = false; $('hi').textContent = first + ', pick a time that suits you';
     const s = await (await fetch(API + '?action=slots&t=' + encodeURIComponent(token))).json();
     $('loading').hidden = true;

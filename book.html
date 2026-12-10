@@ -68,6 +68,9 @@ h1{font:800 clamp(28px,6vw,40px)/1.15 'Plus Jakarta Sans',sans-serif;color:var(-
 .when small{display:block;color:#bbb;font-size:14px;margin-top:2px}
 .muted{color:var(--mid);font-size:14px}
 .err{color:#B3261E;margin-top:14px;font-size:15px}
+.phl{display:block;font:600 14px Inter,sans-serif;margin:22px 0 6px}
+.phl span{font-weight:400;opacity:.65}
+#ph{width:100%;max-width:420px;padding:13px 14px;border:1px solid #ddd;border-radius:10px;font:400 16px Inter,sans-serif;background:#fff}
 .spin{width:28px;height:28px;border:3px solid var(--border);border-top-color:var(--ink);border-radius:50%;animation:s 1s linear infinite;margin:30px auto}
 @keyframes s{to{transform:rotate(360deg)}}
 [hidden]{display:none!important}
@@ -85,6 +88,8 @@ h1{font:800 clamp(28px,6vw,40px)/1.15 'Plus Jakarta Sans',sans-serif;color:var(-
     <div class="facts"><span>30 minutes</span><span>Google Meet</span><span>Tue · Thu · Sat, 6:30 or 7:00 PM Ghana time</span></div>
     <div class="slots" id="slots"></div>
     <p class="muted" id="none" hidden>All upcoming slots are taken. Reply to my email and we'll find a time.</p>
+    <label class="phl" for="ph">Your phone number <span>(for SMS reminders about your call)</span></label>
+    <input id="ph" type="tel" autocomplete="tel" inputmode="tel" placeholder="e.g. 024 123 4567" />
     <div class="bar"><button class="btn" id="confirm" disabled>Choose a time above</button><p class="err" id="err" hidden></p></div>
   </section>
 
@@ -161,7 +166,11 @@ async function load(){
 
 $('confirm').onclick = async () => {
   if (!chosen) return;
+  const phone = $('ph').value.trim(), digits = phone.replace(/\D/g, '');
+  if (digits.length < 9 || digits.length > 15){ $('err').hidden = false; $('err').textContent = 'Please add your phone number so I can text you a reminder. Include the country code if you are outside Ghana.'; $('ph').focus(); return; }
   const btn = $('confirm'); btn.disabled = true; btn.textContent = 'Booking…'; $('err').hidden = true;
+  // Save the number for SMS reminders (never blocks the booking)
+  fetch(BOOKING_API, { method:'POST', headers:{'Content-Type':'text/plain;charset=utf-8'}, body: JSON.stringify({action:'phone', t:token, phone}) }).catch(()=>{});
   try{
     const r = await fetch(BOOKING_API, { method:'POST', headers:{'Content-Type':'text/plain;charset=utf-8'}, body: JSON.stringify({action:'book', t:token, start:chosen.start}) });
     const d = await r.json();
