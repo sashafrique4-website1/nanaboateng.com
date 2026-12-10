@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<link rel="icon" href="/favicon.ico" sizes="any" />
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
+<link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png" />
+<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-2D7LXD1G96"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-2D7LXD1G96');
+  // Track every link and button click (label, destination, page)
+  document.addEventListener('click', function (e) {
+    var el = e.target.closest ? e.target.closest('a, button') : null;
+    if (!el) return;
+    var label = (el.innerText || el.getAttribute('aria-label') || el.title || '').trim().replace(/\s+/g, ' ').slice(0, 100);
+    var href = el.getAttribute('href') || '';
+    gtag('event', 'button_click', { click_label: label, click_url: href, click_type: el.tagName.toLowerCase(), page_path: location.pathname });
+    if (href.indexOf('outfit-costing') !== -1) {
+      gtag('event', 'calculator_click', { click_label: label, page_path: location.pathname });
+    }
+  }, true);
+</script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>My Story | Nana Boateng</title>
+<meta name="description" content="I built a fashion business that collapsed because it had no systems. That lesson is why I help small business owners and fashion designers in Ghana build systems that last." />
+<meta name="author" content="Nana Boateng" />
+<link rel="canonical" href="https://nanaboateng.com/about" />
+<meta property="og:type" content="profile" />
+<meta property="og:site_name" content="Nana Boateng" />
+<meta property="og:title" content="My Story | Nana Boateng" />
+<meta property="og:description" content="I learned systems the hard way. Here is the story." />
+<meta property="og:image" content="https://nanaboateng.com/og-image.jpg" />
+<meta property="og:url" content="https://nanaboateng.com/about" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:site" content="@Naboat54" />
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"AboutPage","name":"My Story","url":"https://nanaboateng.com/about","mainEntity":{"@type":"Person","name":"Nana Boateng","alternateName":["Enoch Kofi Boateng","Naboat54"],"jobTitle":"Growth Strategist","worksFor":{"@type":"Organization","name":"Sash Afrique Ltd"},"url":"https://nanaboateng.com"}}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+:root{--ink:#0E0E0D;--text:#2C2B29;--mid:#5F5C56;--border:#E2E0DC;--off:#F7F6F3;--gold:#C9A24A;--serif:'Playfair Display',Georgia,serif}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--off);color:var(--text);font:400 18px/1.75 Inter,system-ui,sans-serif}
+a{color:inherit}
+.top{position:sticky;top:0;z-index:5;background:rgba(14,14,13,.94);backdrop-filter:blur(10px)}
+.top div{max-width:1100px;margin:0 auto;padding:14px 24px;display:flex;justify-content:space-between;align-items:center}
+.top a{text-decoration:none;color:#fff;font-weight:700}
+.top nav a{font-weight:500;font-size:14px;color:rgba(255,255,255,.7);margin-left:18px}
+.hero{background:radial-gradient(120% 90% at 85% 10%,#22201a 0%,var(--ink) 60%);color:#fff}
+.hero .in{max-width:1100px;margin:0 auto;padding:64px 24px 72px;display:grid;grid-template-columns:1.2fr .8fr;gap:48px;align-items:center}
+.kick{display:inline-block;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);font-weight:600;border:1px solid rgba(201,162,74,.4);padding:7px 12px;border-radius:999px}
+h1{font:700 clamp(38px,6vw,64px)/1.06 var(--serif);margin:18px 0 18px}
+h1 em,h2 em{color:var(--gold);font-weight:600}
+.hero p{color:rgba(255,255,255,.72);font-size:19px;max-width:520px;margin:0}
+.hero img{width:100%;border-radius:18px;box-shadow:0 0 0 1.5px var(--gold),16px 16px 0 0 rgba(201,162,74,.18);aspect-ratio:4/5;object-fit:cover;object-position:top}
+main{max-width:720px;margin:0 auto;padding:64px 24px 24px}
+h2{font:700 clamp(26px,3.4vw,34px)/1.2 var(--serif);color:var(--ink);margin:56px 0 14px}
+h2:first-child{margin-top:0}
+p{margin:0 0 18px}
+.pull{font:600 italic clamp(24px,3vw,30px)/1.35 var(--serif);color:var(--ink);border-left:3px solid var(--gold);padding:4px 0 4px 22px;margin:36px 0}
+.dark{background:var(--ink);color:#fff;margin-top:64px}
+.dark .in{max-width:720px;margin:0 auto;padding:64px 24px}
+.dark h2{color:#fff;margin-top:0}
+.dark p{color:rgba(255,255,255,.75)}
+.btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.btn{display:inline-block;text-decoration:none;font-weight:700;font-size:15px;padding:14px 22px;border-radius:8px;border:1.5px solid var(--gold)}
+.btn.g{background:var(--gold);color:#111}.btn.o{color:#fff;border-color:rgba(255,255,255,.35)}
+.facts{list-style:none;padding:0;margin:0;border-top:1px solid var(--border)}
+.facts li{padding:14px 0;border-bottom:1px solid var(--border);font-size:16px;color:var(--mid)}
+.facts b{color:var(--ink);font-weight:600}
+footer{text-align:center;font-size:14px;color:var(--mid);padding:40px 24px}
+@media(max-width:760px){.hero .in{grid-template-columns:1fr;padding:32px 24px 56px;gap:28px}.hero img{order:-1;max-height:420px}.hide-m{display:none}.btns .btn{flex:1 1 100%;text-align:center}}
+</style>
+</head>
+<body>
+<header class="top"><div>
+  <a href="/">Nana Boateng</a>
+  <nav><a class="hide-m" href="/#insights">Articles</a><a class="hide-m" href="/videos">Videos</a><a href="/#contact">Contact</a></nav>
+</div></header>
+
+<section class="hero"><div class="in">
+  <div>
+    <span class="kick">My story</span>
+    <h1>I learned systems <em>the hard way.</em></h1>
+    <p>I built a fashion business that collapsed. The customers were there. The systems weren't. Everything I teach today comes from that.</p>
+  </div>
+  <img src="/nana-story.jpg" alt="Nana Boateng, founder of Sash Afrique Ltd" />
+</div></section>
+
+<main>
+  <h2>It started with <em>clothes.</em></h2>
+  <p>I'm Enoch Kofi Boateng. Most people call me Nana. I have always loved to look good and wear nice clothes. I didn't have the skill to make them, and I wasn't ready to learn.</p>
+  <p>Around that time Uber was changing how people moved. I read about how it worked and asked myself one question: what if fashion worked like that?</p>
+
+  <h2>Naboat <em>Apparels.</em></h2>
+  <p>So I built a platform. On one side were fashion designers who needed jobs. On the other were customers who needed a designer. I connected them.</p>
+  <p>My promise was speed. You need an outfit? In two days it is ready. I focused mostly on men, and I learned to take measurements myself.</p>
+  <p>People wanted it. Orders came in. But I had no systems to manage the business behind them, and it collapsed.</p>
+
+  <p class="pull">Talent and customers are not enough. Without systems, a business depends on you, and when you can't hold everything, it falls.</p>
+
+  <h2>Then I built <em>Sash Afrique.</em></h2>
+  <p>That loss changed how I think. I started thinking and building in systems. In 2022 I founded Sash Afrique Ltd, a handwoven Kente sash brand, with a passion to celebrate and empower achievers. Since then we have celebrated more than 10,000 of them.</p>
+
+  <h2>Why I <em>share.</em></h2>
+  <p>I don't share for sharing's sake. I share so that small and medium business owners, especially fashion designers, can think and build in systems before they learn the lesson the way I did.</p>
+  <p>Systems are the only way a business becomes sustainable. That is the work.</p>
+
+  <h2>In <em>brief.</em></h2>
+  <ul class="facts">
+    <li><b>Founder & Director</b>, Sash Afrique Ltd, Accra</li>
+    <li><b>Founder</b>, Naboat Apparels</li>
+    <li><b>MBA</b>, Impact Entrepreneurship and Innovation, UPSA</li>
+    <li><b>Studied</b> Banking and Finance, UPSA</li>
+    <li><b>Author</b>, <a href="/#book">The Benefits of Divine Defects</a></li>
+  </ul>
+</main>
+
+<section class="dark"><div class="in">
+  <h2>Build the system <em>before you need it.</em></h2>
+  <p>Start with your pricing, your deposits and your receipts. That is where most businesses leak money first.</p>
+  <div class="btns">
+    <a class="btn g" href="/coaching#toolkit">Get the Pricing Toolkit</a>
+    <a class="btn o" href="/coaching">Book a Free Discovery Call</a>
+  </div>
+</div></section>
+
+<footer>© <span id="yr">2026</span> Nana Boateng · <a href="/">nanaboateng.com</a> · <a href="mailto:hello@nanaboateng.com">hello@nanaboateng.com</a></footer>
+<script>document.getElementById('yr').textContent=new Date().getFullYear()</script>
+</body>
+</html>
