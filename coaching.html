@@ -101,6 +101,8 @@ input,select,textarea{width:100%;padding:13px 14px;border:1px solid var(--border
 textarea{min-height:96px;resize:vertical}
 .err{color:#B3261E;font-size:15px;margin-top:12px}
 .slots{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px;margin-top:8px}
+.wk{grid-column:1/-1;font:700 12px Inter,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#B8963E;margin:14px 0 0}
+.wk:first-child{margin-top:0}
 .slot{background:#fff;border:2px solid var(--border);border-radius:12px;padding:14px 16px;text-align:left;cursor:pointer;font:inherit;color:inherit}
 .slot:hover{border-color:var(--ink)}
 .slot.sel{border-color:var(--gold);background:var(--gold-l)}
@@ -260,7 +262,7 @@ footer a{color:var(--gold);text-decoration:none}
         <p><b id="hi">Pick a time that suits you</b><br><span style="color:var(--mid);font-size:15px">Each call is 30 minutes. Times are Ghana time (GMT).</span></p>
         <div id="loading"><div class="spin"></div></div>
         <div class="slots" id="slots"></div>
-        <p id="none" hidden style="color:var(--mid)">All upcoming times are taken. Check your email: I'll be in touch to find another time.</p>
+        <p id="none" hidden style="color:var(--mid)">No times are open right now. I'll email you personally to find a time that works.</p>
         <button class="btn dark" id="confirm" disabled style="width:100%">Choose a time above</button>
       </div>
       <div id="step3" hidden>
@@ -313,6 +315,20 @@ const API = 'https://script.google.com/macros/s/AKfycbxryihkcNYf7v7G5mLov4STWI95
 const $ = id => document.getElementById(id);
 let token = '', chosen = null, first = '';
 
+// Groups slots under "This week", "Next week", "Week of 22 December"
+function weekHeading(iso){
+  const monday = d => { const x = new Date(Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate())); x.setUTCDate(x.getUTCDate() - ((x.getUTCDay() + 6) % 7)); return x.getTime(); };
+  const w = Math.round((monday(new Date(iso)) - monday(new Date())) / (7 * 86400000));
+  if (w <= 0) return 'This week';
+  if (w === 1) return 'Next week';
+  return 'Week of ' + new Date(monday(new Date(iso))).toLocaleDateString('en-GB', { day:'numeric', month:'long', timeZone:'UTC' });
+}
+function addWeekHeading(box, iso){
+  const h = weekHeading(iso);
+  if (box.dataset.week === h) return;
+  box.dataset.week = h;
+  const el = document.createElement('div'); el.className = 'wk'; el.textContent = h; box.appendChild(el);
+}
 function okPhone(p){ const d = p.replace(/\D/g, ''); return d.length >= 9 && d.length <= 15; }
 // Saves the number for SMS reminders. Never blocks the booking if it fails.
 function savePhone(t, phone){
@@ -358,6 +374,7 @@ $('f').addEventListener('submit', async e => {
     $('loading').hidden = true;
     if (s.booked) return done(s.booked);
     (s.slots || []).forEach(x => {
+      addWeekHeading($('slots'), x.start);
       const [day, time] = x.label.split(', ');
       const b = document.createElement('button'); b.className = 'slot'; b.type = 'button';
       b.innerHTML = '<b>' + day + '</b><small>' + time + '</small>' + (localLabel(x.start) ? '<em>' + localLabel(x.start) + '</em>' : '');

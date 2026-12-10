@@ -51,6 +51,8 @@ h1{font:800 clamp(28px,6vw,40px)/1.15 'Plus Jakarta Sans',sans-serif;color:var(-
 .facts{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:30px}
 .facts span{background:#fff;border:1px solid var(--border);border-radius:30px;padding:7px 14px;font-size:14px;color:var(--text)}
 .slots{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px}
+.wk{grid-column:1/-1;font:700 12px Inter,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#B8963E;margin:14px 0 0}
+.wk:first-child{margin-top:0}
 .slot{background:#fff;border:2px solid var(--border);border-radius:14px;padding:16px 18px;text-align:left;cursor:pointer;font:inherit;color:inherit;transition:border-color .15s,transform .15s}
 .slot:hover{border-color:var(--ink)}
 .slot.sel{border-color:var(--gold);background:var(--gold-l)}
@@ -87,7 +89,7 @@ h1{font:800 clamp(28px,6vw,40px)/1.15 'Plus Jakarta Sans',sans-serif;color:var(-
     <p class="lead">A relaxed 30-minute conversation on Google Meet about where your business is and where you want it to go. No cost, no pressure.</p>
     <div class="facts"><span>30 minutes</span><span>Google Meet</span><span>Tue · Thu · Sat, 6:30 or 7:00 PM Ghana time</span></div>
     <div class="slots" id="slots"></div>
-    <p class="muted" id="none" hidden>All upcoming slots are taken. Reply to my email and we'll find a time.</p>
+    <p class="muted" id="none" hidden>No times are open right now. Reply to my email and I'll find a time that works for you.</p>
     <label class="phl" for="ph">Your phone number <span>(for SMS reminders about your call)</span></label>
     <input id="ph" type="tel" autocomplete="tel" inputmode="tel" placeholder="e.g. 024 123 4567" />
     <div class="bar"><button class="btn" id="confirm" disabled>Choose a time above</button><p class="err" id="err" hidden></p></div>
@@ -148,6 +150,7 @@ async function load(){
     $('hello').textContent = (lastName ? lastName.split(' ')[0] + ', pick' : 'Pick') + ' a time that suits you';
     const box = $('slots');
     (d.slots || []).forEach(s => {
+      addWeekHeading(box, s.start);
       const [day, time] = s.label.split(', ');
       const b = document.createElement('button');
       b.className = 'slot';
@@ -162,6 +165,21 @@ async function load(){
     $('none').hidden = (d.slots || []).length > 0;
     show('pick');
   }catch(e){ show('bad'); }
+}
+
+// Groups slots under "This week", "Next week", "Week of 22 December"
+function weekHeading(iso){
+  const monday = d => { const x = new Date(Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate())); x.setUTCDate(x.getUTCDate() - ((x.getUTCDay() + 6) % 7)); return x.getTime(); };
+  const w = Math.round((monday(new Date(iso)) - monday(new Date())) / (7 * 86400000));
+  if (w <= 0) return 'This week';
+  if (w === 1) return 'Next week';
+  return 'Week of ' + new Date(monday(new Date(iso))).toLocaleDateString('en-GB', { day:'numeric', month:'long', timeZone:'UTC' });
+}
+function addWeekHeading(box, iso){
+  const h = weekHeading(iso);
+  if (box.dataset.week === h) return;
+  box.dataset.week = h;
+  const el = document.createElement('div'); el.className = 'wk'; el.textContent = h; box.appendChild(el);
 }
 
 $('confirm').onclick = async () => {
