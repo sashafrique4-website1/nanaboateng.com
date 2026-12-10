@@ -77,6 +77,14 @@ h2 em{font-family:'Playfair Display',serif;font-style:italic;color:var(--gold)}
 .about p{font-size:17px}
 .creds{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
 .creds span{background:var(--gold-l);color:var(--ink);border-radius:30px;padding:6px 14px;font:600 13.5px Inter}
+.kit{background:#fff;border:1px solid var(--border);border-radius:18px;padding:26px;box-shadow:0 10px 30px rgba(0,0,0,.06)}
+.kit .eyebrow{margin-bottom:8px}
+.kit ul{list-style:none;margin:16px 0 6px;display:grid;gap:10px}
+.kit li{padding-left:34px;position:relative;font-weight:500;color:var(--ink)}
+.kit li:before{content:"\2713";position:absolute;left:0;top:1px;width:22px;height:22px;border-radius:50%;background:var(--gold);color:#fff;font:700 13px/22px Inter;text-align:center}
+.kit .row{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:20px}
+.kit .row .btn{margin-top:0}
+.kit .row a.more{font:600 15px Inter;color:var(--ink)}
 .tool{background:#fff;border:1px solid var(--border);border-radius:16px;padding:24px;display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between}
 .tool b{font:700 19px 'Plus Jakarta Sans',sans-serif;color:var(--ink);display:block}
 .tool p{color:var(--mid);font-size:15px;margin-top:4px;max-width:420px}
@@ -144,7 +152,7 @@ footer a{color:var(--gold);text-decoration:none}
 </style>
 </head>
 <body>
-<header class="top"><div class="wrap"><a class="logo" href="/">Nana Boateng<span>.</span></a><a class="cta-sm" href="#book">Book free call</a></div></header>
+<header class="top"><div class="wrap"><a class="logo" href="/">Nana Boateng<span>.</span></a><a class="cta-sm" href="#toolkit">Get the toolkit</a></div></header>
 
 <section class="hero">
   <div class="wrap">
@@ -155,6 +163,27 @@ footer a{color:var(--gold);text-decoration:none}
     <p class="note">Free · Google Meet · Tue, Thu &amp; Sat evenings</p>
   </div>
 </section>
+
+<section class="block" id="toolkit">
+  <div class="wrap">
+    <div class="kit">
+      <div class="eyebrow">For fashion designers · Price With Confidence toolkit</div>
+      <h2 style="margin-bottom:8px">Put your policies <em>on paper.</em></h2>
+      <p style="color:var(--mid)">Professional invoices and receipts with your logo, made from your phone, plus the numbers behind every price.</p>
+      <ul>
+        <li>Invoice and receipt generator: your logo, your terms, deposit and balance worked out</li>
+        <li>Know your real cost, labour and running costs included</li>
+        <li>Your price list, your lowest price and the right deposit for every outfit</li>
+        <li>Delivered to your email straight after payment</li>
+      </ul>
+      <div class="row">
+        <a class="btn" href="https://paystack.shop/pay/pwc-toolkit">Get the toolkit · GHS 255</a>
+        <a class="more" href="/price-with-confidence#toolkit">See what's inside &rarr;</a>
+      </div>
+    </div>
+  </div>
+</section>
+
 
 <section class="block">
   <div class="wrap">
