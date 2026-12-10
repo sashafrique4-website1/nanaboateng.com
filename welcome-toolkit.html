@@ -184,7 +184,7 @@ footer a{color:var(--gold);text-decoration:none}
         <a id="sheet" target="_blank" rel="noopener">Make my copy of the spreadsheet</a>
         <a id="guide" target="_blank" rel="noopener">Download the guide (PDF)</a>
       </div>
-      <p class="note" style="color:var(--mid)">Sign in to Google, then click "Make a copy". We have also emailed you these links, so you can come back to them any time.</p>
+      <p class="note" id="sheetNote" style="color:var(--mid)">Sign in to Google, then click "Make a copy". We have also emailed you these links, so you can come back to them any time.</p>
     </div>
     <div id="full" hidden>
       <div class="eyebrow">Payment received</div>
@@ -218,6 +218,7 @@ function render(d){
     ? 'Your seat in the Price With Confidence Masterclass is confirmed. Your toolkit is below, and your session details are in your email too.'
     : 'Thank you for buying the Price With Confidence Toolkit. Here are your files.';
   $('sheet').href = d.sheetUrl; $('guide').href = d.guideUrl;
+  if (d.personal) { $('sheet').textContent = 'Open my spreadsheet'; var n = $('sheetNote'); if (n) n.textContent = 'This spreadsheet is yours alone. Open it signed in to Google with the email you paid with. We have also emailed you these links.'; }
   if (d.product === 'masterclass' && d.sessions){
     $('sessBox').hidden = false;
     $('sess').innerHTML = d.sessions.map(function(s){ return '<li><b>' + fmt(s.start) + '</b>' + s.label + ' · <a target="_blank" rel="noopener" href="' + calLink(s, d.meet) + '">Add to calendar</a></li>'; }).join('');
