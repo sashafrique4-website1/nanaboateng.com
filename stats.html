@@ -102,6 +102,15 @@ svg text{font:11px Inter;fill:#9A9690}
 .bk details{margin-top:6px;font-size:13.5px}
 .bk details summary{cursor:pointer;color:var(--gold);font-weight:600}
 .bk details div{white-space:pre-wrap;background:var(--off);border-radius:8px;padding:10px 12px;margin-top:6px}
+.wbtns{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.wbtns button,.bsec .all{font:600 13px Inter;border-radius:8px;padding:7px 12px;cursor:pointer;border:1px solid var(--border);background:#fff;color:var(--ink)}
+.wbtns button.nudge,.bsec .all{background:var(--ink);color:#fff;border-color:var(--ink)}
+.wbtns button.del,.bk .delb{color:#B3261E;background:#fff;border:1px solid #E9C9C6}
+.wbtns button[disabled],.bsec .all[disabled]{opacity:.5;cursor:default}
+.bk .delb{font:600 12px Inter;border-radius:8px;padding:5px 10px;cursor:pointer;margin-top:10px}
+.bsec .all{display:block;margin:0 0 12px;font-size:13px;padding:8px 14px}
+.bsec .all[hidden]{display:none}
+.wmsg{font-size:13px;color:var(--mid);margin-top:6px}
 .tag{display:inline-block;font:600 11.5px Inter;border-radius:20px;padding:2px 9px;margin-left:6px;vertical-align:2px}
 .tag.now{background:#2E9E5B;color:#fff}.tag.soon{background:var(--gold);color:#fff}.tag.done{background:var(--stone);color:var(--mid)}
 .join{display:inline-block;margin-top:8px;background:var(--ink);color:#fff!important;text-decoration:none;font:600 14px Inter;padding:9px 16px;border-radius:8px}
@@ -144,7 +153,7 @@ svg text{font:11px Inter;fill:#9A9690}
     <div id="bContent" hidden>
       <div class="bsec"><h3>Today<small id="bTodayDate"></small></h3><div id="bToday"></div></div>
       <div class="bsec"><h3>Coming up</h3><div id="bNext"></div></div>
-      <div class="bsec"><h3>Waiting to pick a time<small>enquired, not booked yet</small></h3><div id="bWait"></div></div>
+      <div class="bsec"><h3>Waiting to pick a time<small>enquired, not booked yet</small></h3><button class="all" id="nudgeAll" hidden>Remind everyone</button><p class="wmsg" id="wMsg" hidden></p><div id="bWait"></div></div>
       <div class="bsec"><h3>Past calls</h3><div id="bPast"></div></div>
       <p class="foot" id="bUpdated"></p>
     </div>
@@ -301,13 +310,35 @@ function bookingCard(b, now, isToday){
     (b.note ? '<p>Goal: ' + esc(b.note) + '</p>' : '') +
     msgBlock(b) + acts +
     (!past && b.meet ? '<a class="join" target="_blank" rel="noopener" href="' + esc(b.meet) + '">Join Google Meet</a>' : '') +
+    (b.token && !b.outcome && !b.joined ? '<div><button class="delb" data-del="' + esc(b.token) + '" data-name="' + esc(b.name || b.email) + '" data-booked="1">Delete (fake booking)</button></div>' : '') +
     '</div></div>';
 }
 function waitCard(w){
+  var recent = w.reminded && (Date.now() - new Date(w.reminded).getTime() < 86400000);
+  var btns = w.token ? '<div class="wbtns">' +
+    '<button class="nudge" data-nudge="' + esc(w.token) + '"' + (recent ? ' disabled' : '') + '>' + (recent ? 'Reminder sent' : 'Send booking reminder') + '</button>' +
+    '<button class="del" data-del="' + esc(w.token) + '" data-name="' + esc(w.name || w.email) + '">Delete</button></div>' : '';
   return '<div class="bk"><div class="who"><b>' + esc(w.name || 'No name') + '</b>' +
     '<p><a href="mailto:' + esc(w.email) + '">' + esc(w.email) + '</a>' + (w.enquired ? ' · enquired ' + esc(fmtDate(w.enquired, {day:'numeric', month:'short'})) : '') + '</p>' +
-    msgBlock(w) + '</div></div>';
+    (w.reminded ? '<p>Last reminder: ' + esc(fmtDate(w.reminded, {day:'numeric', month:'short'})) + ' · ' + esc(fmtTime(w.reminded)) + '</p>' : '') +
+    msgBlock(w) + btns + '</div></div>';
 }
+var waitList = [];
+function renderWaiting(list){
+  waitList = list || [];
+  $('bWait').innerHTML = waitList.length ? waitList.map(waitCard).join('') : '<p class="empty">Nobody waiting.</p>';
+  var canNudge = waitList.filter(function(w){ return w.token && !(w.reminded && Date.now() - new Date(w.reminded).getTime() < 86400000); });
+  $('nudgeAll').hidden = canNudge.length < 2;
+  $('nudgeAll').disabled = false; $('nudgeAll').textContent = 'Remind everyone (' + canNudge.length + ')';
+}
+function loadWaiting(){
+  api({ action: 'waiting' }).then(function(d){ if (d.ok) renderWaiting(d.waiting); }).catch(function(){});
+}
+function api(o){
+  o.k = pw;
+  return fetch(STATS_API, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(o) }).then(function(r){ return r.json(); });
+}
+function wMsg(m){ $('wMsg').hidden = !m; $('wMsg').textContent = m || ''; }
 function renderBookings(d){
   var now = Date.now(), today = dayKey(now);
   var all = d.bookings || [];
@@ -319,6 +350,8 @@ function renderBookings(d){
   $('bNext').innerHTML = next.length ? next.map(function(b){ return bookingCard(b, now, false); }).join('') : '<p class="empty">Nothing booked yet.</p>';
   $('bWait').innerHTML = (d.waiting || []).length ? d.waiting.map(waitCard).join('') : '<p class="empty">Nobody waiting.</p>';
   $('bPast').innerHTML = past.length ? past.map(function(b){ return bookingCard(b, now, false); }).join('') : '<p class="empty">No past calls yet.</p>';
+  if (waitList.length || (d.waiting || []).length) renderWaiting(waitList.length ? waitList : d.waiting);
+  loadWaiting();
   var upcoming = todays.filter(function(b){ return new Date(b.start).getTime() > now - 1800000; }).length + next.length;
   $('bCount').textContent = upcoming; $('bCount').hidden = !upcoming;
   $('bUpdated').textContent = 'Updated ' + new Date().toLocaleTimeString() + ' · refreshes every 2 minutes';
@@ -354,6 +387,36 @@ var HINTS = {
 };
 $('bContent').addEventListener('click', function(e){
   var btn = e.target.closest('button'); if (!btn) return;
+  if (btn.dataset.nudge){
+    btn.disabled = true; btn.textContent = 'Sending…';
+    api({ action: 'nudge', token: btn.dataset.nudge }).then(function(d){
+      if (d.ok && d.sent){ btn.textContent = 'Reminder sent'; wMsg(''); loadWaiting(); }
+      else { btn.disabled = false; btn.textContent = 'Send booking reminder';
+        wMsg(d.error === 'unknown_action' ? 'Update Code.gs and deploy a new version to use this button.' : d.ok ? 'Already reminded in the last 24 hours.' : 'Could not send: ' + d.error); }
+    }).catch(function(){ btn.disabled = false; btn.textContent = 'Send booking reminder'; wMsg('Could not reach the service.'); });
+    return;
+  }
+  if (btn.id === 'nudgeAll'){
+    var tokens = waitList.filter(function(w){ return w.token && !(w.reminded && Date.now() - new Date(w.reminded).getTime() < 86400000); }).map(function(w){ return w.token; });
+    if (!tokens.length || !confirm('Send a booking reminder to ' + tokens.length + ' people?')) return;
+    btn.disabled = true; btn.textContent = 'Sending…';
+    api({ action: 'nudge', tokens: tokens }).then(function(d){
+      wMsg(d.ok ? 'Sent ' + d.sent + ' reminder' + (d.sent === 1 ? '' : 's') + '.' : (d.error === 'unknown_action' ? 'Update Code.gs and deploy a new version to use this button.' : 'Could not send: ' + d.error));
+      loadWaiting();
+    }).catch(function(){ btn.disabled = false; wMsg('Could not reach the service.'); });
+    return;
+  }
+  if (btn.dataset.del){
+    var msg = btn.dataset.booked ? 'Delete ' + btn.dataset.name + "'s booking? The calendar event is removed (they are not emailed) and the time opens up for others."
+      : 'Delete ' + btn.dataset.name + '? They are removed from your list and get no email.';
+    if (!confirm(msg)) return;
+    btn.disabled = true; btn.textContent = 'Deleting…';
+    api({ action: 'deleteLead', token: btn.dataset.del }).then(function(d){
+      if (d.ok){ waitList = waitList.filter(function(w){ return w.token !== btn.dataset.del; }); renderWaiting(waitList); loadBookings(true); wMsg(''); }
+      else { btn.disabled = false; btn.textContent = 'Delete'; wMsg(d.error === 'unknown_action' ? 'Update Code.gs and deploy a new version to use this button.' : 'Could not delete: ' + d.error); }
+    }).catch(function(){ btn.disabled = false; btn.textContent = 'Delete'; wMsg('Could not reach the service.'); });
+    return;
+  }
   var box = btn.closest('.act'); if (!box) return;
   var form = box.querySelector('.actForm');
   if (btn.dataset.o){
