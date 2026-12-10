@@ -5,6 +5,7 @@ Disallow: /stats
 Disallow: /media
 Disallow: /book
 Disallow: /welcome-toolkit
+Disallow: /toolkit
 Disallow: /welcome-masterclass
 
 Sitemap: https://nanaboateng.com/sitemap.xml

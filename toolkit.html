@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>Price With Confidence Toolkit</title>
+<meta name="robots" content="noindex" />
+<meta name="theme-color" content="#111110" />
+<link rel="manifest" href="/toolkit.webmanifest" />
+<link rel="apple-touch-icon" href="/toolkit-icon-192.png" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-title" content="My Toolkit" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;700;800&family=Playfair+Display:ital,wght@1,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+:root{--ink:#111110;--text:#2C2B29;--mid:#6B6862;--light:#9A9690;--border:#E2E0DC;--off:#F7F6F3;--stone:#EEECE8;--gold:#B8963E;--in:#FFF8DC;--ok:#1E6E32;--bad:#B3261E}
+[hidden]{display:none!important}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--off);color:var(--text);font:400 16px/1.5 Inter,system-ui,sans-serif}
+button,input,select,textarea{font:inherit}
+.app{max-width:560px;margin:0 auto;min-height:100vh;padding-bottom:96px}
+header.bar{position:sticky;top:0;z-index:5;background:var(--ink);color:#fff;padding:14px 18px calc(14px);display:flex;align-items:center;justify-content:space-between}
+header.bar b{font:800 17px 'Plus Jakarta Sans',sans-serif}
+header.bar b span{color:var(--gold)}
+header.bar small{color:#cfcdc8;font-size:12px}
+.page{display:none;padding:18px}
+.page.on{display:block}
+h1{font:800 26px/1.15 'Plus Jakarta Sans',sans-serif;color:var(--ink);margin:6px 0 4px}
+h1 em{font-family:'Playfair Display',serif;font-style:italic;color:var(--gold)}
+.sub{color:var(--mid);font-size:14.5px;margin:0 0 16px}
+.card{background:#fff;border:1px solid var(--border);border-radius:16px;padding:16px;margin-bottom:14px}
+.card h3{font:700 15px 'Plus Jakarta Sans',sans-serif;color:var(--ink);margin:0 0 10px;display:flex;align-items:center;gap:8px}
+.card h3 i{font-style:normal;background:var(--gold);color:#fff;border-radius:50%;width:24px;height:24px;display:inline-grid;place-items:center;font-size:13px}
+label{display:block;font:600 13px Inter;color:var(--mid);margin:10px 0 5px}
+input,select,textarea{width:100%;padding:13px 14px;border:1px solid var(--border);border-radius:12px;background:var(--in);color:var(--ink);font-size:16px;outline:none}
+input:focus,select:focus,textarea:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(184,150,62,.18)}
+textarea{min-height:70px;resize:vertical}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.three{display:grid;grid-template-columns:2fr 1fr 1.3fr;gap:8px}
+.btn{display:block;width:100%;padding:15px;border-radius:12px;border:0;background:var(--ink);color:#fff;font:700 16px Inter;text-align:center;cursor:pointer;text-decoration:none;margin-top:10px}
+.btn.g{background:var(--gold);color:var(--ink)}
+.btn.o{background:#fff;color:var(--ink);border:1px solid var(--ink)}
+.btn.sm{display:inline-block;width:auto;padding:9px 14px;font-size:14px;margin:0}
+.seg{display:grid;grid-template-columns:1fr 1fr;background:var(--stone);border-radius:12px;padding:4px;margin-bottom:14px}
+.seg button{border:0;background:transparent;padding:11px;border-radius:9px;font:700 15px Inter;color:var(--mid)}
+.seg button.on{background:#fff;color:var(--ink);box-shadow:0 1px 4px rgba(0,0,0,.08)}
+.item{border:1px solid var(--border);border-radius:12px;padding:10px;margin-bottom:8px;background:var(--off)}
+.item .x{float:right;border:0;background:none;color:var(--bad);font-size:14px;font-weight:600}
+.tot{display:flex;justify-content:space-between;padding:6px 0;color:var(--mid)}
+.tot.big{font:800 20px 'Plus Jakarta Sans';color:var(--ink);border-top:2px solid var(--ink);margin-top:6px;padding-top:10px}
+.tot.bal{background:#F3E9D2;border-radius:10px;padding:10px 12px;font:800 18px 'Plus Jakarta Sans';color:var(--ink);margin-top:8px}
+.pill{display:inline-block;background:var(--stone);border-radius:20px;padding:4px 10px;font-size:12.5px;font-weight:600;color:var(--mid)}
+.pl{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 0;border-bottom:1px solid var(--border)}
+.pl:last-child{border-bottom:0}
+.pl b{display:block;color:var(--ink)}
+.pl small{color:var(--mid)}
+.pl .p{font:800 18px 'Plus Jakarta Sans';color:var(--ink);text-align:right;white-space:nowrap}
+.empty{color:var(--mid);text-align:center;padding:20px 8px}
+.res{background:var(--ink);color:#fff;border-radius:16px;padding:18px;margin-bottom:14px}
+.res .k{font:600 11px Inter;letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
+.res .v{font:800 34px 'Plus Jakarta Sans';margin:2px 0 10px}
+.res .row{display:flex;justify-content:space-between;color:#cfcdc8;padding:4px 0;font-size:15px}
+.res .row b{color:#fff}
+.verdict{margin-top:10px;padding:12px;border-radius:10px;font-weight:600}
+.verdict.bad{background:#FBEBEB;color:var(--bad)}.verdict.thin{background:#F9EEDA;color:#8A5A00}.verdict.ok{background:#E5F4E4;color:var(--ok)}
+nav.tabs{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid var(--border);display:grid;grid-template-columns:repeat(4,1fr);padding:6px 4px calc(6px + env(safe-area-inset-bottom));z-index:6}
+nav.tabs button{border:0;background:none;padding:6px 2px;font:600 11.5px Inter;color:var(--light);display:flex;flex-direction:column;align-items:center;gap:3px}
+nav.tabs button svg{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:1.8}
+nav.tabs button.on{color:var(--ink)}
+nav.tabs button.on svg{stroke:var(--gold)}
+.logo-box{display:flex;align-items:center;gap:12px}
+.logo-box img{width:64px;height:64px;object-fit:contain;border:1px solid var(--border);border-radius:12px;background:#fff}
+.lock{position:fixed;inset:0;background:var(--ink);color:#fff;z-index:20;display:flex;align-items:center;justify-content:center;padding:24px}
+.lock .in{max-width:420px;width:100%}
+.lock h2{font:800 28px/1.15 'Plus Jakarta Sans';margin:8px 0}
+.lock h2 em{font-family:'Playfair Display';color:var(--gold)}
+.lock p{color:#cfcdc8}
+.lock input{background:#fff}
+.lock .err{color:#ffb4a9;min-height:22px;margin-top:8px;font-size:14px}
+.toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 16px;border-radius:30px;font-weight:600;font-size:14px;opacity:0;transition:.25s;z-index:30;pointer-events:none}
+.toast.on{opacity:1}
+.preview{width:100%;border:1px solid var(--border);border-radius:12px;display:none;margin-top:12px;background:#fff}
+.hint{font-size:13px;color:var(--mid);margin-top:6px}
+.a2hs{background:#F3E9D2;border-radius:12px;padding:12px 14px;font-size:14px;color:var(--ink);margin-bottom:14px}
+</style>
+</head>
+<body>
+<div class="lock" id="lock" hidden>
+  <div class="in">
+    <div style="font:600 12px Inter;letter-spacing:.16em;color:var(--gold);text-transform:uppercase">Price With Confidence</div>
+    <h2>Open your <em>toolkit.</em></h2>
+    <p>Enter the payment reference from your Paystack receipt email. You only do this once on each phone.</p>
+    <input id="refIn" placeholder="Payment reference" autocomplete="off" />
+    <button class="btn g" id="refGo">Open my toolkit</button>
+    <div class="err" id="refErr"></div>
+    <p style="font-size:14px">Not bought it yet? <a href="/coaching#toolkit" style="color:var(--gold)">Get the toolkit</a></p>
+  </div>
+</div>
+
+<div class="app">
+<header class="bar"><b>My Toolkit<span>.</span></b><small id="bizTop"></small></header>
+
+<!-- INVOICE -->
+<section class="page on" id="p-inv">
+  <h1>Invoice &amp; <em>receipt</em></h1>
+  <p class="sub">Fill it in, then send it on WhatsApp as a picture.</p>
+  <div class="a2hs" id="a2hs" hidden>Tip: add this toolkit to your home screen so it opens like an app. In your browser menu, tap <b>Add to Home screen</b>.</div>
+  <div class="seg"><button id="tInv" class="on">Invoice</button><button id="tRec">Receipt</button></div>
+  <div class="card">
+    <h3><i>1</i>Customer</h3>
+    <label>Customer name</label><input id="cName" placeholder="e.g. Abena Mensah" />
+    <div class="two"><div><label>Phone</label><input id="cPhone" inputmode="tel" placeholder="020 000 0000" /></div><div><label>Location</label><input id="cLoc" placeholder="e.g. Tema" /></div></div>
+  </div>
+  <div class="card">
+    <h3><i>2</i>Items</h3>
+    <div id="items"></div>
+    <label>Add from my price list</label>
+    <select id="pickPl"><option value="">Choose a style…</option></select>
+    <button class="btn o" id="addItem">+ Add an item by hand</button>
+  </div>
+  <div class="card">
+    <h3><i>3</i>Payment</h3>
+    <div class="two"><div><label>Discount (GH₵)</label><input id="disc" type="number" inputmode="decimal" placeholder="0" /></div><div><label>Delivery (GH₵)</label><input id="deliv" type="number" inputmode="decimal" placeholder="0" /></div></div>
+    <label id="paidLbl">Deposit paid (GH₵)</label><input id="paid" type="number" inputmode="decimal" placeholder="0" />
+    <div class="hint" id="depHint"></div>
+    <div style="margin-top:12px">
+      <div class="tot"><span>Subtotal</span><span id="vSub">GH₵0.00</span></div>
+      <div class="tot"><span>Discount</span><span id="vDisc">GH₵0.00</span></div>
+      <div class="tot"><span>Delivery</span><span id="vDel">GH₵0.00</span></div>
+      <div class="tot big"><span>Total</span><span id="vTot">GH₵0.00</span></div>
+      <div class="tot"><span id="vPaidL">Deposit paid</span><span id="vPaid">GH₵0.00</span></div>
+      <div class="tot bal"><span>Balance due</span><span id="vBal">GH₵0.00</span></div>
+    </div>
+    <div class="two"><div><label>Date</label><input id="dDate" type="date" /></div><div><label id="dueLbl">Due date</label><input id="dDue" type="date" /></div></div>
+    <label>Number</label><input id="dNum" />
+  </div>
+  <button class="btn g" id="share">Send on WhatsApp</button>
+  <button class="btn o" id="dl">Download picture</button>
+  <img class="preview" id="prev" alt="Preview" />
+  <button class="btn o" id="newDoc" style="margin-top:14px">Start a new one</button>
+</section>
+
+<!-- PRICE LIST -->
+<section class="page" id="p-pl">
+  <h1>My price <em>list</em></h1>
+  <p class="sub">Every style with its price, your lowest price and the deposit to collect.</p>
+  <div class="card" id="plList"></div>
+  <button class="btn" id="plAdd">+ Add a style by hand</button>
+  <button class="btn g" id="plShare">Send my price list on WhatsApp</button>
+  <div class="card" id="plForm" hidden style="margin-top:14px">
+    <h3>Style</h3>
+    <label>Name</label><input id="fName" placeholder="e.g. Kaba & slit" />
+    <div class="two"><div><label>Price (GH₵)</label><input id="fPrice" type="number" inputmode="decimal" /></div><div><label>Your cost (GH₵)</label><input id="fCost" type="number" inputmode="decimal" /></div></div>
+    <div class="hint">Lowest price and deposit are worked out from your cost.</div>
+    <button class="btn g" id="fSave">Save</button>
+    <button class="btn o" id="fCancel">Cancel</button>
+  </div>
+</section>
+
+<!-- CALCULATOR -->
+<section class="page" id="p-calc">
+  <h1>Cost &amp; <em>price</em></h1>
+  <p class="sub">Work out what one outfit really costs you, then the price to quote.</p>
+  <div class="card"><label style="margin-top:0">Style</label><input id="kName" placeholder="e.g. Kaba & slit" />
+    <label>Outfits you make in a month (average)</label><input id="kOpm" type="number" inputmode="decimal" placeholder="e.g. 30" /></div>
+  <div class="card"><h3><i>1</i>Materials</h3><div id="kMats"></div><button class="btn o sm" id="kAddMat">+ Add material</button></div>
+  <div class="card"><h3><i>2</i>Labour: your time counts</h3>
+    <div class="two"><div><label>Your hours</label><input id="kHrs" type="number" inputmode="decimal" /></div><div><label>GH₵ per hour</label><input id="kRate" type="number" inputmode="decimal" /></div></div>
+    <label>Helper / tailor pay (GH₵)</label><input id="kHelp" type="number" inputmode="decimal" /></div>
+  <div class="card"><h3><i>3</i>Running costs</h3>
+    <div class="two"><div><label>Rent per month</label><input id="kRent" type="number" inputmode="decimal" /></div><div><label>Light per month</label><input id="kEcg" type="number" inputmode="decimal" /></div></div>
+    <div class="two"><div><label>Machine price</label><input id="kMach" type="number" inputmode="decimal" /></div><div><label>Months it lasts</label><input id="kLife" type="number" inputmode="decimal" /></div></div>
+    <label>Transport for this outfit</label><input id="kTrans" type="number" inputmode="decimal" /></div>
+  <div class="card"><h3><i>4</i>Finishing</h3>
+    <div class="two"><div><label>Packaging</label><input id="kPack" type="number" inputmode="decimal" /></div><div><label>Delivery</label><input id="kDel" type="number" inputmode="decimal" /></div></div>
+    <label>Profit margin you want (%)</label><input id="kMargin" type="number" inputmode="decimal" value="30" /></div>
+  <div class="res">
+    <div class="k">Price to quote</div><div class="v" id="rPrice">GH₵0</div>
+    <div class="row"><span>Your real cost</span><b id="rCost">GH₵0.00</b></div>
+    <div class="row"><span>Your profit</span><b id="rProfit">GH₵0.00</b></div>
+    <div class="row"><span>Lowest price you can accept</span><b id="rLow">GH₵0</b></div>
+    <div class="row"><span>Deposit to collect</span><b id="rDep">GH₵0</b></div>
+  </div>
+  <div class="card"><label style="margin-top:0">A customer is offering (GH₵)</label><input id="kOffer" type="number" inputmode="decimal" /><div class="verdict" id="kVerdict" hidden></div></div>
+  <button class="btn g" id="kSave">Save to my price list</button>
+  <button class="btn o" id="kClear">Clear</button>
+</section>
+
+<!-- BUSINESS -->
+<section class="page" id="p-biz">
+  <h1>My <em>business</em></h1>
+  <p class="sub">This shows on every invoice and receipt. Fill it in once.</p>
+  <div class="card">
+    <label style="margin-top:0">Logo</label>
+    <div class="logo-box"><img id="bLogoImg" alt="" /><div><input type="file" id="bLogo" accept="image/*" style="background:none;border:0;padding:0" /><button class="btn o sm" id="bLogoRm" style="margin-top:6px">Remove logo</button></div></div>
+    <label>Business name</label><input id="bName" placeholder="e.g. Akosua Couture" />
+    <label>What you do (one line)</label><input id="bTag" placeholder="e.g. Bespoke kaba and slit, bridal wear" />
+    <div class="two"><div><label>Phone</label><input id="bPhone" inputmode="tel" /></div><div><label>Location</label><input id="bLoc" /></div></div>
+    <label>How customers pay you</label><input id="bPay" placeholder="e.g. MoMo 024 000 0000 (Akosua Couture)" />
+    <label>Your terms (shows at the bottom)</label><textarea id="bTerms">A deposit is required before work starts. The balance is due on collection. Deposits are not refundable once fabric has been cut. Please collect within 30 days of the ready date.</textarea>
+    <label>Invoice number starts with</label><input id="bPrefix" value="INV-" />
+  </div>
+  <p class="hint">Everything you enter is saved on this phone only.</p>
+  <a class="btn o" href="/price-with-confidence">About the toolkit</a>
+</section>
+</div>
+
+<nav class="tabs">
+  <button data-p="p-inv" class="on"><svg viewBox="0 0 24 24"><path d="M6 2h9l4 4v16H6z"/><path d="M15 2v4h4M9 11h7M9 15h7M9 19h4"/></svg>Invoice</button>
+  <button data-p="p-pl"><svg viewBox="0 0 24 24"><path d="M8 6h12M8 12h12M8 18h12"/><circle cx="4" cy="6" r="1"/><circle cx="4" cy="12" r="1"/><circle cx="4" cy="18" r="1"/></svg>Price list</button>
+  <button data-p="p-calc"><svg viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M8 6h8M8 11h2M12 11h2M16 11h0M8 15h2M12 15h2M8 19h2M12 19h4"/></svg>Calculator</button>
+  <button data-p="p-biz"><svg viewBox="0 0 24 24"><path d="M3 10l9-6 9 6v11H3z"/><path d="M9 21v-6h6v6"/></svg>Business</button>
+</nav>
+<div class="toast" id="toast"></div>
+
+<script>
+var API='https://script.google.com/macros/s/AKfycbxryihkcNYf7v7G5mLov4STWI95mxP365L5XwVoR7VoCLL5rIzussAMlmTITvP20NI-/exec';
+var $=function(id){return document.getElementById(id)};
+var num=function(v){return parseFloat(v)||0};
+var money=function(v){return 'GH₵'+(Math.round(v*100)/100).toLocaleString('en-GH',{minimumFractionDigits:2,maximumFractionDigits:2})};
+var money0=function(v){return 'GH₵'+Math.round(v).toLocaleString('en-GH')};
+var up10=function(v){return Math.max(0,Math.ceil(v/10-1e-9)*10)};
+function store(k,v){try{localStorage.setItem('pwc_'+k,JSON.stringify(v))}catch(e){}}
+function load(k,d){try{var v=localStorage.getItem('pwc_'+k);return v?JSON.parse(v):d}catch(e){return d}}
+function toast(t){var el=$('toast');el.textContent=t;el.classList.add('on');setTimeout(function(){el.classList.remove('on')},1800)}
+function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+
+/* ---------- access ---------- */
+function unlock(){$('lock').hidden=true}
+function checkRef(ref,cb){
+  fetch(API+'?action=sale&ref='+encodeURIComponent(ref)).then(function(r){return r.json()}).then(function(d){cb(!!(d&&d.ok&&!d.full))}).catch(function(){cb(null)});
+}
+(function(){
+  var q=new URLSearchParams(location.search), ref=q.get('ref')||q.get('reference')||q.get('trxref');
+  var acc=load('access',null);
+  if(acc&&acc.ok){unlock(); if(ref) history.replaceState(null,'',location.pathname); return;}
+  $('lock').hidden=false;
+  function tryRef(r){
+    $('refErr').textContent='Checking…';
+    checkRef(r,function(ok){
+      if(ok){store('access',{ok:true,ref:r,at:Date.now()});unlock();history.replaceState(null,'',location.pathname);toast('Welcome to your toolkit')}
+      else if(ok===null){$('refErr').textContent='No internet connection. Try again.'}
+      else{$('refErr').textContent='We could not find that payment. Check the reference on your Paystack receipt, or WhatsApp 024 011 0854.'}
+    });
+  }
+  if(ref){$('refIn').value=ref;tryRef(ref)}
+  $('refGo').onclick=function(){var r=$('refIn').value.trim();if(r)tryRef(r)};
+})();
+
+/* ---------- tabs ---------- */
+document.querySelectorAll('nav.tabs button').forEach(function(b){b.onclick=function(){
+  document.querySelectorAll('nav.tabs button').forEach(function(x){x.classList.toggle('on',x===b)});
+  document.querySelectorAll('.page').forEach(function(p){p.classList.toggle('on',p.id===b.dataset.p)});
+  if(b.dataset.p==='p-pl')renderPl(); if(b.dataset.p==='p-inv')fillPick(); window.scrollTo(0,0);
+}});
+function goTab(id){document.querySelector('nav.tabs button[data-p="'+id+'"]').click()}
+if(!window.matchMedia('(display-mode: standalone)').matches && !load('a2hsSeen',false)){ $('a2hs').hidden=false; store('a2hsSeen',true); }
+
+/* ---------- business ---------- */
+var BIZ=['bName','bTag','bPhone','bLoc','bPay','bTerms','bPrefix'];
+var biz=load('biz',{});
+BIZ.forEach(function(k){ if(biz[k]!=null) $(k).value=biz[k]; else biz[k]=$(k).value; $(k).addEventListener('input',function(){biz[k]=$(k).value;store('biz',biz);showBiz()}) });
+function showBiz(){$('bizTop').textContent=biz.bName||'';$('bLogoImg').src=biz.logo||'data:image/gif;base64,R0lGODlhAQABAAAAACw=';}
+$('bLogo').onchange=function(e){var f=e.target.files[0];if(!f)return;var r=new FileReader();r.onload=function(){var img=new Image();img.onload=function(){var c=document.createElement('canvas'),s=Math.min(1,400/Math.max(img.width,img.height));c.width=img.width*s;c.height=img.height*s;c.getContext('2d').drawImage(img,0,0,c.width,c.height);biz.logo=c.toDataURL('image/png');store('biz',biz);showBiz();toast('Logo saved')};img.src=r.result};r.readAsDataURL(f)};
+$('bLogoRm').onclick=function(){delete biz.logo;store('biz',biz);showBiz()};
+showBiz();
+
+/* ---------- price list ---------- */
+var pl=load('pl',[]);
+function lowOf(cost){return up10(cost*1.1)}
+function renderPl(){
+  var h='';
+  if(!pl.length)h='<div class="empty">No styles yet. Use the <b>Calculator</b> to work out a price, then save it here.</div>';
+  pl.forEach(function(s,i){h+='<div class="pl"><div><b>'+esc(s.name)+'</b><small>'+(s.cost?'Lowest '+money0(lowOf(s.cost))+' · Deposit '+money0(up10(s.cost)):'')+'</small><br><button class="btn o sm" style="margin-top:6px" onclick="editPl('+i+')">Edit</button> <button class="btn o sm" style="margin-top:6px;color:var(--bad);border-color:var(--bad)" onclick="delPl('+i+')">Delete</button></div><div class="p">'+money0(s.price)+'</div></div>'});
+  $('plList').innerHTML=h;
+}
+var editing=-1;
+function editPl(i){editing=i;var s=pl[i]||{};$('fName').value=s.name||'';$('fPrice').value=s.price||'';$('fCost').value=s.cost||'';$('plForm').hidden=false;$('fName').focus()}
+function delPl(i){if(confirm('Delete '+pl[i].name+'?')){pl.splice(i,1);store('pl',pl);renderPl()}}
+$('plAdd').onclick=function(){editPl(-1)};
+$('fCancel').onclick=function(){$('plForm').hidden=true};
+$('fSave').onclick=function(){var s={name:$('fName').value.trim(),price:num($('fPrice').value),cost:num($('fCost').value)};if(!s.name||!s.price){toast('Add a name and a price');return}
+  if(editing>=0)pl[editing]=s;else pl.push(s);store('pl',pl);$('plForm').hidden=true;renderPl();toast('Saved')};
+renderPl();
+
+/* ---------- calculator ---------- */
+var MATS=load('kmats',[{n:'Fabric',q:'',p:''},{n:'Lining',q:'',p:''},{n:'Zip',q:'',p:''},{n:'Thread',q:'',p:''}]);
+function renderMats(){var h='';MATS.forEach(function(m,i){h+='<div class="item"><button class="x" onclick="rmMat('+i+')">Remove</button><div class="three"><div><label style="margin-top:0">Material</label><input value="'+esc(m.n)+'" oninput="MATS['+i+'].n=this.value;calc()"></div><div><label style="margin-top:0">Qty</label><input type="number" inputmode="decimal" value="'+esc(m.q)+'" oninput="MATS['+i+'].q=this.value;calc()"></div><div><label style="margin-top:0">Price each</label><input type="number" inputmode="decimal" value="'+esc(m.p)+'" oninput="MATS['+i+'].p=this.value;calc()"></div></div></div>'});$('kMats').innerHTML=h}
+function rmMat(i){MATS.splice(i,1);renderMats();calc()}
+$('kAddMat').onclick=function(){MATS.push({n:'',q:'',p:''});renderMats()};
+var KF=['kName','kOpm','kHrs','kRate','kHelp','kRent','kEcg','kMach','kLife','kTrans','kPack','kDel','kMargin','kOffer'];
+var kv=load('kv',{});KF.forEach(function(k){if(kv[k]!=null&&kv[k]!=='')$(k).value=kv[k];$(k).addEventListener('input',calc)});
+var last={};
+function calc(){
+  KF.forEach(function(k){kv[k]=$(k).value});store('kv',kv);store('kmats',MATS);
+  var g=function(k){return num($(k).value)};
+  var mat=MATS.reduce(function(a,m){return a+num(m.q)*num(m.p)},0);
+  var lab=g('kHrs')*g('kRate')+g('kHelp'),opm=g('kOpm'),per=function(v){return opm>0?v/opm:0};
+  var run=per(g('kRent'))+per(g('kEcg'))+(g('kLife')>0?per(g('kMach')/g('kLife')):0)+g('kTrans');
+  var cost=mat+lab+run+g('kPack')+g('kDel');
+  var m=Math.min(g('kMargin'),90)/100, price=up10(m<1?cost/(1-m):0), profit=price-cost;
+  last={cost:cost,price:price};
+  $('rPrice').textContent=money0(price);$('rCost').textContent=money(cost);$('rProfit').textContent=money(profit);$('rLow').textContent=money0(lowOf(cost));$('rDep').textContent=money0(up10(cost));
+  var v=$('kVerdict'),o=$('kOffer').value;
+  if(o===''||!cost){v.hidden=true}else{var p=num(o)-cost;v.hidden=false;
+    if(p<0){v.className='verdict bad';v.textContent='Loss of '+money(-p)+'. Below your cost. Don’t accept.'}
+    else if(p<profit/2){v.className='verdict thin';v.textContent='Profit of only '+money(p)+'. Very thin. Think twice.'}
+    else{v.className='verdict ok';v.textContent='OK. You still make '+money(p)+' profit.'}}
+}
+$('kSave').onclick=function(){var name=$('kName').value.trim();if(!name){toast('Give the style a name first');$('kName').focus();return}if(!last.price){toast('Add your costs first');return}
+  var i=pl.findIndex(function(s){return s.name.toLowerCase()===name.toLowerCase()});var s={name:name,price:last.price,cost:Math.round(last.cost*100)/100};
+  if(i>=0)pl[i]=s;else pl.push(s);store('pl',pl);toast('Saved to your price list')};
+$('kClear').onclick=function(){if(!confirm('Clear the calculator?'))return;KF.forEach(function(k){$(k).value=k==='kMargin'?30:''});MATS=[{n:'Fabric',q:'',p:''},{n:'Lining',q:'',p:''}];renderMats();calc()};
+renderMats();calc();
+
+/* ---------- invoice / receipt ---------- */
+var doc=load('doc',null);
+function newDoc(){var n=load('seq',0)+1;var t=new Date(),d=new Date(Date.now()+14*864e5),f=function(x){return x.toISOString().slice(0,10)};
+  doc={type:'Invoice',cName:'',cPhone:'',cLoc:'',items:[],disc:'',deliv:'',paid:'',date:f(t),due:f(d),num:(biz.bPrefix||'INV-')+String(n).padStart(3,'0')};store('doc',doc)}
+if(!doc)newDoc();
+function setType(t){doc.type=t;$('tInv').classList.toggle('on',t==='Invoice');$('tRec').classList.toggle('on',t==='Receipt');
+  $('paidLbl').textContent=t==='Invoice'?'Deposit paid (GH₵)':'Amount received (GH₵)';$('vPaidL').textContent=t==='Invoice'?'Deposit paid':'Amount received';$('dueLbl').textContent=t==='Invoice'?'Due date':'Ready / collection date';invCalc()}
+$('tInv').onclick=function(){setType('Invoice')};$('tRec').onclick=function(){setType('Receipt')};
+var DF={cName:'cName',cPhone:'cPhone',cLoc:'cLoc',disc:'disc',deliv:'deliv',paid:'paid',date:'dDate',due:'dDue',num:'dNum'};
+function fillDoc(){for(var k in DF)$(DF[k]).value=doc[k]||'';renderItems();setType(doc.type||'Invoice')}
+for(var k in DF)(function(k){$(DF[k]).addEventListener('input',function(){doc[k]=$(DF[k]).value;invCalc()})})(k);
+function renderItems(){var h='';if(!doc.items.length)h='<div class="hint" style="margin-bottom:8px">No items yet.</div>';
+  doc.items.forEach(function(it,i){h+='<div class="item"><button class="x" onclick="rmItem('+i+')">Remove</button><label style="margin-top:0">Item</label><input value="'+esc(it.name)+'" oninput="doc.items['+i+'].name=this.value;invCalc()"><label>Details (optional)</label><input value="'+esc(it.desc)+'" placeholder="e.g. Fully lined, beaded neckline" oninput="doc.items['+i+'].desc=this.value;invCalc()"><div class="two"><div><label>Qty</label><input type="number" inputmode="decimal" value="'+esc(it.qty)+'" oninput="doc.items['+i+'].qty=this.value;invCalc()"></div><div><label>Price each</label><input type="number" inputmode="decimal" value="'+esc(it.price)+'" oninput="doc.items['+i+'].price=this.value;invCalc()"></div></div></div>'});
+  $('items').innerHTML=h}
+function rmItem(i){doc.items.splice(i,1);renderItems();invCalc()}
+$('addItem').onclick=function(){doc.items.push({name:'',desc:'',qty:1,price:''});renderItems();invCalc()};
+function fillPick(){var h='<option value="">Choose a style…</option>';pl.forEach(function(s,i){h+='<option value="'+i+'">'+esc(s.name)+' · '+money0(s.price)+'</option>'});$('pickPl').innerHTML=h}
+$('pickPl').onchange=function(){var s=pl[this.value];if(!s)return;doc.items.push({name:s.name,desc:'',qty:1,price:s.price,cost:s.cost});this.value='';renderItems();invCalc();toast(s.name+' added')};
+function totals(){var sub=doc.items.reduce(function(a,it){return a+num(it.qty)*num(it.price)},0);var tot=Math.max(0,sub-num(doc.disc)+num(doc.deliv));var paid=num(doc.paid);return{sub:sub,tot:tot,paid:paid,bal:Math.max(0,tot-paid)}}
+function invCalc(){store('doc',doc);var t=totals();$('vSub').textContent=money(t.sub);$('vDisc').textContent=money(num(doc.disc));$('vDel').textContent=money(num(doc.deliv));$('vTot').textContent=money(t.tot);$('vPaid').textContent=money(t.paid);$('vBal').textContent=money(t.bal);
+  var cost=doc.items.reduce(function(a,it){return a+num(it.qty)*num(it.cost)},0);
+  $('depHint').textContent=(doc.type==='Invoice'&&cost>0)?('Minimum deposit for these items: '+money0(up10(cost))+(t.paid&&t.paid<up10(cost)?'  • This deposit does not cover your cost.':'')):'';
+  $('prev').style.display='none'}
+$('newDoc').onclick=function(){if(!confirm('Start a new one? This clears the current form.'))return;store('seq',load('seq',0)+1);newDoc();fillDoc()};
+fillDoc();fillPick();
+
+/* ---------- draw the document as a picture ---------- */
+function wrapText(ctx,text,maxW){var w=String(text||'').split(/\s+/),lines=[],cur='';w.forEach(function(x){var t=(cur?cur+' ':'')+x;if(ctx.measureText(t).width>maxW&&cur){lines.push(cur);cur=x}else cur=t});if(cur)lines.push(cur);return lines}
+function fdate(s){if(!s)return'';var d=new Date(s+'T12:00:00');return d.toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'})}
+function drawDoc(cb){
+  var W=1080,P=70,c=document.createElement('canvas'),ctx=c.getContext('2d');c.width=W;c.height=2200;
+  var t=totals(),isR=doc.type==='Receipt',y=P,F='Inter, Arial, sans-serif',H='"Plus Jakarta Sans", Arial, sans-serif';
+  ctx.fillStyle='#fff';ctx.fillRect(0,0,W,c.height);
+  function go(logo){
+    if(logo){var s=Math.min(260/logo.width,130/logo.height);ctx.drawImage(logo,P,y,logo.width*s,logo.height*s)}
+    ctx.textAlign='right';ctx.fillStyle='#111110';ctx.font='800 40px '+H;ctx.fillText(biz.bName||'Your business',W-P,y+40);
+    ctx.font='400 24px '+F;ctx.fillStyle='#6B6862';var yy=y+80;[biz.bTag,biz.bLoc,[biz.bPhone].filter(Boolean).join('')].forEach(function(l){if(l){ctx.fillText(l,W-P,yy);yy+=34}});
+    y=Math.max(y+150,yy+20);ctx.textAlign='left';
+    ctx.fillStyle='#111110';ctx.font='800 64px '+H;ctx.fillText(doc.type,P,y+56);ctx.fillStyle='#B8963E';ctx.fillRect(P,y+78,420,5);
+    ctx.textAlign='right';ctx.font='400 24px '+F;var meta=[['Number',doc.num],['Date',fdate(doc.date)],[isR?'Ready':'Due date',fdate(doc.due)]];
+    meta.forEach(function(m,i){ctx.fillStyle='#6B6862';ctx.fillText(m[0],W-P-230,y+30+i*38);ctx.fillStyle='#111110';ctx.font='700 24px '+F;ctx.fillText(m[1]||'',W-P,y+30+i*38);ctx.font='400 24px '+F});
+    ctx.textAlign='left';y+=160;
+    ctx.fillStyle='#8B6E28';ctx.font='700 24px '+F;ctx.fillText(isR?'Received from':'Bill to',P,y);y+=38;
+    ctx.fillStyle='#111110';ctx.font='700 28px '+F;ctx.fillText(doc.cName||'',P,y);y+=36;ctx.font='400 24px '+F;ctx.fillStyle='#2C2B29';
+    [doc.cPhone,doc.cLoc].forEach(function(l){if(l){ctx.fillText(l,P,y);y+=34}});y+=24;
+    ctx.fillStyle='#111110';ctx.fillRect(P,y,W-2*P,52);ctx.fillStyle='#fff';ctx.font='700 23px '+F;
+    ctx.fillText('Item',P+16,y+34);ctx.textAlign='right';ctx.fillText('Qty',W-P-330,y+34);ctx.fillText('Price',W-P-180,y+34);ctx.fillText('Amount',W-P-16,y+34);ctx.textAlign='left';y+=52;
+    doc.items.forEach(function(it){var q=num(it.qty),pr=num(it.price);ctx.fillStyle='#111110';ctx.font='600 25px '+F;var nl=wrapText(ctx,it.name,W-2*P-420);var h0=y+38;
+      nl.forEach(function(l,i){ctx.fillText(l,P+16,h0+i*32)});var dy=h0+nl.length*32;
+      if(it.desc){ctx.font='400 21px '+F;ctx.fillStyle='#6B6862';wrapText(ctx,it.desc,W-2*P-420).forEach(function(l){ctx.fillText(l,P+16,dy);dy+=28})}
+      ctx.textAlign='right';ctx.fillStyle='#111110';ctx.font='400 24px '+F;ctx.fillText(String(q),W-P-330,h0);ctx.fillText(money(pr),W-P-180,h0);ctx.font='700 24px '+F;ctx.fillText(money(q*pr),W-P-16,h0);ctx.textAlign='left';
+      y=dy+6;ctx.fillStyle='#E2E0DC';ctx.fillRect(P,y,W-2*P,2);y+=4});
+    y+=30;var X1=W-P-420,X2=W-P;
+    function row(l,v,b){ctx.textAlign='right';ctx.fillStyle=b?'#111110':'#6B6862';ctx.font=(b?'800 30px ':'400 24px ')+(b?H:F);ctx.fillText(l,X1+230,y);ctx.fillStyle='#111110';ctx.fillText(v,X2,y);y+=b?48:38;ctx.textAlign='left'}
+    row('Subtotal',money(t.sub));if(num(doc.disc))row('Discount','-'+money(num(doc.disc)));if(num(doc.deliv))row('Delivery',money(num(doc.deliv)));
+    ctx.fillStyle='#111110';ctx.fillRect(X1,y-26,X2-X1,3);y+=14;row('Total',money(t.tot),true);
+    row(isR?'Amount received':'Deposit paid',money(t.paid));
+    ctx.fillStyle=t.bal>0?'#F3E9D2':'#E5F4E4';ctx.fillRect(X1-10,y-34,X2-X1+10,58);ctx.textAlign='right';ctx.fillStyle='#111110';ctx.font='800 30px '+H;ctx.fillText('Balance due',X1+230,y+6);ctx.fillText(money(t.bal),X2-12,y+6);ctx.textAlign='left';y+=70;
+    if(isR){var st=t.bal<=0?'PAID IN FULL':'PART PAYMENT RECEIVED';ctx.font='800 30px '+F;var sw=ctx.measureText(st).width+50;ctx.strokeStyle=t.bal<=0?'#1E6E32':'#8A5A00';ctx.lineWidth=4;ctx.fillStyle=ctx.strokeStyle;ctx.strokeRect(P,y-44,sw,64);ctx.fillText(st,P+25,y);y+=50}
+    y+=30;
+    if(biz.bPay){ctx.fillStyle='#8B6E28';ctx.font='700 24px '+F;ctx.fillText('How to pay',P,y);y+=36;ctx.fillStyle='#111110';ctx.font='400 24px '+F;wrapText(ctx,biz.bPay,W-2*P).forEach(function(l){ctx.fillText(l,P,y);y+=32});y+=20}
+    if(biz.bTerms){ctx.fillStyle='#8B6E28';ctx.font='700 24px '+F;ctx.fillText('Terms',P,y);y+=36;ctx.fillStyle='#6B6862';ctx.font='400 22px '+F;wrapText(ctx,biz.bTerms,W-2*P).forEach(function(l){ctx.fillText(l,P,y);y+=30});y+=20}
+    ctx.textAlign='center';ctx.fillStyle='#2C2B29';ctx.font='italic 24px Georgia, serif';ctx.fillText('Thank you for your business.',W/2,y+20);y+=70;
+    var out=document.createElement('canvas');out.width=W;out.height=Math.max(1350,y);out.getContext('2d').drawImage(c,0,0);cb(out);
+  }
+  if(biz.logo){var im=new Image();im.onload=function(){go(im)};im.onerror=function(){go(null)};im.src=biz.logo}else go(null);
+}
+function fileName(){return (doc.type+' '+(doc.num||'')+' '+(doc.cName||'')).trim().replace(/[^\w\- ]+/g,'')+'.png'}
+function makePic(cb){if(!doc.items.length){toast('Add at least one item');return}document.fonts&&document.fonts.ready?document.fonts.ready.then(function(){drawDoc(cb)}):drawDoc(cb)}
+$('share').onclick=function(){makePic(function(cv){cv.toBlob(function(b){var f=new File([b],fileName(),{type:'image/png'});$('prev').src=URL.createObjectURL(b);$('prev').style.display='block';
+  if(navigator.canShare&&navigator.canShare({files:[f]})){navigator.share({files:[f],title:doc.type,text:doc.type+' from '+(biz.bName||'')}).catch(function(){})}
+  else{dlBlob(b);toast('Saved. Send it from your gallery on WhatsApp.')}},'image/png')})};
+$('dl').onclick=function(){makePic(function(cv){cv.toBlob(function(b){$('prev').src=URL.createObjectURL(b);$('prev').style.display='block';dlBlob(b);toast('Picture saved')},'image/png')})};
+function dlBlob(b){var a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=fileName();document.body.appendChild(a);a.click();a.remove()}
+
+/* ---------- share price list ---------- */
+$('plShare').onclick=function(){if(!pl.length){toast('Add styles first');return}
+  var W=1080,c=document.createElement('canvas'),ctx=c.getContext('2d');var h=360+pl.length*96+160;c.width=W;c.height=h;
+  ctx.fillStyle='#F7F6F3';ctx.fillRect(0,0,W,h);ctx.fillStyle='#111110';ctx.fillRect(0,0,W,250);
+  ctx.fillStyle='#B8963E';ctx.font='600 26px Inter, Arial';ctx.fillText('PRICE LIST',70,80);ctx.fillStyle='#fff';ctx.font='800 58px "Plus Jakarta Sans", Arial';ctx.fillText(biz.bName||'My price list',70,160);
+  ctx.fillStyle='#cfcdc8';ctx.font='400 26px Inter, Arial';ctx.fillText([biz.bPhone,biz.bLoc].filter(Boolean).join(' · '),70,210);
+  var y=330;pl.forEach(function(s){ctx.fillStyle='#111110';ctx.font='600 34px Inter, Arial';ctx.textAlign='left';ctx.fillText(s.name,70,y);ctx.textAlign='right';ctx.font='800 38px "Plus Jakarta Sans", Arial';ctx.fillText(money0(s.price),W-70,y);ctx.fillStyle='#E2E0DC';ctx.fillRect(70,y+30,W-140,2);y+=96});
+  ctx.textAlign='left';ctx.fillStyle='#6B6862';ctx.font='400 24px Inter, Arial';ctx.fillText('Prices may change with fabric. A deposit is required before work starts.',70,y+40);
+  c.toBlob(function(b){var f=new File([b],'Price list.png',{type:'image/png'});if(navigator.canShare&&navigator.canShare({files:[f]}))navigator.share({files:[f]}).catch(function(){});else{var a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='Price list.png';a.click()}},'image/png')};
+
+if('serviceWorker' in navigator){navigator.serviceWorker.register('/toolkit-sw.js').catch(function(){})}
+</script>
+</body>
+</html>

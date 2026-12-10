@@ -181,6 +181,7 @@ footer a{color:var(--gold);text-decoration:none}
       </div>
       <h3 style="font:700 19px 'Plus Jakarta Sans',sans-serif;color:var(--ink);margin-top:26px">Your toolkit</h3>
       <div class="dl">
+        <a id="app" class="gold" href="/toolkit">Open my toolkit app</a>
         <a id="sheet" target="_blank" rel="noopener">Make my copy of the spreadsheet</a>
         <a id="guide" target="_blank" rel="noopener">Download the guide (PDF)</a>
       </div>
@@ -217,8 +218,8 @@ function render(d){
   $('lead').textContent = d.product === 'masterclass'
     ? 'Your seat in the Price With Confidence Masterclass is confirmed. Your toolkit is below, and your session details are in your email too.'
     : 'Thank you for buying the Price With Confidence Toolkit. Here are your files.';
-  $('sheet').href = d.sheetUrl; $('guide').href = d.guideUrl;
-  if (d.personal) { $('sheet').textContent = 'Open my spreadsheet'; var n = $('sheetNote'); if (n) n.textContent = 'This spreadsheet is yours alone. Open it signed in to Google with the email you paid with. We have also emailed you these links.'; }
+  $('sheet').href = d.sheetUrl; $('guide').href = d.guideUrl; $('app').href = '/toolkit?ref=' + encodeURIComponent(ref);
+  if (d.personal) { $('sheet').textContent = 'Spreadsheet version (optional)'; var n = $('sheetNote'); if (n) n.textContent = 'The toolkit app works on your phone like an app: invoices, receipts, your price list and the calculator. Tap Add to Home screen in your browser menu to keep it. The spreadsheet is yours alone if you prefer it. We have also emailed you these links.'; }
   if (d.product === 'masterclass' && d.sessions){
     $('sessBox').hidden = false;
     $('sess').innerHTML = d.sessions.map(function(s){ return '<li><b>' + fmt(s.start) + '</b>' + s.label + ' · <a target="_blank" rel="noopener" href="' + calLink(s, d.meet) + '">Add to calendar</a></li>'; }).join('');
