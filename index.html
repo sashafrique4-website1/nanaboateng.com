@@ -2920,7 +2920,7 @@ ul, ol { list-style: none; }
     <div class="footer__bottom">
       <span>© <span id="yr">2026</span> Nana Boateng · Naboat54 · Accra, Ghana</span><script>document.getElementById("yr").textContent=new Date().getFullYear()</script>
       <div class="footer__bottom-links">
-        <a href="mailto:hello@nanaboateng.com">Email</a>
+        <a href="mailto:hello@nanaboateng.com">hello@nanaboateng.com</a>
         <a href="/stats" rel="nofollow">Stats</a>
       </div>
     </div>
@@ -4208,7 +4208,7 @@ document.addEventListener('DOMContentLoaded', () => {
     // ── CONTACT ───────────────────────────────────────────────
     tx('#contact .section__heading', c['ct-heading']);
     tx('#contact .contact__lead',    c['ct-lead']);
-    if (c['ct-email']) {
+    if (false && c['ct-email']) { // email fixed to hello@nanaboateng.com
       const em = document.querySelector('.contact__item-value[href^="mailto"]');
       if (em) { em.href = 'mailto:' + c['ct-email']; em.textContent = c['ct-email']; }
     }
