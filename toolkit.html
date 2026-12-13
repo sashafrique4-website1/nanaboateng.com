@@ -369,12 +369,12 @@ function drawDoc(cb){
       if(it.desc){ctx.font='400 21px '+F;ctx.fillStyle='#6B6862';wrapText(ctx,it.desc,W-2*P-420).forEach(function(l){ctx.fillText(l,P+16,dy);dy+=28})}
       ctx.textAlign='right';ctx.fillStyle='#111110';ctx.font='400 24px '+F;ctx.fillText(String(q),W-P-330,h0);ctx.fillText(money(pr),W-P-180,h0);ctx.font='700 24px '+F;ctx.fillText(money(q*pr),W-P-16,h0);ctx.textAlign='left';
       y=dy+6;ctx.fillStyle='#E2E0DC';ctx.fillRect(P,y,W-2*P,2);y+=4});
-    y+=30;var X1=W-P-420,X2=W-P;
-    function row(l,v,b){ctx.textAlign='right';ctx.fillStyle=b?'#111110':'#6B6862';ctx.font=(b?'800 30px ':'400 24px ')+(b?H:F);ctx.fillText(l,X1+230,y);ctx.fillStyle='#111110';ctx.fillText(v,X2,y);y+=b?48:38;ctx.textAlign='left'}
+    y+=30;var X1=W-P-520,X2=W-P;
+    function row(l,v,b){ctx.textAlign='left';ctx.fillStyle=b?'#111110':'#6B6862';ctx.font=(b?'800 30px ':'400 24px ')+(b?H:F);ctx.fillText(l,X1,y);ctx.textAlign='right';ctx.fillStyle='#111110';ctx.fillText(v,X2,y);y+=b?48:38;ctx.textAlign='left'}
     row('Subtotal',money(t.sub));if(num(doc.disc))row('Discount','-'+money(num(doc.disc)));if(num(doc.deliv))row('Delivery',money(num(doc.deliv)));
     ctx.fillStyle='#111110';ctx.fillRect(X1,y-26,X2-X1,3);y+=14;row('Total',money(t.tot),true);
     row(isR?'Amount received':'Deposit paid',money(t.paid));
-    ctx.fillStyle=t.bal>0?'#F3E9D2':'#E5F4E4';ctx.fillRect(X1-10,y-34,X2-X1+10,58);ctx.textAlign='right';ctx.fillStyle='#111110';ctx.font='800 30px '+H;ctx.fillText('Balance due',X1+230,y+6);ctx.fillText(money(t.bal),X2-12,y+6);ctx.textAlign='left';y+=70;
+    ctx.fillStyle=t.bal>0?'#F3E9D2':'#E5F4E4';ctx.fillRect(X1-10,y-34,X2-X1+10,58);ctx.textAlign='left';ctx.fillStyle='#111110';ctx.font='800 30px '+H;ctx.fillText('Balance due',X1+4,y+6);ctx.textAlign='right';ctx.fillText(money(t.bal),X2-12,y+6);ctx.textAlign='left';y+=70;
     if(isR){var st=t.bal<=0?'PAID IN FULL':'PART PAYMENT RECEIVED';ctx.font='800 30px '+F;var sw=ctx.measureText(st).width+50;ctx.strokeStyle=t.bal<=0?'#1E6E32':'#8A5A00';ctx.lineWidth=4;ctx.fillStyle=ctx.strokeStyle;ctx.strokeRect(P,y-44,sw,64);ctx.fillText(st,P+25,y);y+=50}
     y+=30;
     if(biz.bPay){ctx.fillStyle='#8B6E28';ctx.font='700 24px '+F;ctx.fillText('How to pay',P,y);y+=36;ctx.fillStyle='#111110';ctx.font='400 24px '+F;wrapText(ctx,biz.bPay,W-2*P).forEach(function(l){ctx.fillText(l,P,y);y+=32});y+=20}

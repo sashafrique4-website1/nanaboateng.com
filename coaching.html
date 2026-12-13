@@ -127,6 +127,54 @@ footer a{color:var(--gold);text-decoration:none}
 @keyframes s{to{transform:rotate(360deg)}}
 [hidden]{display:none!important}
 
+
+.hero-btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.hero-btns .btn{margin-top:0}
+.btn.ghost{background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.4)}
+.kitsec{background:#fff}
+.kitsec .lead{color:var(--mid);font-size:17px;margin:-8px 0 24px}
+.demo{background:var(--ink);border-radius:18px;padding:14px;max-width:420px;margin:0 auto 26px}
+.demo video{display:block;width:100%;border-radius:10px;aspect-ratio:4/5;background:#222}
+.demo .cap{color:#bdbab3;font-size:13.5px;text-align:center;margin-top:10px}
+.shots{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:26px}
+.shots figure{background:var(--off);border:1px solid var(--border);border-radius:14px;overflow:hidden}
+.shots img{display:block;width:100%;aspect-ratio:3/4;object-fit:cover;object-position:top;background:#fff}
+.shots figcaption{padding:12px 14px;font-size:14px;color:var(--mid)}
+.shots figcaption b{display:block;color:var(--ink);font:700 15px 'Plus Jakarta Sans',sans-serif;margin-bottom:2px}
+.maths{background:var(--gold-l);border-left:4px solid var(--gold);border-radius:12px;padding:18px 20px;margin-bottom:24px}
+.maths b{font:800 18px 'Plus Jakarta Sans',sans-serif;color:var(--ink)}
+.maths p{margin-top:6px;color:var(--text)}
+.compare{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:24px}
+.compare .col{border:1px solid var(--border);border-radius:14px;padding:16px;background:var(--off)}
+.compare .col.pro{background:var(--ink);color:#fff;border-color:var(--ink)}
+.compare .h{font:800 16px 'Plus Jakarta Sans',sans-serif;margin-bottom:10px}
+.compare .pro .h{color:var(--gold)}
+.compare ul{list-style:none;display:grid;gap:8px;font-size:14.5px}
+.compare li{padding-left:26px;position:relative}
+.compare li.y:before{content:"\2713";position:absolute;left:0;color:#2E9E5B;font-weight:700}
+.compare .pro li.y:before{color:var(--gold)}
+.compare li.n{color:var(--light)}
+.compare li.n:before{content:"\2715";position:absolute;left:0;color:#C9C6BF}
+.btn.big{display:block;text-align:center;font-size:18px;padding:18px;margin-top:0}
+.trust{list-style:none;display:grid;gap:6px;margin-top:16px;font-size:14.5px;color:var(--mid)}
+.trust li{padding-left:24px;position:relative}
+.trust li:before{content:"\2713";position:absolute;left:0;color:var(--gold);font-weight:700}
+.more-link{margin-top:14px}
+.more-link a{font:600 15px Inter;color:var(--ink)}
+.mc{background:var(--off);border:1px solid var(--border);border-radius:18px;padding:24px}
+.mc h3{font:800 24px/1.2 'Plus Jakarta Sans',sans-serif;color:var(--ink);margin:8px 0}
+.mc p{color:var(--mid)}
+.mc .btn{margin-top:18px}
+.mc .small{font-size:13.5px;margin-top:10px;color:var(--light)}
+@media(max-width:640px){
+  .shots{grid-template-columns:1fr 1fr}
+  .shots figure:first-child{grid-column:1/-1}
+  .shots figure:first-child img{aspect-ratio:auto}
+  .compare{grid-template-columns:1fr 1fr;gap:8px}
+  .compare .col{padding:12px}
+  .compare ul{font-size:13px}
+  .hero-btns .btn{width:100%;text-align:center}
+}
 /* ---------- mobile ---------- */
 .sticky{position:fixed;left:0;right:0;bottom:0;z-index:20;background:rgba(17,17,16,.96);padding:12px 16px calc(12px + env(safe-area-inset-bottom));display:none;transform:translateY(110%);transition:transform .25s}
 .sticky.show{transform:none}
@@ -158,54 +206,89 @@ footer a{color:var(--gold);text-decoration:none}
 </style>
 </head>
 <body>
-<header class="top"><div class="wrap"><a class="logo" href="/">Nana Boateng<span>.</span></a><a class="cta-sm" href="#toolkit">Get the toolkit</a></div></header>
+<header class="top"><div class="wrap"><a class="logo" href="/">Nana Boateng<span>.</span></a><a class="cta-sm" href="#toolkit">The toolkit</a></div></header>
 
-<section class="hero">
+<section class="hero" data-sticky="calc">
   <div class="wrap">
-    <div class="eyebrow">Free discovery call · 30 minutes</div>
+    <div class="eyebrow">For fashion designers and small business owners</div>
     <h1>You work hard. So why doesn't <em>the money show?</em></h1>
-    <p>For fashion designers and small business owners who are busy every day but still unsure where the money goes, how to price, or how to grow without doing everything themselves.</p>
-    <a class="btn" href="#book">Book my free call</a>
-    <p class="note">Free · Google Meet · Tue, Thu &amp; Sat evenings</p>
-  </div>
-</section>
-
-<section class="block" id="toolkit">
-  <div class="wrap">
-    <div class="kit">
-      <div class="eyebrow">For fashion designers · Price With Confidence toolkit</div>
-      <h2 style="margin-bottom:8px">Put your policies <em>on paper.</em></h2>
-      <p style="color:var(--mid)">Professional invoices and receipts with your logo, made from your phone, plus the numbers behind every price.</p>
-      <ul>
-        <li>Invoice and receipt generator: your logo, your terms, deposit and balance worked out</li>
-        <li>Know your real cost, labour and running costs included</li>
-        <li>Your price list, your lowest price and the right deposit for every outfit</li>
-        <li>Delivered to your email straight after payment</li>
-      </ul>
-      <div class="row">
-        <a class="btn" href="https://paystack.shop/pay/pwc-toolkit">Get the toolkit · GHS 255</a>
-        <a class="more" href="/price-with-confidence#toolkit">See what's inside &rarr;</a>
-      </div>
+    <p>Start with one number: what one product really costs you. Materials, your time and running costs, all of it. It's free and takes about 5 minutes.</p>
+    <div class="hero-btns">
+      <a class="btn" href="/outfit-costing">Work out my real cost · Free</a>
+      <a class="btn ghost" href="#toolkit">See the toolkit</a>
     </div>
+    <p class="note">74 designers downloaded the free costing template in the last 30 days.</p>
   </div>
 </section>
 
-
-<section class="block">
+<section class="block" data-sticky="calc">
   <div class="wrap">
     <h2>Does this sound <em>like you?</em></h2>
     <ul class="pains">
       <li>You quote prices from your head and hope it covers everything.</li>
+      <li>Customers bargain, and you reduce because you're not sure what your lowest price is.</li>
       <li>Customers pay small deposits, then disappear or delay.</li>
       <li>Sales come in, but at the end of the month there's nothing to show for it.</li>
-      <li>Everything in the business depends on you, so you can't rest or grow.</li>
     </ul>
   </div>
 </section>
 
-<section class="block">
+<section class="block kitsec" id="toolkit" data-sticky="kit">
   <div class="wrap">
-    <h2>What we'll do in <em>30 minutes</em></h2>
+    <div class="eyebrow">Price With Confidence Toolkit · GHS 255</div>
+    <h2>Price it right. Then bill it, <em>with your logo.</em></h2>
+    <p class="lead">An app on your phone that works out the price, keeps your price list and sends your customer a proper invoice or receipt on WhatsApp. No Excel needed.</p>
+
+    <div class="demo">
+      <video src="/img/toolkit/toolkit-demo.mp4" poster="/img/toolkit/demo-poster.jpg" autoplay muted loop playsinline preload="metadata"></video>
+      <p class="cap">The real toolkit, 16 seconds: cost, price list, invoice, WhatsApp.</p>
+    </div>
+
+    <div class="shots">
+      <figure><img src="/img/toolkit/invoice.jpg" alt="An invoice made with the toolkit, with the business logo, items, deposit paid and balance due" loading="lazy"><figcaption><b>Invoices and receipts</b>Your logo and terms. Deposit and balance worked out. Send it as a picture on WhatsApp.</figcaption></figure>
+      <figure><img src="/img/toolkit/pricelist.jpg" alt="The price list screen in the toolkit app" loading="lazy"><figcaption><b>Your price list</b>Every style with its price, the lowest price you can accept and the deposit to collect.</figcaption></figure>
+      <figure><img src="/img/toolkit/calculator.jpg" alt="The calculator screen showing the price to quote" loading="lazy"><figcaption><b>The calculator</b>Materials, your time and running costs in, the price to quote out.</figcaption></figure>
+    </div>
+
+    <div class="maths">
+      <b>Does it pay for itself?</b>
+      <p>If you charge just GH₵50 too little on each outfit, you lose GH₵1,500 in a month of 30 outfits. The toolkit costs GH₵255, once. Price 6 outfits correctly and it has paid for itself.</p>
+    </div>
+
+    <div class="compare">
+      <div class="col"><div class="h">Free template</div>
+        <ul><li class="y">Work out one outfit's cost</li><li class="n">Price list for all your styles</li><li class="n">Lowest price and deposit for each style</li><li class="n">Invoices and receipts with your logo</li><li class="n">Send to customers on WhatsApp</li><li class="n">Works like an app on your phone</li></ul></div>
+      <div class="col pro"><div class="h">Toolkit · GHS 255</div>
+        <ul><li class="y">Work out any outfit's cost</li><li class="y">Price list for all your styles</li><li class="y">Lowest price and deposit for each style</li><li class="y">Invoices and receipts with your logo</li><li class="y">Send to customers on WhatsApp</li><li class="y">Works like an app on your phone</li></ul></div>
+    </div>
+
+    <a class="btn big" href="https://paystack.shop/pay/pwc-toolkit">Get the toolkit · GHS 255</a>
+    <ul class="trust">
+      <li>Pay with Mobile Money or card, through Paystack</li>
+      <li>Sent to your email straight after payment</li>
+      <li>Works on any phone. Add it to your home screen like an app</li>
+      <li>Pay once. It's yours to keep</li>
+    </ul>
+    <p class="more-link"><a href="/price-with-confidence#toolkit">See everything inside the toolkit &rarr;</a></p>
+  </div>
+</section>
+
+<section class="block" data-sticky="kit">
+  <div class="wrap">
+    <div class="mc">
+      <div class="eyebrow">Live masterclass · 5 seats</div>
+      <h3>Want me to walk you through it?</h3>
+      <p>Price With Confidence is 4 Wednesday evenings on Google Meet, starting 13 January. We price your own products together, in a group of only 5. The toolkit is included.</p>
+      <a class="btn dark" href="/price-with-confidence">See the masterclass</a>
+      <p class="small">Sign up by Friday 8 January.</p>
+    </div>
+  </div>
+</section>
+
+<section class="block" data-sticky="call">
+  <div class="wrap">
+    <div class="eyebrow" style="margin-bottom:8px">Free discovery call · 30 minutes</div>
+    <h2>Rather talk it through? <em>Book a free call.</em></h2>
     <div class="steps">
       <div class="step"><b>Look at where you are</b>Your business, your numbers, your biggest frustration.</div>
       <div class="step"><b>Find the one thing holding you back</b>Right now, whether it's pricing, cash flow, customers or time.</div>
@@ -214,25 +297,16 @@ footer a{color:var(--gold);text-decoration:none}
   </div>
 </section>
 
-<section class="block">
+<section class="block" data-sticky="call">
   <div class="wrap about">
-    <h2>Why talk <em>to me</em></h2>
+    <h2>Why learn <em>from me</em></h2>
     <p>I'm Nana Boateng. I hold an MBA in Impact Entrepreneurship and Innovation from UPSA, awarded through Università Cattolica del Sacro Cuore in Milan. More importantly, I've built a business myself. I took Sash Afrique from a small idea to a registered company serving graduates and institutions across Ghana, and I learnt the hard way that hustle alone doesn't build a business. Systems do.</p>
-    <p>Today I teach thousands of small business owners on TikTok how to price, save and grow, with real numbers. This call is where I get to help you personally.</p>
+    <p>On TikTok I teach small business owners how to price, save and grow, with real numbers. The toolkit, the masterclass and this call are where I help you put it into practice.</p>
     <div class="creds"><span>MBA, Impact Entrepreneurship</span><span>Founder, Sash Afrique Ltd</span><span>@naboat54 on TikTok</span></div>
   </div>
 </section>
 
-<section class="block">
-  <div class="wrap">
-    <div class="tool">
-      <div><b>Start now: free outfit costing calculator</b><p>Work out what each outfit really costs you (materials, labour and running costs) and the price that leaves you a profit.</p></div>
-      <a href="/outfit-costing">Open the calculator</a>
-    </div>
-  </div>
-</section>
-
-<section class="block" id="book">
+<section class="block" id="book" data-sticky="call">
   <div class="wrap">
     <h2>Book your <em>free call</em></h2>
     <div class="card">
@@ -281,7 +355,7 @@ footer a{color:var(--gold);text-decoration:none}
   </div>
 </section>
 
-<section class="block faq">
+<section class="block faq" data-sticky="call">
   <div class="wrap">
     <h2>Questions</h2>
     <details><summary>Is it really free?</summary><p>Yes. No card, no catch. It's 30 minutes focused on your business.</p></details>
@@ -299,17 +373,27 @@ footer a{color:var(--gold);text-decoration:none}
 </section>
 
 <footer><a href="/">nanaboateng.com</a> · Accra, Ghana · <a href="mailto:hello@nanaboateng.com">hello@nanaboateng.com</a></footer>
-<div class="sticky" id="sticky"><a href="#book">Book my free call · It's free</a></div>
+<div class="sticky" id="sticky"><a id="stickyA" href="/outfit-costing">Work out my real cost · Free</a></div>
 
 <script>
 
-// Mobile: show the sticky "Book" bar after the hero, hide it while the booking form is on screen
+// Mobile: a bottom bar that matches the section on screen (calculator, toolkit, then the free call)
 (function(){
-  const bar = document.getElementById('sticky'), hero = document.querySelector('.hero'), book = document.getElementById('book');
+  const bar = document.getElementById('sticky'), a = document.getElementById('stickyA'), hero = document.querySelector('.hero'), book = document.getElementById('book');
+  const MODES = {
+    calc: ['/outfit-costing', 'Work out my real cost · Free'],
+    kit: ['https://paystack.shop/pay/pwc-toolkit', 'Get the toolkit · GHS 255'],
+    call: ['#book', 'Book my free call · It\'s free']
+  };
   let pastHero = false, atBook = false;
   const upd = () => bar.classList.toggle('show', pastHero && !atBook);
   new IntersectionObserver(e => { pastHero = !e[0].isIntersecting; upd(); }).observe(hero);
   new IntersectionObserver(e => { atBook = e[0].isIntersecting; upd(); }, { threshold: 0.05 }).observe(book);
+  const io = new IntersectionObserver(es => { es.forEach(en => { if (en.isIntersecting) { const m = MODES[en.target.dataset.sticky]; if (m) { a.href = m[0]; a.textContent = m[1]; } } }); }, { rootMargin: '-45% 0px -50% 0px' });
+  document.querySelectorAll('[data-sticky]').forEach(s => io.observe(s));
+  // track toolkit video views
+  const v = document.querySelector('.demo video');
+  if (v) new IntersectionObserver((e, o) => { if (e[0].isIntersecting) { try { gtag('event', 'toolkit_demo_seen'); } catch (x) {} o.disconnect(); } }, { threshold: .5 }).observe(v);
 })();
 const API = 'https://script.google.com/macros/s/AKfycbxryihkcNYf7v7G5mLov4STWI95mxP365L5XwVoR7VoCLL5rIzussAMlmTITvP20NI-/exec';
 const $ = id => document.getElementById(id);
