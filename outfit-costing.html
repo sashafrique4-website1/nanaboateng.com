@@ -351,5 +351,73 @@ function clearAll(){document.querySelectorAll('.calc input').forEach(i=>i.value=
 document.addEventListener('input',e=>{if(e.target.matches('.calc input'))calc()});
 calc();
 </script>
+<div id="gate" class="gate" hidden>
+  <form class="gbox" id="gform" novalidate>
+    <span class="eyebrow">Free calculator</span>
+    <h3>Before you start</h3>
+    <p>Tell me who you are and the calculator is yours to use, free. I'll send you one text with something that can help your pricing. No spam.</p>
+    <label>Your name<input id="gname" autocomplete="name" placeholder="e.g. Ama Mensah" required></label>
+    <label>Phone number<input id="gphone" type="tel" inputmode="tel" autocomplete="tel" placeholder="e.g. 024 123 4567" required></label>
+    <p class="gerr" id="gerr"></p>
+    <button class="btn g" id="gbtn" type="submit">Open the calculator</button>
+    <button class="gx" type="button" id="gclose" aria-label="Close">×</button>
+  </form>
+</div>
+<style>
+.gate{position:fixed;inset:0;background:rgba(17,17,16,.6);display:flex;align-items:center;justify-content:center;padding:18px;z-index:99}
+.gate[hidden]{display:none}
+.gbox{position:relative;background:#fff;border-radius:16px;padding:28px 24px 24px;max-width:420px;width:100%;box-shadow:0 20px 60px rgba(0,0,0,.25)}
+.gbox h3{font-size:24px;margin:6px 0 8px}
+.gbox p{font:400 15px/1.55 Inter,sans-serif;color:var(--text);margin:0 0 14px}
+.gbox label{display:block;font:600 13px Inter,sans-serif;color:var(--ink);margin:0 0 12px}
+.gbox label input{margin-top:6px;background:#fff}
+.gbox .btn{width:100%;text-align:center;margin:4px 0 0}
+.gerr{color:#B3261E!important;font-weight:600!important;min-height:1px;margin:0 0 6px!important}
+.gx{position:absolute;top:8px;right:12px;background:none;border:0;font-size:26px;color:var(--mid);cursor:pointer}
+</style>
+<script>
+(function(){
+  const API='https://script.google.com/macros/s/AKfycbxryihkcNYf7v7G5mLov4STWI95mxP365L5XwVoR7VoCLL5rIzussAMlmTITvP20NI-/exec';
+  const KEY='nb_calc_ok';
+  let ok=false; try{ok=localStorage.getItem(KEY)==='1'}catch(e){}
+  const gate=document.getElementById('gate'), err=document.getElementById('gerr'), btn=document.getElementById('gbtn');
+  let pending=null;
+  function open(after){pending=after;gate.hidden=false;setTimeout(()=>document.getElementById('gname').focus(),50)}
+  function close(){gate.hidden=true}
+  function guard(e){
+    if(ok) return;
+    const t=e.target; const inCalc=t.closest&&t.closest('.calc input'); const isEx=t.closest&&t.closest('button[onclick^="loadEx"]');
+    if(!inCalc&&!isEx) return;
+    e.preventDefault(); e.stopImmediatePropagation(); if(t.blur) t.blur();
+    open(isEx?()=>loadEx():()=>t.focus());
+  }
+  document.addEventListener('pointerdown',guard,true);
+  document.addEventListener('click',guard,true);
+  document.addEventListener('focusin',guard,true);
+  document.getElementById('gclose').onclick=close;
+  gate.addEventListener('click',e=>{if(e.target===gate)close()});
+  function goodPhone(v){const d=v.replace(/\D/g,'');return /^0[235]\d{8}$/.test(d)||/^233[235]\d{8}$/.test(d)||/^[235]\d{8}$/.test(d)}
+  function goodName(v){const n=v.trim();return n.length>=2&&/[a-z]{2,}/i.test(n)&&!/^(test|asdf|qwerty|abc|xxx|fake|name)$/i.test(n)}
+  document.getElementById('gform').addEventListener('submit',async e=>{
+    e.preventDefault(); err.textContent='';
+    const name=document.getElementById('gname').value, phone=document.getElementById('gphone').value;
+    if(!goodName(name)){err.textContent='Please enter your real name.';return}
+    if(!goodPhone(phone)){err.textContent='Please enter a Ghana phone number, e.g. 024 123 4567.';return}
+    btn.disabled=true; btn.textContent='Opening…';
+    let res=null;
+    try{
+      const c=new AbortController(); setTimeout(()=>c.abort(),9000);
+      const r=await fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action:'calcLead',name,phone}),signal:c.signal});
+      res=await r.json();
+    }catch(x){}
+    btn.disabled=false; btn.textContent='Open the calculator';
+    if(res&&res.ok===false&&res.error==='bad_name'){err.textContent='Please enter your real name.';return}
+    if(res&&res.ok===false&&res.error==='bad_phone'){err.textContent='Please check your phone number.';return}
+    ok=true; try{localStorage.setItem(KEY,'1')}catch(x){}
+    if(typeof gtag==='function') gtag('event','calculator_signup',{page_path:location.pathname});
+    close(); const f=pending; pending=null; if(f) setTimeout(f,30);
+  });
+})();
+</script>
 </body>
 </html>
