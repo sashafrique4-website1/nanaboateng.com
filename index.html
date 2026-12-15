@@ -3285,7 +3285,7 @@ let BLOG_POSTS = [
       <blockquote><strong>Be seen often, for something only you can show.</strong></blockquote>
       <p>You can post every day and still be rare. The trend belongs to everybody. Your hands, your standard and your customers&rsquo; stories belong to you.</p>
 
-      <h2>Ask one question before you post</h2>
+      <h2>Should you join that TikTok trend? Ask one question</h2>
       <p>Before your next video goes up, ask yourself this:</p>
       <blockquote><strong>If I remove my name and logo, could any other business have posted this?</strong></blockquote>
       <p>If the answer is yes, leave it. If the answer is no, post it. A trend can pass this test too. When the sound helps you show something only you do, use it. Let the trend serve the work.</p>
@@ -3759,7 +3759,7 @@ function renderBlogGrid(filter) {
       <div class="blog-card__cover">${cover}</div>
       <div class="blog-card__body">
         <span class="blog-card__tag${soon ? ' blog-card__tag--soon' : ''}">${post.tag}${post.readTime ? ' · ' + post.readTime : ''}</span>
-        <h3 class="blog-card__title">${post.title}</h3>
+        <h3 class="blog-card__title">${soon ? post.title : `<a href="/${post.id}" style="color:inherit;text-decoration:none" tabindex="-1" onclick="if(!(event.ctrlKey||event.metaKey||event.shiftKey))event.preventDefault();else event.stopPropagation()">${post.title}</a>`}</h3>
         <p class="blog-card__excerpt">${post.subtitle}</p>
         ${readEl}
       </div>
