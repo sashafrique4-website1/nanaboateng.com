@@ -2543,9 +2543,9 @@ ul, ol { list-style: none; }
         <h2 class="book__title" id="book-heading">
           The Benefits of Divine Defects
         </h2>
-        <p class="book__subtitle">Why Your Weaknesses Are Part of the Plan</p>
+        <p class="book__subtitle">How Imperfections Connects Us</p>
         <p class="book__desc">
-          You weren't built to be good at everything. This book makes the case that's actually the point. Drawing on scripture, stories, and his own experience building Sash Afrique, Nana Boateng argues that your weaknesses aren't flaws to hide. They're the reason you need other people, and the reason other people need you. Stop performing. Start being honest about what you can't do, and build with the people who can.
+          Most people spend their lives hiding what they cannot do. This book argues that the gaps in you are not mistakes — they are the architecture of a life you were never meant to build alone. Rooted in biblical insight and real human experience, The Benefit of Divine Defects explores why your limitations are not evidence that something went wrong with you. They are evidence that something very intentional went into your design. Through honest reflection, scripture, and stories of people who stopped performing and started contributing, this book will challenge you to stop concealing your weaknesses and start understanding what they point you toward — deeper relationships, a clearer purpose, and the community that only imperfection makes possible.
         </p>
 
         <div class="book__actions">
@@ -2744,14 +2744,14 @@ ul, ol { list-style: none; }
 
     <div class="section__header reveal">
       <span class="eyebrow eyebrow--gold">Get In Touch</span>
-      <h2 class="section__heading" id="contact-heading">Let's build something <em>real.</em></h2>
+      <h2 class="section__heading" id="contact-heading">Let's Build Something Real</h2>
     </div>
 
     <div class="contact__grid">
 
       <div class="contact__info reveal">
         <p class="contact__lead">
-          Tell me what you are working on and how I can help.
+          Whether you want to explore a strategy partnership, book a speaking engagement, or collaborate on something that moves Africa forward — this is where it starts.
         </p>
 
         <div class="contact__detail">
@@ -2772,7 +2772,7 @@ ul, ol { list-style: none; }
             </div>
             <div>
               <span class="contact__item-label">Location</span>
-              <span class="contact__item-value">Accra, Ghana</span>
+              <span class="contact__item-value">Accra, Ghana · Available Africa-wide</span>
             </div>
           </div>
         </div>
@@ -2857,7 +2857,7 @@ ul, ol { list-style: none; }
       <div class="footer__brand">
         <div class="footer__brand-name">Nana Boateng</div>
         <p class="footer__brand-tagline">
-          Growth strategist and founder of Sash Afrique Ltd, Accra.
+          Building businesses that matter in Africa while helping founders, executives, and organizations grow with intention.
         </p>
         <div class="contact__socials">
             <a href="https://www.linkedin.com/in/naboat54" class="social-btn" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
@@ -2918,7 +2918,7 @@ ul, ol { list-style: none; }
     </div>
 
     <div class="footer__bottom">
-      <span>© <span id="yr">2026</span> Nana Boateng · Naboat54 · Accra, Ghana</span><script>document.getElementById("yr").textContent=new Date().getFullYear()</script>
+      <span>© <span id="yr">2026</span> Nana Boateng · Naboat54 · Sash Afrique Ltd · Accra, Ghana</span><script>document.getElementById("yr").textContent=new Date().getFullYear()</script>
       <div class="footer__bottom-links">
         <a href="mailto:hello@nanaboateng.com">hello@nanaboateng.com</a>
         <a href="/stats" rel="nofollow">Stats</a>
@@ -3167,29 +3167,6 @@ document.addEventListener('keydown', (e) => {
     document.body.style.overflow = '';
   }
 });
-(function() {
-  try {
-    const stored = localStorage.getItem('nb_admin_v1');
-    if (!stored) return;
-    const D = JSON.parse(stored);
-
-    // Portrait in hero
-    if (D.hero && D.hero.portrait) {
-      const heroWrap = document.getElementById('heroPhotoWrap');
-      if (heroWrap) {
-        heroWrap.outerHTML = '<img src="' + D.hero.portrait + '" alt="Nana Boateng" class="hero__photo" id="heroPhoto" loading="eager" />';
-      }
-    }
-
-    // Logo in nav
-    if (D.hero && D.hero.logo_img) {
-      const logoMark = document.getElementById('navLogoMark');
-      if (logoMark) {
-        logoMark.innerHTML = '<img src="' + D.hero.logo_img + '" alt="Nana Boateng logo" style="width:100%;height:100%;object-fit:cover;border-radius:50%;" />';
-      }
-    }
-  } catch(e) {}
-})();
 </script>
 
 <!-- ============================================================
@@ -3919,14 +3896,13 @@ document.addEventListener('DOMContentLoaded', () => {
 
 
 <!-- ============================================================
-     SPA PAGE ROUTING + GOOGLE SHEETS DYNAMIC CONTENT
+     SPA PAGE ROUTING
      ============================================================ -->
 <script>
 (function(){
   'use strict';
 
   // ── CONFIGURATION ─────────────────────────────────────────
-  const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbzjs2-iQsGpc6mEK-ibZ1VaVVJb5Zfq9ie3KpxMHucv9qBm03Ljp8yeei6r_rNZmUbF/exec';
 
   // Section IDs mapped to nav data-page values
   const PAGE_TO_SECTION = {
@@ -3946,7 +3922,6 @@ document.addEventListener('DOMContentLoaded', () => {
   document.addEventListener('DOMContentLoaded', function() {
     setupNav();
     setupScrollSpy();
-    loadDynamicContent();
 
     // On load: if URL has a hash like #about, scroll to that section
     if (window.location.hash && !window.location.search.includes('?p=')) {
@@ -4045,297 +4020,6 @@ document.addEventListener('DOMContentLoaded', () => {
       a.classList.toggle('nav-active', a.getAttribute('data-page') === page);
     });
   }
-
-  // ── DYNAMIC CONTENT FROM GOOGLE SHEETS ────────────────────
-  async function loadDynamicContent() {
-    // Always load gallery from localStorage first (base64 images live here)
-    try {
-      const localGal = JSON.parse(localStorage.getItem('nb_gal') || '[]');
-      if (localGal.length) applyGallery(localGal);
-    } catch(e) {}
-
-    if (!APPS_SCRIPT_URL) return;
-    try {
-      const res = await fetch(APPS_SCRIPT_URL);
-      const data = await res.json();
-      applyContent(data.content || {});
-      // Merge Sheets gallery (URL-based) with localStorage gallery (base64)
-      try {
-        const localGal = JSON.parse(localStorage.getItem('nb_gal') || '[]');
-        const sheetsGal = data.gallery || [];
-        // Local items take priority (they have base64); add any Sheets-only items
-        const localIds = localGal.map(i => i.id);
-        const merged = [...localGal, ...sheetsGal.filter(i => !localIds.includes(i.id))];
-        if (merged.length) applyGallery(merged);
-      } catch(e) { applyGallery(data.gallery || []); }
-      applyDynamicBlog(data.blog || []);
-      applyDynamicSpeaking(data.speaking || []);
-      applyTestimonials(data.testimonials || []);
-      applyEvents(data.events || []);
-    } catch(e) {
-      console.log('Dynamic content not available, using static HTML.');
-    }
-  }
-
-  function reviewPhotoUrl(t) {
-    var u = String(t.photo || t.image || t.avatar || t.picture || t.img || '').trim();
-    if (!/^https?:\/\//i.test(u)) return '';
-    var m = u.match(/drive\.google\.com\/(?:file\/d\/|open\?id=|uc\?(?:export=\w+&)?id=)([\w-]{20,})/);
-    if (m) u = 'https://lh3.googleusercontent.com/d/' + m[1];
-    return u;
-  }
-  function reviewAvatar(t) {
-    var name = String(t.name || '').trim();
-    var initials = name.split(/\s+/).filter(Boolean).slice(0, 2).map(function(w) { return w.charAt(0).toUpperCase(); }).join('') || '★';
-    var url = reviewPhotoUrl(t);
-    var img = url ? '<img src="' + escHtml(url) + '" alt="' + escHtml(name || 'Reviewer') + '" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">' : '';
-    return '<div class="testimonial-card__avatar"><span aria-hidden="true">' + escHtml(initials) + '</span>' + img + '</div>';
-  }
-
-  function applyTestimonials(items) {
-    if (!items || !items.length) return;
-    const grid = document.querySelector('.testimonials__grid');
-    if (!grid) return;
-    const tsec = document.getElementById('testimonials');
-    if (tsec) tsec.hidden = false;
-    const delays = ['', ' reveal-delay-1', ' reveal-delay-2', ' reveal-delay-3'];
-    grid.innerHTML = items.map(function(t, i) {
-      const stars = parseInt(t.stars) || 5;
-      const starStr = '★'.repeat(Math.min(stars,5)) + '☆'.repeat(Math.max(0,5-stars));
-      return '<div class="testimonial-card reveal' + (delays[i] || '') + '">'
-        + '<div style="display:flex;gap:2px;margin-bottom:-4px;"><span style="color:#FBBC05;font-size:16px;">' + starStr + '</span></div>'
-        + '<div class="testimonial-card__quote" aria-hidden="true">"</div>'
-        + '<p class="testimonial-card__body">' + escHtml(t.quote || '') + '</p>'
-        + '<div class="testimonial-card__author">'
-        + reviewAvatar(t)
-        + '<div>'
-        + '<div class="testimonial-card__name">' + escHtml(t.name || 'Anonymous') + '</div>'
-        + '<div class="testimonial-card__role">' + escHtml(t.role || 'Google Review · ' + starStr) + '</div>'
-        + '</div></div></div>';
-    }).join('');
-    grid.querySelectorAll('.reveal').forEach(function(el) {
-      if (typeof io !== 'undefined') io.observe(el); else el.classList.add('visible');
-    });
-  }
-
-  function applyEvents(items) {
-    if (!items || !items.length) return;
-    const grid = document.querySelector('.events__grid');
-    if (!grid) return;
-    // Keep the last "Bring Nana to Your Stage" invite card (always static)
-    const inviteCard = grid.querySelector('.event-card--invite');
-    const dynamicHTML = items.map(function(ev) {
-      return '<div class="event-card">'
-        + '<div class="event-card__date-block">'
-        + '<span class="event-card__month">' + escHtml(ev.month || 'TBD') + '</span>'
-        + '<span class="event-card__day">' + escHtml(ev.day || '') + '</span>'
-        + '</div>'
-        + '<div class="event-card__body">'
-        + '<span class="event-card__type">' + escHtml(ev.type || '') + '</span>'
-        + '<h3 class="event-card__title">' + escHtml(ev.title || '') + '</h3>'
-        + (ev.desc ? '<p class="event-card__desc">' + escHtml(ev.desc) + '</p>' : '')
-        + '<div class="event-card__meta">'
-        + (ev.location ? '<span><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg> ' + escHtml(ev.location) + '</span>' : '')
-        + (ev.format ? '<span><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg> ' + escHtml(ev.format) + '</span>' : '')
-        + '</div>'
-        + (ev.cta ? '<a href="#contact" class="event-card__cta">' + escHtml(ev.cta) + '</a>' : '<a href="#contact" class="event-card__cta">Register Interest →</a>')
-        + '</div></div>';
-    }).join('');
-    grid.innerHTML = dynamicHTML + (inviteCard ? inviteCard.outerHTML : '');
-  }
-
-  function applyDynamicBlog(posts) {
-    if (!posts || !posts.length) return;
-    const dynamic = posts.map(p => ({
-      id: p.id,
-      title: p.title || '',
-      subtitle: p.subtitle || '',
-      category: p.category || 'Insights',
-      tag: p.category || 'Insights',
-      date: p.date ? new Date(p.date).getFullYear().toString() : '',
-      readTime: p.readTime || '',
-      status: 'published',
-      coverImg: p.coverImg || '',
-      coverGradient: 'linear-gradient(135deg, #111110 0%, #1a1a10 100%)',
-      coverBgText: p.bgText || 'READ',
-      body: p.body || ''
-    }));
-    const dynamicIds = dynamic.map(p => p.id);
-    const staticOnly = BLOG_POSTS.filter(p => !dynamicIds.includes(p.id));
-    BLOG_POSTS = [...dynamic, ...staticOnly];
-    renderBlogGrid('all');
-    // Handle deep link for dynamic posts
-    const dynParam = new URLSearchParams(window.location.search).get('p');
-    if (dynParam) {
-      const dynPost = BLOG_POSTS.find(p => p.id === dynParam);
-      if (dynPost && dynPost.status === 'published') openBlogPost(dynParam);
-    }
-  }
-
-  function applyDynamicSpeaking(events) {
-    if (!events || !events.length) return;
-    const grid = document.getElementById('speaking-dynamic');
-    if (!grid) return;
-    grid.innerHTML = events.map(s => `
-      <div class="speaking-card reveal">
-        ${s.images ? `<div class="speaking-card__proof"><img src="${escHtml(s.images)}" alt="Speaking proof" loading="lazy" onerror="this.parentElement.style.display='none'"></div>` : ''}
-        <div class="speaking-card__body">
-          <div class="speaking-card__year">${escHtml(s.year || '')}</div>
-          <h3 class="speaking-card__event">${escHtml(s.event || '')}</h3>
-          <p class="speaking-card__topic">${escHtml(s.topic || '')}</p>
-          <div class="speaking-card__location">${escHtml(s.location || '')}</div>
-        </div>
-      </div>`).join('');
-  }
-
-  function applyContent(c) {
-    if (!c || !Object.keys(c).length) return;
-    const tx = (sel, val) => { if (!val) return; const el = document.querySelector(sel); if (el) el.textContent = val; };
-    const ht = (sel, val) => { if (!val) return; const el = document.querySelector(sel); if (el) el.innerHTML = val; };
-    const at = (sel, attr, val) => { if (!val) return; const el = document.querySelector(sel); if (el) el.setAttribute(attr, val); };
-
-    // ── HERO ──────────────────────────────────────────────────
-    ht('.hero__heading',           c['h-headline']);
-    ht('.hero__body',              c['h-body']);
-    tx('.hero__eyebrow, .hero .eyebrow', c['h-eyebrow']);
-    // Stats
-    const sn = document.querySelectorAll('.hero__stat-num');
-    const sl = document.querySelectorAll('.hero__stat-label');
-    if (c['h-s1n'] && sn[0]) sn[0].textContent = c['h-s1n'];
-    if (c['h-s1l'] && sl[0]) sl[0].textContent = c['h-s1l'];
-    if (c['h-s2n'] && sn[1]) sn[1].textContent = c['h-s2n'];
-    if (c['h-s2l'] && sl[1]) sl[1].textContent = c['h-s2l'];
-    if (c['h-s3n'] && sn[2]) sn[2].textContent = c['h-s3n'];
-    if (c['h-s3l'] && sl[2]) sl[2].textContent = c['h-s3l'];
-    // Hero photo
-    if (c['h-photo']) {
-      const ph = document.querySelector('.hero__photo img, .hero__portrait img');
-      if (ph) {
-        let src = c['h-photo'];
-        const gdm = src.match(/drive\.google\.com\/file\/d\/([^/]+)/);
-        if (gdm) src = 'https://drive.google.com/uc?export=view&id=' + gdm[1];
-        ph.src = src;
-      }
-    }
-
-    // ── ABOUT ─────────────────────────────────────────────────
-    tx('#about .section__heading, #about .about__heading', c['ab-heading']);
-    ht('#about .about__lead',     c['ab-lead']);
-    const aboutPs = document.querySelectorAll('#about .about__body p, #about .about__text p');
-    if (c['ab-b1'] && aboutPs[0]) aboutPs[0].innerHTML = c['ab-b1'];
-    if (c['ab-b2'] && aboutPs[1]) aboutPs[1].innerHTML = c['ab-b2'];
-    if (c['ab-photo']) {
-      const ap = document.querySelector('#about img, .about__photo img');
-      if (ap) ap.src = c['ab-photo'];
-    }
-    // Values cards
-    const vTitles = document.querySelectorAll('.value-card__title, .values__card h3');
-    const vDescs  = document.querySelectorAll('.value-card__desc, .values__card p');
-    [['ab-v1t','ab-v1d'],['ab-v2t','ab-v2d'],['ab-v3t','ab-v3d'],['ab-v4t','ab-v4d']].forEach(([tk,dk],i) => {
-      if (c[tk] && vTitles[i]) vTitles[i].textContent = c[tk];
-      if (c[dk] && vDescs[i])  vDescs[i].textContent  = c[dk];
-    });
-
-    // ── SERVICES ──────────────────────────────────────────────
-    const svCards = document.querySelectorAll('.service-card, .services__card');
-    [[c['sv1-n'],c['sv1-t'],c['sv1-d']],[c['sv2-n'],c['sv2-t'],c['sv2-d']],[c['sv3-n'],c['sv3-t'],c['sv3-d']]].forEach(([num,title,desc],i) => {
-      if (!svCards[i]) return;
-      if (num)  { const el = svCards[i].querySelector('.service-card__num, .services__num'); if (el) el.textContent = num; }
-      if (title){ const el = svCards[i].querySelector('.service-card__title, h3'); if (el) el.textContent = title; }
-      if (desc) { const el = svCards[i].querySelector('.service-card__desc, p');  if (el) el.textContent = desc; }
-    });
-
-    // ── BOOK ──────────────────────────────────────────────────
-    if (c['bk-title']) {
-      tx('.book__title',    c['bk-title']);
-      tx('#book-heading',   c['bk-title']);
-    }
-    tx('.book__subtitle',   c['bk-sub']);
-    ht('.book__desc',       c['bk-desc']);
-    // Book bullets
-    const bBullets = document.querySelectorAll('.book__bullet');
-    ['bk-b1','bk-b2','bk-b3','bk-b4'].forEach((k,i) => {
-      if (c[k] && bBullets[i]) {
-        // Keep the dot element, replace only the text
-        const dot = bBullets[i].querySelector('.book__bullet-dot');
-        bBullets[i].innerHTML = '';
-        if (dot) bBullets[i].appendChild(dot);
-        bBullets[i].appendChild(document.createTextNode(' ' + c[k]));
-      }
-    });
-    // Book cover is permanently embedded in the HTML as base64 — never override from Sheets
-    // Book order button
-    if (c['bk-btn']) tx('#bookOrderBtn', c['bk-btn']);
-    if (c['bk-link']) {
-      const ob = document.getElementById('bookOrderBtn');
-      if (ob && c['bk-link'] !== '') ob.href = c['bk-link'];
-    }
-
-    // ── CONTACT ───────────────────────────────────────────────
-    tx('#contact .section__heading', c['ct-heading']);
-    tx('#contact .contact__lead',    c['ct-lead']);
-    if (false && c['ct-email']) { // email fixed to hello@nanaboateng.com
-      const em = document.querySelector('.contact__item-value[href^="mailto"]');
-      if (em) { em.href = 'mailto:' + c['ct-email']; em.textContent = c['ct-email']; }
-    }
-    if (c['ct-wa']) {
-      const wa = document.querySelector('.contact__item-value[href^="https://wa"]');
-      const num = c['ct-wa'].replace(/\D/g,'');
-      if (wa) { wa.href = 'https://wa.me/' + num; wa.textContent = c['ct-wa']; }
-    }
-    tx('.contact__item-value:not(a)', c['ct-loc']);
-
-    // ── FOOTER ────────────────────────────────────────────────
-    tx('.footer__brand-tagline', c['ft-tagline']);
-    tx('.footer__bottom span',   c['ft-copy']);
-
-    // ── SOCIAL LINKS ──────────────────────────────────────────
-    const socMap = {
-      'sc-li': '[aria-label="LinkedIn"]',
-      'sc-ig': '[aria-label="Instagram"]',
-      'sc-x':  '[aria-label="X / Twitter"]',
-      'sc-fb': '[aria-label="Facebook"]',
-      'sc-yt': '[aria-label="YouTube"]',
-      'sc-tt': '[aria-label="TikTok"]'
-    };
-    Object.entries(socMap).forEach(([k, sel]) => {
-      if (!c[k]) return;
-      document.querySelectorAll(sel).forEach(a => { a.href = c[k]; });
-    });
-
-    // ── SEO (legacy keys) ─────────────────────────────────────
-    if (c.meta_title || c['h-eyebrow']) document.title = c.meta_title || ('Nana Boateng — ' + (c['h-eyebrow'] || ''));
-    if (c.meta_desc) {
-      const meta = document.querySelector('meta[name="description"]');
-      if (meta) meta.setAttribute('content', c.meta_desc);
-    }
-  }
-
-  function applyGallery(galleryItems) {
-    if (!galleryItems || !galleryItems.length) return;
-    const grid = document.querySelector('.gallery__grid');
-    if (!grid) return;
-    grid.innerHTML = galleryItems.map(function(item) {
-      // base64 images: use src directly (no escaping — they're data URIs)
-      const src = item.url || '';
-      const isB64 = src.startsWith('data:');
-      const imgSrc = isB64 ? src : escHtml(src);
-      return '<div class="gallery-item has-img" data-caption="' + escHtml(item.caption||'') + '">'
-        + '<div class="gallery-item__img-wrap"><img src="' + imgSrc + '" alt="' + escHtml(item.caption||'Gallery photo') + '" loading="lazy" style="width:100%;height:100%;object-fit:cover;"></div>'
-        + '<div class="gallery-item__overlay">'
-        + '<svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg>'
-        + '</div></div>';
-    }).join('');
-    const note = document.querySelector('.gallery__note');
-    if (note) note.style.display = 'none';
-  }
-
-  function escHtml(str) {
-    return String(str||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
-  }
-
-
-
 
 })();
 </script>
