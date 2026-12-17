@@ -2837,6 +2837,8 @@ ul, ol { list-style: none; }
           <label class="form-label" for="cf-msg">Tell Me More</label>
           <textarea class="form-textarea" id="cf-msg" name="message" placeholder="Share what you're working on and how I can help..." required></textarea>
         </div>
+        <div id="human" style="min-height:65px;margin:14px 0"></div>
+        <p id="formErr" role="alert" hidden style="color:#B3261E;font-size:14px;margin:0 0 12px"></p>
         <button type="submit" class="form-submit" id="formSubmit">Send Inquiry</button>
       </form>
 
@@ -2985,6 +2987,11 @@ const form = document.getElementById('contactForm');
 const submitBtn = document.getElementById('formSubmit');
 form.addEventListener('submit', async (e) => {
   e.preventDefault();
+  const formErr = document.getElementById('formErr');
+  const stop = m => { formErr.textContent = m; formErr.hidden = !m; submitBtn.textContent = 'Send Inquiry'; submitBtn.disabled = false; };
+  stop('');
+  if (!form.reportValidity()) return;
+  if (HUMAN.id !== null && !HUMAN.token) return stop(HUMAN_MSG);
   submitBtn.textContent = 'Sending...';
   submitBtn.disabled = true;
 
@@ -2999,23 +3006,25 @@ form.addEventListener('submit', async (e) => {
   };
 
   try {
-    // STEP: Same Formspree form ID as the book order — replace YOUR_FORMSPREE_ID
+    // Coaching-type requests go to the booking script first. It checks they are genuine and emails a booking link.
+    const isCoaching = COACHING_SERVICES.indexOf(data.service) !== -1;
+    if (isCoaching && BOOKING_API) {
+      let d = {};
+      try {
+        d = await (await fetch(BOOKING_API, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({ action: 'inquiry', name: data.name, organisation: data.organisation, email: data.email, service: data.service, message: data.message, human: HUMAN.token }) })).json();
+      } catch (err2) { /* still send the enquiry below */ }
+      const why = { not_human: HUMAN_MSG, bad_name: 'Please enter your real name, e.g. Ama Owusu.', bad_email: "That email address doesn't look right. Please use an email you check.", missing_fields: 'Please fill in your name and email.' }[d.error];
+      if (why) { humanReset(); return stop(why); }
+    }
     const res = await fetch('https://formspree.io/f/mzdqnlbd', {
       method: 'POST',
       headers: { 'Accept': 'application/json', 'Content-Type': 'application/json' },
       body: JSON.stringify(data)
     });
     if (res.ok) {
-      // Coaching-type requests also get an email from Nana with a link to book a discovery call
-      const isCoaching = COACHING_SERVICES.indexOf(data.service) !== -1;
-      if (isCoaching && BOOKING_API) {
-        try {
-          await fetch(BOOKING_API, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-            body: JSON.stringify({ action: 'inquiry', name: data.name, organisation: data.organisation, email: data.email, service: data.service, message: data.message }) });
-        } catch (err2) { /* Formspree already has the enquiry */ }
-      }
       submitBtn.textContent = (isCoaching && BOOKING_API) ? "✓ Sent! Check your email to book your free discovery call." : "✓ Sent! I'll be in touch shortly.";
-      form.reset();
+      form.reset(); humanReset();
       setTimeout(() => { submitBtn.textContent = 'Send Inquiry'; submitBtn.disabled = false; }, 6000);
     } else { throw new Error('Error'); }
   } catch(err) {
@@ -4024,5 +4033,18 @@ document.addEventListener('DOMContentLoaded', () => {
 })();
 </script>
 
+<script>
+/* "Verify you are human" (Cloudflare Turnstile). The booking script checks the result too. */
+var HUMAN = { token: '', id: null };
+function humanReady(){
+  HUMAN.id = turnstile.render('#human', { sitekey: '0x4AAAAAAGz8au97NnrgU3WT', theme: 'light', size: 'flexible',
+    callback: function(t){ HUMAN.token = t; },
+    'expired-callback': function(){ HUMAN.token = ''; },
+    'error-callback': function(){ HUMAN.token = ''; } });
+}
+function humanReset(){ HUMAN.token = ''; if (HUMAN.id !== null) try { turnstile.reset(HUMAN.id); } catch (e) {} }
+var HUMAN_MSG = 'Please complete the "Verify you are human" check, then try again.';
+</script>
+<script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit&onload=humanReady" async defer></script>
 </body>
 </html>

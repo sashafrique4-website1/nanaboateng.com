@@ -329,6 +329,7 @@ footer a{color:var(--gold);text-decoration:none}
           </select>
           <label for="msg">Tell me a little about your business <span style="font-weight:400;color:var(--light)">(optional)</span></label>
           <textarea id="msg" placeholder="What do you sell, and what's frustrating you most right now?"></textarea>
+          <div id="human" style="min-height:65px;margin:14px 0"></div>
           <button class="btn dark" id="go" type="submit" style="width:100%">See available times</button>
         </div>
       </form>
@@ -462,12 +463,13 @@ $('f').addEventListener('submit', async e => {
   if (!okPhone(phone)) return err('Please check your phone number. Include the country code if you are outside Ghana, e.g. +44 7700 900123.');
   if (!okName(name)) return err(BAD_NAME);
   if (!okEmail(email)) return err(BAD_EMAIL);
+  if (HUMAN.id !== null && !HUMAN.token) return err(HUMAN_MSG);
   first = name.split(' ')[0];
   const btn = $('go'); btn.disabled = true; btn.textContent = 'One moment…';
   const message = 'Wants help with: ' + topic + (msg ? '\n\n' + msg : '');
   try{
     const r = await fetch(API, { method:'POST', headers:{'Content-Type':'text/plain;charset=utf-8'},
-      body: JSON.stringify({ action:'inquiry', name, email, phone, service:'Coaching / Discovery Call', organisation:'', message }) });
+      body: JSON.stringify({ action:'inquiry', name, email, phone, service:'Coaching / Discovery Call', organisation:'', message, human: HUMAN.token }) });
     const d = await r.json();
     if (!d.ok) throw new Error(d.error || 'failed');
     // Keep a record in Formspree too, only for genuine enquiries (does not block booking)
@@ -493,7 +495,9 @@ $('f').addEventListener('submit', async e => {
     $('none').hidden = (s.slots || []).length > 0;
   }catch(e2){
     btn.disabled = false; btn.textContent = 'See available times';
+    humanReset();   // each check works once
     const m = String(e2.message);
+    if (m === 'not_human') return err(HUMAN_MSG);
     if (m === 'bad_name') { $('step1').hidden = false; $('step2').hidden = true; return err(BAD_NAME); }
     if (m === 'bad_email') { $('step1').hidden = false; $('step2').hidden = true; return err(BAD_EMAIL); }
     err('Something went wrong. Please try again in a moment.');
@@ -513,5 +517,18 @@ $('confirm').onclick = async () => {
   }
 };
 </script>
+<script>
+/* "Verify you are human" (Cloudflare Turnstile). The booking script checks the result too. */
+var HUMAN = { token: '', id: null };
+function humanReady(){
+  HUMAN.id = turnstile.render('#human', { sitekey: '0x4AAAAAAGz8au97NnrgU3WT', theme: 'light', size: 'flexible',
+    callback: function(t){ HUMAN.token = t; },
+    'expired-callback': function(){ HUMAN.token = ''; },
+    'error-callback': function(){ HUMAN.token = ''; } });
+}
+function humanReset(){ HUMAN.token = ''; if (HUMAN.id !== null) try { turnstile.reset(HUMAN.id); } catch (e) {} }
+var HUMAN_MSG = 'Please complete the "Verify you are human" check, then try again.';
+</script>
+<script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit&onload=humanReady" async defer></script>
 </body>
 </html>

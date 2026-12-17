@@ -359,6 +359,7 @@ calc();
     <label>Your name<input id="gname" autocomplete="name" placeholder="e.g. Ama Mensah" required></label>
     <label>Phone number<input id="gphone" type="tel" inputmode="tel" autocomplete="tel" placeholder="e.g. 024 123 4567" required></label>
     <p class="gerr" id="gerr"></p>
+    <div id="human" style="min-height:65px;margin:14px 0"></div>
     <button class="btn g" id="gbtn" type="submit">Open the calculator</button>
     <button class="gx" type="button" id="gclose" aria-label="Close">×</button>
   </form>
@@ -382,7 +383,7 @@ calc();
   let ok=false; try{ok=localStorage.getItem(KEY)==='1'}catch(e){}
   const gate=document.getElementById('gate'), err=document.getElementById('gerr'), btn=document.getElementById('gbtn');
   let pending=null;
-  function open(after){pending=after;gate.hidden=false;setTimeout(()=>document.getElementById('gname').focus(),50)}
+  function open(after){pending=after;gate.hidden=false;humanReady();setTimeout(()=>document.getElementById('gname').focus(),50)}
   function close(){gate.hidden=true}
   function guard(e){
     if(ok) return;
@@ -403,14 +404,17 @@ calc();
     const name=document.getElementById('gname').value, phone=document.getElementById('gphone').value;
     if(!goodName(name)){err.textContent='Please enter your real name.';return}
     if(!goodPhone(phone)){err.textContent='Please enter a Ghana phone number, e.g. 024 123 4567.';return}
+    if(HUMAN.id!==null&&!HUMAN.token){err.textContent=HUMAN_MSG;return}
     btn.disabled=true; btn.textContent='Opening…';
     let res=null;
     try{
       const c=new AbortController(); setTimeout(()=>c.abort(),9000);
-      const r=await fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action:'calcLead',name,phone}),signal:c.signal});
+      const r=await fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action:'calcLead',name,phone,human:HUMAN.token}),signal:c.signal});
       res=await r.json();
     }catch(x){}
     btn.disabled=false; btn.textContent='Open the calculator';
+    if(res&&res.ok===false) humanReset();
+    if(res&&res.ok===false&&res.error==='not_human'){err.textContent=HUMAN_MSG;return}
     if(res&&res.ok===false&&res.error==='bad_name'){err.textContent='Please enter your real name.';return}
     if(res&&res.ok===false&&res.error==='bad_phone'){err.textContent='Please check your phone number.';return}
     ok=true; try{localStorage.setItem(KEY,'1')}catch(x){}
@@ -419,5 +423,20 @@ calc();
   });
 })();
 </script>
+<script>
+/* "Verify you are human" (Cloudflare Turnstile). The booking script checks the result too. */
+var HUMAN = { token: '', id: null };
+// Starts once the sign-up box is on screen.
+function humanReady(){
+  if (HUMAN.id !== null || document.getElementById('gate').hidden || !window.turnstile) return;
+  HUMAN.id = turnstile.render('#human', { sitekey: '0x4AAAAAAGz8au97NnrgU3WT', theme: 'light', size: 'flexible',
+    callback: function(t){ HUMAN.token = t; },
+    'expired-callback': function(){ HUMAN.token = ''; },
+    'error-callback': function(){ HUMAN.token = ''; } });
+}
+function humanReset(){ HUMAN.token = ''; if (HUMAN.id !== null) try { turnstile.reset(HUMAN.id); } catch (e) {} }
+var HUMAN_MSG = 'Please complete the "Verify you are human" check, then try again.';
+</script>
+<script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit&onload=humanReady" async defer></script>
 </body>
 </html>
