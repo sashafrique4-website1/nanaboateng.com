@@ -200,13 +200,11 @@ svg text{font:11px Inter;fill:#9A9690}
 </main>
 
 <script>
-var PASS_HASH = '83392e11204ded0c6c7c84a66fbb970653c04283e51101cc2ef0e6447df3184c';
 // Same Apps Script web app as the booking system:
 var STATS_API = 'https://script.google.com/macros/s/AKfycbxryihkcNYf7v7G5mLov4STWI95mxP365L5XwVoR7VoCLL5rIzussAMlmTITvP20NI-/exec';
-var KEY = 'nb_stats_pw', days = 28, pw = '';
+var KEY = 'nb_stats_session', days = 28, pw = '';
 
 var $ = function(id){ return document.getElementById(id); };
-function sha256(s){ return crypto.subtle.digest('SHA-256', new TextEncoder().encode(s)).then(function(b){ return Array.from(new Uint8Array(b)).map(function(x){ return x.toString(16).padStart(2,'0'); }).join(''); }); }
 function store(v){ try { if (v === undefined) return sessionStorage.getItem(KEY); if (v) sessionStorage.setItem(KEY, v); else sessionStorage.removeItem(KEY); } catch(e) {} }
 function n(x){ return Number(x || 0).toLocaleString(); }
 function esc(s){ return String(s).replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
@@ -271,6 +269,7 @@ function load(){
     .then(function(r){ return r.json(); })
     .then(function(d){
       if (d.ok) return render(d);
+      if (d.error === 'unauthorised') return signedOut();
       $('loading').hidden = true; $('problem').hidden = false;
       $('problem').textContent = d.error === 'unauthorised' ? 'Password not accepted by the stats service.' :
         'Could not load stats: ' + d.error + '. Check that the script has access to Google Analytics.';
@@ -387,6 +386,7 @@ function loadBookings(quiet){
     .then(function(r){ return r.json(); })
     .then(function(d){
       if (d.ok){ bLoaded = true; return renderBookings(d); }
+      if (d.error === 'unauthorised') return signedOut();
       if (quiet && bLoaded) return;
       $('bLoading').hidden = true; $('bContent').hidden = true; $('bProblem').hidden = false;
       $('bProblem').innerHTML = d.error === 'unknown_action' ?
@@ -483,16 +483,38 @@ function show(){
 document.querySelectorAll('#tabs button').forEach(function(b){
   b.onclick = function(){ document.querySelectorAll('#tabs button').forEach(function(x){ x.classList.remove('on'); }); b.classList.add('on'); days = Number(b.dataset.d); load(); };
 });
+function signedOut(){
+  if (!pw) return;
+  pw = ''; store(null); clearInterval(bTimer); bTimer = null;
+  $('dash').hidden = true; $('logout').hidden = true; $('lock').hidden = false;
+  $('pw').value = ''; $('err').textContent = 'You were signed out. Enter your password again.';
+}
+var LOGIN_MSG = {
+  unauthorised: 'Wrong password.',
+  locked: 'Too many wrong tries. Wait 15 minutes, then try again.',
+  password_not_set: 'No password has been set yet. Run setStatsPassword in Apps Script first.'
+};
+// The password is checked by the script, never on this page.
 $('f').addEventListener('submit', function(e){
   e.preventDefault();
-  var v = $('pw').value;
-  sha256(v).then(function(h){
-    if (h === PASS_HASH){ pw = v; store(v); show(); }
-    else { $('err').textContent = 'Wrong password.'; }
-  });
+  var btn = $('f').querySelector('button'), v = $('pw').value;
+  if (!v || btn.disabled) return;
+  function done(msg){ btn.disabled = false; btn.textContent = 'Unlock'; $('err').textContent = msg || ''; }
+  function enter(k){ pw = k; store(k); $('pw').value = ''; done(); show(); }
+  function call(action){
+    return fetch(STATS_API, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ action: action, k: v }) }).then(function(r){ return r.json(); });
+  }
+  btn.disabled = true; btn.textContent = 'Checking…'; $('err').textContent = '';
+  call('login').then(function(d){
+    if (d.ok && d.session) return enter(d.session);
+    if (d.error === 'unknown_action') return call('waiting').then(function(w){ // script not updated yet
+      return w.ok ? enter(v) : done(LOGIN_MSG[w.error] || 'Could not sign in. Try again.');
+    });
+    done(LOGIN_MSG[d.error] || 'Could not sign in. Try again.');
+  }).catch(function(){ done('Could not reach the service. Check your connection.'); });
 });
 $('logout').onclick = function(){ store(null); location.reload(); };
-var saved = store(); if (saved){ sha256(saved).then(function(h){ if (h === PASS_HASH){ pw = saved; show(); } }); }
+var saved = store(); if (saved){ pw = saved; show(); }
 </script>
 </body>
 </html>
